@@ -1,0 +1,139 @@
+---
+const lang = Astro.props.lang === 'id' ? 'id' : 'en';
+const section = Astro.props.section;
+const copy = lang === 'id'
+  ? { work: 'Karya', projects: 'Proyek', about: 'Tentang', contact: 'Kontak', nav: 'Navigasi utama', home: 'Abimanyu Lianggi, ke halaman utama', language: 'Ganti bahasa ke English', switch: 'EN', switchLang: 'en' }
+  : { work: 'Work', projects: 'Projects', about: 'About', contact: 'Contact', nav: 'Main navigation', home: 'Abimanyu Lianggi, home', language: 'Switch language to Bahasa Indonesia', switch: 'ID', switchLang: 'id' };
+const hubPath = lang === 'id' ? '/id/' : '/';
+const homeHref = section ? `${hubPath}${section}/` : `${hubPath}#home`;
+const workHref = `${hubPath}#work`;
+const projectsHref = `${hubPath}#projects`;
+const aboutHref = `${hubPath}#about`;
+const contactHref = `${hubPath}#contact`;
+const languageHref = lang === 'id'
+  ? (section ? `/${section}/` : '/')
+  : (section ? `/id/${section}/` : '/id/');
+---
+
+<header class={`site-header ${section ? `site-header--${section}` : 'site-header--hub'}`}>
+  <div class="wrap header-inner">
+    <a class="brand" href={homeHref} aria-label={copy.home}>
+      <span class="brand-mark" aria-hidden="true">A.</span>
+      <span>Abimanyu Lianggi</span>
+    </a>
+    <nav class="nav" aria-label={copy.nav}>
+      <a href={workHref}>{copy.work}</a>
+      <a href={projectsHref}>{copy.projects}</a>
+      <a href={aboutHref}>{copy.about}</a>
+      <a class="nav-contact" href={contactHref}>{copy.contact} <span aria-hidden="true">↗</span></a>
+      <a class="nav-language" href={languageHref} lang={copy.switchLang} aria-label={copy.language}>{copy.switch}</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    --header-accent: #c4b5fd;
+    position: sticky;
+    z-index: 20;
+    top: 0;
+    border-bottom: 1px solid rgba(229, 226, 245, 0.075);
+    background: rgba(11, 11, 16, 0.84);
+    backdrop-filter: blur(18px);
+  }
+
+  .site-header--art { --header-accent: #e5a5c6; }
+  .site-header--music { --header-accent: #b7e1d3; }
+  .site-header--design { --header-accent: #edc583; }
+  .site-header--dev { --header-accent: #9fd8ce; }
+
+  .header-inner {
+    display: flex;
+    min-height: 76px;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 15px;
+    font-weight: 750;
+    letter-spacing: -0.04em;
+  }
+
+  .brand-mark {
+    display: grid;
+    width: 29px;
+    height: 29px;
+    place-items: center;
+    border: 1px solid color-mix(in srgb, var(--header-accent), transparent 55%);
+    border-radius: 9px;
+    color: var(--header-accent);
+    font-family: Georgia, serif;
+    font-size: 17px;
+    font-style: italic;
+  }
+
+  .nav {
+    display: flex;
+    align-items: center;
+    gap: clamp(18px, 3vw, 38px);
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .nav a {
+    transition: color 160ms ease;
+  }
+
+  .nav a:hover {
+    color: var(--text);
+  }
+
+  .nav .nav-contact {
+    padding: 8px 13px;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    color: var(--text);
+  }
+
+  .nav .nav-language {
+    display: inline-flex;
+    min-width: 34px;
+    min-height: 34px;
+    align-items: center;
+    justify-content: center;
+    padding: 0 9px;
+    border: 1px solid color-mix(in srgb, var(--header-accent), transparent 76%);
+    border-radius: 999px;
+    color: var(--header-accent);
+    font-size: 10px;
+    font-weight: 750;
+    letter-spacing: 0.05em;
+  }
+
+  .nav-contact span {
+    margin-left: 5px;
+    color: var(--header-accent);
+  }
+
+  @media (max-width: 540px) {
+    .header-inner {
+      min-height: 68px;
+    }
+
+    .nav {
+      gap: 14px;
+      font-size: 11px;
+    }
+
+    .nav a:nth-child(1),
+    .nav a:nth-child(2),
+    .nav a:nth-child(3) {
+      display: none;
+    }
+  }
+</style>

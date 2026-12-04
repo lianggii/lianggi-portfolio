@@ -1,0 +1,277 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from './SiteHeader.astro';
+
+const lang = Astro.props.lang === 'id' ? 'id' : 'en';
+const slug = Astro.props.slug;
+const isId = lang === 'id';
+const pageCopy = {
+  art: {
+    en: {
+      name: 'lyven', category: 'Digital art', eyebrow: 'SKETCHBOOK / IN PROGRESS', title: 'Drawing, learning, and letting the work grow.',
+      intro: 'A personal space for digital drawing. I’m still developing this practice; original pieces will be added here when they’re ready to share.',
+      status: 'Growing practice', statusCopy: 'No finished portfolio pieces have been added yet.', section: 'The canvas is open.',
+      note: 'Artwork placeholders', noteCopy: 'Replace these spaces with original lyven drawings when available.', tiles: ['Portrait / illustration', 'Study / process', 'Finished piece'],
+    },
+    id: {
+      name: 'lyven', category: 'Seni digital', eyebrow: 'SKETCHBOOK / MASIH BERKEMBANG', title: 'Menggambar, belajar, dan membiarkan karya tumbuh.',
+      intro: 'Ruang personal untuk gambar digital. Bidang ini masih berkembang; karya asli akan ditambahkan di sini saat sudah siap dibagikan.',
+      status: 'Masih berkembang', statusCopy: 'Belum ada karya final yang ditampilkan.', section: 'Kanvasnya masih terbuka.',
+      note: 'Placeholder karya', noteCopy: 'Ganti area ini dengan gambar asli lyven jika sudah tersedia.', tiles: ['Potret / ilustrasi', 'Studi / proses', 'Karya pilihan'],
+    },
+  },
+  music: {
+    en: {
+      name: 'liang', category: 'Music · vocals & guitar', eyebrow: 'VOICE / STRINGS / IN PROGRESS', title: 'Songs that feel at home unplugged.',
+      intro: 'Music is the field I feel most confident in: singing and guitar, especially casual covers and unplugged sessions.',
+      status: 'Audio & video coming later', statusCopy: 'This page is ready for real recordings; no sample tracks are shown.', section: 'Room for a recording.',
+      note: 'Recording placeholders', noteCopy: 'Add an original cover video or audio recording here when ready.', tiles: ['Vocal cover', 'Guitar session', 'Unplugged take'],
+    },
+    id: {
+      name: 'liang', category: 'Musik · vokal & gitar', eyebrow: 'SUARA / SENAR / MASIH BERKEMBANG', title: 'Lagu yang enak dibawakan unplugged.',
+      intro: 'Musik adalah bidang yang paling aku pede: nyanyi dan gitar, terutama casual covers dan sesi unplugged.',
+      status: 'Audio & video menyusul', statusCopy: 'Halaman ini siap untuk rekaman asli; belum ada audio contoh.', section: 'Ruang untuk rekaman.',
+      note: 'Placeholder rekaman', noteCopy: 'Tambahkan video cover atau rekaman audio asli di sini saat siap.', tiles: ['Cover vokal', 'Sesi gitar', 'Versi unplugged'],
+    },
+  },
+  design: {
+    en: {
+      name: 'bim', category: 'Graphic design · visual communication', eyebrow: 'LAYOUT / TYPE / INFORMATION', title: 'Visuals that help a message land.',
+      intro: 'A space for YouTube banners, headers, informative Instagram posts, and infographics. Each format has a different job: give a channel its look or make information easier to follow.',
+      status: 'Still developing', statusCopy: 'The portfolio will grow as original work is ready to share.', section: 'A clean layout for real work.',
+      note: 'Design placeholders', noteCopy: 'Each format below is a slot for an original design, not a sample project.', tiles: ['YouTube banner', 'Channel header', 'IG info post', 'Infographic'],
+    },
+    id: {
+      name: 'bim', category: 'Desain grafis · komunikasi visual', eyebrow: 'TATA LETAK / HURUF / INFORMASI', title: 'Visual yang membantu pesan tersampaikan.',
+      intro: 'Ruang untuk banner YouTube, header, post Instagram informatif, dan infografik. Tiap format punya fungsi berbeda: memberi tampilan pada kanal atau membuat informasi lebih mudah diikuti.',
+      status: 'Masih berkembang', statusCopy: 'Portofolio akan bertambah saat karya asli siap dibagikan.', section: 'Tata letak untuk karya asli.',
+      note: 'Placeholder desain', noteCopy: 'Tiap format di bawah adalah slot karya asli, bukan proyek contoh.', tiles: ['Banner YouTube', 'Header channel', 'Post informatif IG', 'Infografik'],
+    },
+  },
+  dev: {
+    en: {
+      name: 'lianggii', category: 'Android & software', eyebrow: 'DEV NOTES / IN PROGRESS', title: 'Learning the device, one layer at a time.',
+      intro: 'My developer nickname for Android work: custom ROM exploration, device trees, and apps. This page keeps current device work separate from my other creative fields.',
+      status: 'Exploration & development', statusCopy: 'Maintainer status, builds, and features are not assumed or listed without confirmation.', section: 'Device work',
+      note: 'Current device focus', noteCopy: 'Development and exploration for these device families.', tiles: ['ginkgo / willow', 'miatoll'],
+      second: 'App in development', secondCopy: 'Flow is the current repository name. Softly Forward is a planned rename; it is not complete or released.', link: 'View Flow repository', service: 'For repair services, visit the separate Lianggi Tech website.',
+    },
+    id: {
+      name: 'lianggii', category: 'Android & software', eyebrow: 'CATATAN DEVELOPER / BERJALAN', title: 'Mengenal perangkat, lapis demi lapis.',
+      intro: 'Nickname-ku untuk pekerjaan Android: eksplorasi custom ROM, device tree, dan aplikasi. Halaman ini memisahkan device work dari bidang kreatif lainnya.',
+      status: 'Eksplorasi & pengembangan', statusCopy: 'Status maintainer, build, dan fitur tidak diasumsikan atau dicantumkan tanpa konfirmasi.', section: 'Device work',
+      note: 'Fokus perangkat saat ini', noteCopy: 'Eksplorasi dan pengembangan untuk keluarga perangkat ini.', tiles: ['ginkgo / willow', 'miatoll'],
+      second: 'Aplikasi dalam pengembangan', secondCopy: 'Flow adalah nama repo saat ini. Softly Forward rencana nama baru; perubahan belum selesai dan belum dirilis.', link: 'Lihat repo Flow', service: 'Untuk jasa servis, kunjungi website Lianggi Tech yang terpisah.',
+    },
+  },
+};
+const copy = pageCopy[slug]?.[lang] ?? pageCopy.art[lang];
+const title = `${copy.name} — ${copy.category}`;
+const description = copy.intro;
+const hubPath = isId ? '/id/' : '/';
+---
+
+<BaseLayout lang={lang} title={title} description={description}>
+  <SiteHeader lang={lang} section={slug} />
+  <main class={`field-page theme-${slug}`}>
+    <section class="field-hero wrap" aria-labelledby="field-title">
+      <div class="field-copy">
+        <a class="back-link" href={`${hubPath}#work`}><span aria-hidden="true">←</span> {isId ? 'Kembali ke hub' : 'Back to the hub'}</a>
+        <p class="eyebrow">{copy.eyebrow}</p>
+        <p class="field-category">{copy.category}</p>
+        <h1 id="field-title">{copy.name}<span class="field-period">.</span></h1>
+        <h2>{copy.title}</h2>
+        <p class="field-intro">{copy.intro}</p>
+        <div class="field-state"><span class="state-dot"></span><span><strong>{copy.status}</strong><small>{copy.statusCopy}</small></span></div>
+      </div>
+      <aside class="field-artifact" aria-label={copy.note}>
+        <div class="artifact-label"><span>{copy.note}</span><span>01 — {String(copy.tiles.length).padStart(2, '0')}</span></div>
+        {slug === 'dev' ? (
+          <div class="device-slots">
+            {copy.tiles.map((tile, index) => <div class="device-slot"><span>DEVICE / 0{index + 1}</span><strong>{tile}</strong><small>{isId ? 'Ruang informasi perangkat' : 'Device work notes slot'}</small></div>)}
+          </div>
+        ) : (
+          <div class={`work-slots ${slug === 'music' ? 'work-slots--music' : ''} ${slug === 'design' ? 'work-slots--design' : ''}`}>
+            {copy.tiles.map((tile, index) => <div class="work-slot"><span class="slot-index">0{index + 1}</span><span class="slot-cross" aria-hidden="true">＋</span><strong>{tile}</strong><small>{isId ? 'Placeholder · karya asli menyusul' : 'Placeholder · original work to come'}</small></div>)}
+          </div>
+        )}
+        <p class="artifact-note">{copy.noteCopy}</p>
+      </aside>
+    </section>
+
+    {slug === 'dev' ? (
+      <section class="field-extra wrap">
+        <div class="extra-copy"><p class="eyebrow">{copy.second}</p><h2>Flow <span>→</span> Softly Forward</h2><p>{copy.secondCopy}</p></div>
+        <a class="button button--primary" href="https://github.com/lianggii/flow" target="_blank" rel="noreferrer">{copy.link} <span aria-hidden="true">↗</span></a>
+      </section>
+    ) : null}
+
+    <section class="field-bottom wrap">
+      {slug === 'dev' ? (
+        <p>{copy.service} <a href="https://lianggitech.my.id" target="_blank" rel="noreferrer">Lianggi Tech ↗</a></p>
+      ) : (
+        <p>{isId ? 'Dukungan untuk karyaku mencakup semua bidang.' : 'Support for my work covers every field.'} <a href={`${hubPath}#contact`}>{isId ? 'Lihat opsi dukungan' : 'See support options'} ↗</a></p>
+      )}
+      <a href={hubPath}>{isId ? 'Semua bidang' : 'All fields'} <span aria-hidden="true">↗</span></a>
+    </section>
+  </main>
+</BaseLayout>
+
+<style>
+  .field-page { min-height: 100vh; --field-accent: #c4b5fd; --field-glow: rgba(196,181,253,.1); background: radial-gradient(ellipse at 88% 6%, var(--field-glow), transparent 34rem); }
+  .theme-art { --field-accent: #e5a5c6; --field-glow: rgba(229,165,198,.13); }
+  .theme-music { --field-accent: #b7e1d3; --field-glow: rgba(183,225,211,.1); }
+  .theme-design { --field-accent: #edc583; --field-glow: rgba(237,197,131,.1); }
+  .theme-dev { --field-accent: #9fd8ce; --field-glow: rgba(91,190,177,.11); }
+
+  .field-hero {
+    display: grid;
+    min-height: 610px;
+    grid-template-columns: 1.05fr .95fr;
+    align-items: center;
+    gap: 7vw;
+    padding-block: 72px 90px;
+  }
+
+  .field-copy { max-width: 540px; }
+  .back-link { display: inline-flex; align-items: center; gap: 9px; margin-bottom: 43px; color: var(--muted); font-size: 11px; font-weight: 650; }
+  .back-link:hover { color: var(--text); }
+  .back-link span { color: var(--field-accent); font-size: 15px; }
+  .field-copy .eyebrow { color: var(--field-accent); }
+  .field-category { margin: 16px 0 0; color: var(--muted); font-size: 12px; }
+  .field-copy h1 { margin: 4px 0 0; font-size: clamp(3.8rem, 8vw, 6.2rem); font-weight: 570; letter-spacing: -.08em; line-height: .98; }
+  .field-period { color: var(--field-accent); }
+  .field-copy h2 { max-width: 490px; margin: 22px 0 14px; font-size: clamp(1.35rem, 2.8vw, 2rem); font-weight: 520; letter-spacing: -.04em; line-height: 1.2; }
+  .field-intro { max-width: 480px; color: var(--muted); font-size: 14px; }
+  .field-state { display: flex; align-items: start; gap: 11px; margin-top: 27px; }
+  .state-dot { width: 8px; height: 8px; flex: 0 0 auto; margin-top: 6px; border-radius: 50%; background: var(--field-accent); box-shadow: 0 0 15px var(--field-glow); }
+  .field-state span:last-child { display: grid; gap: 2px; }
+  .field-state strong { font-size: 11px; font-weight: 680; }
+  .field-state small { color: var(--quiet); font-size: 10px; }
+
+  .field-artifact { position: relative; padding: 20px; border: 1px solid var(--line); border-radius: 18px; background: radial-gradient(ellipse at 50% 0%, var(--field-glow), transparent 62%), #101016; }
+  .artifact-label { display: flex; justify-content: space-between; gap: 14px; margin-bottom: 17px; color: var(--quiet); font-size: 8px; font-weight: 750; letter-spacing: .11em; text-transform: uppercase; }
+  .work-slots { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .work-slot { position: relative; display: flex; min-height: 128px; flex-direction: column; justify-content: end; overflow: hidden; padding: 13px; border: 1px dashed color-mix(in srgb, var(--field-accent), transparent 68%); border-radius: 11px; background: rgba(255,255,255,.018); }
+  .work-slot:first-child { min-height: 205px; grid-row: span 2; }
+  .slot-index { position: absolute; top: 12px; left: 13px; color: var(--field-accent); font-size: 8px; font-weight: 750; letter-spacing: .1em; }
+  .slot-cross { position: absolute; top: 50%; left: 50%; color: var(--field-accent); font-size: 23px; font-weight: 300; transform: translate(-50%, -60%); opacity: .72; }
+  .work-slot strong { font-size: 10px; font-weight: 650; }
+  .work-slot small { margin-top: 2px; color: var(--quiet); font-size: 8px; line-height: 1.4; }
+  .work-slots--music { grid-template-columns: 1fr; }
+  .work-slots--music .work-slot:first-child { min-height: 170px; grid-row: auto; }
+  .work-slots--music .work-slot:not(:first-child) { min-height: 82px; }
+  .work-slots--design .work-slot { min-height: 140px; }
+  .work-slots--design .work-slot:first-child { min-height: 290px; grid-row: span 2; }
+  .artifact-note { margin: 14px 0 0; color: var(--quiet); font-size: 9px; }
+
+  /* Tiap bidang punya suasana sendiri; semua bidang tetap satu bagian dari hub. */
+  .theme-art .field-artifact {
+    border-radius: 5px;
+    background:
+      repeating-linear-gradient(0deg, transparent 0 27px, rgba(229,165,198,.035) 27px 28px),
+      linear-gradient(145deg, rgba(229,165,198,.08), transparent 45%), #101016;
+    box-shadow: 5px 5px 0 rgba(229,165,198,.055);
+  }
+  .theme-art .work-slot {
+    border-style: solid;
+    border-radius: 3px;
+    background:
+      linear-gradient(rgba(229,165,198,.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(229,165,198,.035) 1px, transparent 1px),
+      rgba(255,255,255,.012);
+    background-size: 18px 18px;
+  }
+  .theme-art .slot-cross { font-size: 18px; }
+
+  .theme-music .field-artifact {
+    border-radius: 24px;
+    background: radial-gradient(ellipse at 80% 22%, rgba(183,225,211,.13), transparent 48%), #101016;
+  }
+  .theme-music .work-slot { border-radius: 18px; }
+  .theme-music .work-slots--music .work-slot:first-child::before {
+    position: absolute;
+    top: 14px;
+    right: 24px;
+    width: 126px;
+    aspect-ratio: 1;
+    border: 1px solid rgba(183,225,211,.2);
+    border-radius: 50%;
+    background: repeating-radial-gradient(circle, rgba(183,225,211,.12) 0 1px, transparent 1px 8px);
+    content: "";
+    opacity: .72;
+  }
+  .theme-music .work-slots--music .work-slot:first-child::after {
+    position: absolute;
+    top: 50%;
+    right: 77px;
+    width: 20px;
+    aspect-ratio: 1;
+    border: 1px solid rgba(183,225,211,.25);
+    border-radius: 50%;
+    background: #101016;
+    content: "";
+    transform: translateY(-50%);
+  }
+  .theme-music .slot-cross { font-size: 20px; }
+
+  .theme-design .field-artifact {
+    border-radius: 4px;
+    background:
+      linear-gradient(135deg, rgba(237,197,131,.085), transparent 46%),
+      #101016;
+  }
+  .theme-design .work-slot {
+    border-style: solid;
+    border-radius: 2px;
+    background:
+      linear-gradient(rgba(237,197,131,.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(237,197,131,.045) 1px, transparent 1px),
+      rgba(255,255,255,.012);
+    background-size: 14px 14px;
+  }
+  .theme-design .work-slot:first-child { border-color: rgba(237,197,131,.38); }
+  .theme-design .slot-cross { font-size: 17px; }
+
+  .theme-dev .field-artifact {
+    border-radius: 5px;
+    background:
+      linear-gradient(rgba(159,216,206,.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(159,216,206,.04) 1px, transparent 1px),
+      radial-gradient(ellipse at 50% 0%, rgba(91,190,177,.1), transparent 58%), #101016;
+    background-size: 22px 22px, 22px 22px, auto;
+  }
+
+  .device-slots { display: grid; gap: 10px; }
+  .device-slot { display: grid; min-height: 116px; align-content: center; gap: 4px; padding: 18px; border: 1px solid rgba(159,216,206,.18); border-radius: 12px; background: linear-gradient(100deg, rgba(159,216,206,.055), transparent 70%), rgba(255,255,255,.015); }
+  .device-slot > span { color: var(--field-accent); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 8px; font-weight: 750; letter-spacing: .12em; }
+  .theme-dev .device-slot { border-radius: 4px; box-shadow: inset 3px 0 rgba(159,216,206,.3); }
+  .device-slot strong { font-size: 19px; font-weight: 610; letter-spacing: -.04em; }
+  .device-slot small { color: var(--quiet); font-size: 9px; }
+
+  .field-extra { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-block: 30px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .extra-copy .eyebrow { color: var(--field-accent); }
+  .extra-copy h2 { margin: 7px 0; font-size: 20px; font-weight: 600; letter-spacing: -.04em; }
+  .extra-copy h2 span { color: var(--field-accent); font-size: 15px; }
+  .extra-copy > p:last-child { max-width: 640px; margin: 0; color: var(--muted); font-size: 11px; }
+  .field-extra .button { flex: 0 0 auto; }
+  .field-extra .button span { color: var(--field-accent); }
+  .field-bottom { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-block: 24px 38px; color: var(--quiet); font-size: 10px; }
+  .field-bottom p { margin: 0; }
+  .field-bottom a { color: var(--field-accent); font-weight: 650; }
+  .field-bottom > a { flex: 0 0 auto; }
+
+  @media (max-width: 760px) {
+    .field-hero { min-height: initial; grid-template-columns: 1fr; gap: 40px; padding-block: 45px 65px; }
+    .back-link { margin-bottom: 34px; }
+    .field-copy h1 { font-size: clamp(3.6rem, 17vw, 5.4rem); }
+    .field-artifact { width: 100%; }
+    .field-extra { align-items: start; flex-direction: column; }
+  }
+
+  @media (max-width: 440px) {
+    .field-artifact { padding: 13px; }
+    .work-slot { padding: 10px; }
+    .field-bottom { align-items: start; flex-direction: column; }
+  }
+</style>
