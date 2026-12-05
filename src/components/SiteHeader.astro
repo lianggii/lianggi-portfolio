@@ -2,12 +2,11 @@
 const lang = Astro.props.lang === 'id' ? 'id' : 'en';
 const section = Astro.props.section;
 const copy = lang === 'id'
-  ? { work: 'Karya', projects: 'Proyek', about: 'Tentang', contact: 'Kontak', nav: 'Navigasi utama', home: 'Abimanyu Lianggi, ke halaman utama', language: 'Ganti bahasa ke English', switch: 'EN', switchLang: 'en' }
-  : { work: 'Work', projects: 'Projects', about: 'About', contact: 'Contact', nav: 'Main navigation', home: 'Abimanyu Lianggi, home', language: 'Switch language to Bahasa Indonesia', switch: 'ID', switchLang: 'id' };
+  ? { work: 'Karya', about: 'Tentang', contact: 'Kontak', nav: 'Navigasi utama', home: 'Abimanyu Lianggi, ke halaman utama', language: 'Ganti bahasa ke English', switch: 'EN', switchLang: 'en' }
+  : { work: 'Work', about: 'About', contact: 'Contact', nav: 'Main navigation', home: 'Abimanyu Lianggi, home', language: 'Switch language to Bahasa Indonesia', switch: 'ID', switchLang: 'id' };
 const hubPath = lang === 'id' ? '/id/' : '/';
 const homeHref = section ? `${hubPath}${section}/` : `${hubPath}#home`;
 const workHref = `${hubPath}#work`;
-const projectsHref = `${hubPath}#projects`;
 const aboutHref = `${hubPath}#about`;
 const contactHref = `${hubPath}#contact`;
 const languageHref = lang === 'id'
@@ -23,7 +22,6 @@ const languageHref = lang === 'id'
     </a>
     <nav class="nav" aria-label={copy.nav}>
       <a href={workHref}>{copy.work}</a>
-      <a href={projectsHref}>{copy.projects}</a>
       <a href={aboutHref}>{copy.about}</a>
       <a class="nav-contact" href={contactHref}>{copy.contact} <span aria-hidden="true">↗</span></a>
       <a class="nav-language" href={languageHref} lang={copy.switchLang} aria-label={copy.language}>{copy.switch}</a>
@@ -46,6 +44,17 @@ const languageHref = lang === 'id'
   .site-header--music { --header-accent: #b7e1d3; }
   .site-header--design { --header-accent: #edc583; }
   .site-header--dev { --header-accent: #9fd8ce; }
+  .site-header--hub {
+    --header-accent: #dedee2;
+    --accent: #dedee2;
+    --accent-strong: #fff;
+    --text: #f1f1f2;
+    --muted: #aaaab0;
+    --quiet: #77777e;
+    --line-strong: rgba(238, 238, 242, 0.19);
+    border-bottom-color: rgba(255, 255, 255, 0.075);
+    background-color: rgba(11, 11, 12, 0.84);
+  }
 
   .header-inner {
     display: flex;
@@ -131,9 +140,24 @@ const languageHref = lang === 'id'
     }
 
     .nav a:nth-child(1),
-    .nav a:nth-child(2),
-    .nav a:nth-child(3) {
+    .nav a:nth-child(2) {
       display: none;
     }
+  }
+
+  @media (max-width: 360px) {
+    .brand { gap: 7px; font-size: 13px; }
+    .brand-mark { width: 27px; height: 27px; font-size: 16px; }
+    .nav { gap: 10px; }
+    .nav .nav-contact { padding-inline: 10px; }
+  }
+
+  @media (max-width: 300px) {
+    .brand { gap: 5px; font-size: 11px; }
+    .brand-mark { width: 23px; height: 23px; font-size: 14px; }
+    .brand span:last-child { white-space: nowrap; }
+    .nav { gap: 6px; }
+    .nav .nav-contact { padding: 6px 7px; font-size: 10px; }
+    .nav .nav-language { min-width: 27px; min-height: 27px; padding-inline: 6px; }
   }
 </style>
