@@ -6,13 +6,13 @@ const lang = Astro.props.lang === 'id' ? 'id' : 'en';
 const isId = lang === 'id';
 const t = isId
   ? {
-      title: 'Abimanyu Lianggi — portofolio personal',
+      title: 'Abimanyu Lianggi | portofolio personal',
       description: 'Satu ruang untuk kode, seni, musik, dan hal-hal yang sedang kubangun.',
       portfolioLabel: 'Personal · lintas bidang',
-      heroLead: 'Aku Abimanyu Lianggi — ngulik Android sebagai lianggii, menggambar sebagai lyven, bermusik sebagai liang, dan mendesain sebagai bim.',
+      heroLead: 'Aku Abimanyu Lianggi. Aku ngulik Android sebagai lianggii, menggambar sebagai lyven, bermusik sebagai liang, dan mendesain sebagai bim.',
       exploreWork: 'Jelajahi karya',
       getToKnow: 'Kenalan dulu',
-      heroMeta: 'Teknologi, seni, dan suara — dari satu meja kerja.',
+      heroMeta: 'Teknologi, seni, dan suara dari satu meja kerja.',
       mapAria: 'Empat bidang: lianggii, lyven, liang, dan bim.',
       mapDevType: 'dev',
       mapArtType: 'seni',
@@ -33,7 +33,7 @@ const t = isId
       artNote: 'Masih belajar · belum ada karya original',
       musicKind: 'Musik · vokal & gitar',
       musicDescription: 'Musik adalah bidang yang paling aku pede: nyanyi dan gitar, seringnya cover santai atau unplugged.',
-      musicNote: 'Rilisan lama · 2024–2025',
+      musicNote: 'Rekaman santai · cover baru disiapkan',
       designKind: 'Desain grafis · komunikasi visual',
       designDescription: 'Banner YouTube, header, post Instagram informatif, dan infografik.',
       designNote: 'Pilihan karya · 2019 & 2024–25',
@@ -47,19 +47,19 @@ const t = isId
       contactEyebrow: 'Kontak & dukungan',
       contactTitleLead: 'Ada yang ingin',
       contactTitleEm: 'dibicarakan?',
-      contactIntro: 'Kalau ingin mendukung salah satu atau semua bidang yang kukerjakan, dukungan di sini bersifat universal—bukan untuk satu identitas saja.',
+      contactIntro: 'Kalau ingin mendukung karyaku, dukungan di sini bisa mencakup semua bidang yang kukerjakan.',
       contactCta: 'Hubungi via Telegram',
       supportLabel: 'DUKUNG SEMUA BIDANG',
       footer: 'Satu rumah online, beberapa identitas kreatif.',
     }
   : {
-      title: 'Abimanyu Lianggi — personal portfolio',
+      title: 'Abimanyu Lianggi | personal portfolio',
       description: 'One space for code, art, music, and the things I am building.',
       portfolioLabel: 'Personal · multidisciplinary',
-      heroLead: 'I’m Abimanyu Lianggi — building with lianggii, drawing as lyven, making music as liang, and designing as bim.',
+      heroLead: 'I’m Abimanyu Lianggi. I build with lianggii, draw as lyven, make music as liang, and design as bim.',
       exploreWork: 'Explore work',
       getToKnow: 'Get to know me',
-      heroMeta: 'Technology, art, and sound — from the same desk.',
+      heroMeta: 'Technology, art, and sound from the same desk.',
       mapAria: 'Four creative fields: lianggii, lyven, liang, and bim.',
       mapDevType: 'dev',
       mapArtType: 'art',
@@ -80,7 +80,7 @@ const t = isId
       artNote: 'Learning in progress · no original art shared yet',
       musicKind: 'Music · vocals & guitar',
       musicDescription: 'Music is where I feel most confident: vocals and guitar, often casual or unplugged covers.',
-      musicNote: 'Older releases · 2024–2025',
+      musicNote: 'Casual takes · new cover in progress',
       designKind: 'Graphic design · visual communication',
       designDescription: 'YouTube banners, headers, informative Instagram posts, and infographics.',
       designNote: 'Selected work · 2019 & 2024–25',
@@ -94,7 +94,7 @@ const t = isId
       contactEyebrow: 'Contact & support',
       contactTitleLead: 'Something on',
       contactTitleEm: 'your mind?',
-      contactIntro: 'If you would like to support one or all of my creative fields, these universal support links are for the whole practice—not one identity.',
+      contactIntro: 'If you would like to support my work, these links can support any of the fields I create in.',
       contactCta: 'Message me on Telegram',
       supportLabel: 'SUPPORT ALL FIELDS',
       footer: 'One online home, distinct creative identities.',
@@ -161,7 +161,7 @@ const fields = [
       </div>
 
       <div class="identity-map" aria-label={t.mapAria}>
-        <div class="map-caption"><span>PERSONAL / 2026</span><span>01 — 04</span></div>
+        <div class="map-caption"><span>PERSONAL / 2026</span><span>01 / 04</span></div>
         <div class="orbit orbit-one"></div>
         <div class="orbit orbit-two"></div>
         <div class="orbit orbit-three"></div>
