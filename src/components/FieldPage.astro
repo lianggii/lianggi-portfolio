@@ -29,13 +29,11 @@ const pageCopy = {
       name: 'liang', category: 'Music · vocals & guitar', eyebrow: 'SINGING / GUITAR / RECORDINGS', title: 'Singing and recording as I go.',
       intro: 'A small home for songs I sing and play on guitar, from casual phone takes to covers I take more time to prepare.',
       status: 'Making music at my own pace', statusCopy: 'Some recordings are just for fun; others get more time for separate takes and a thoughtful mix.', section: 'Earlier recordings, kept around.',
-      note: 'Planned recording setup', noteCopy: 'Vocal + guitar · one cover in progress.', tiles: ['Vocals', 'Guitar'],
     },
     id: {
       name: 'liang', category: 'Musik · vokal & gitar', eyebrow: 'NYANYI / GITAR / REKAMAN', title: 'Nyanyi dan merekam sambil jalan.',
       intro: 'Tempat kecil buat lagu-lagu yang kunyanyikan dan mainkan dengan gitar, dari rekaman santai pakai HP sampai cover yang kusiapkan lebih matang.',
       status: 'Bikin musik dengan santai', statusCopy: 'Ada rekaman yang dibuat iseng, ada juga yang kusiapkan dengan take terpisah dan mixing.', section: 'Arsip rekaman santai.',
-      note: 'Rencana cara rekam', noteCopy: 'Vokal + gitar · satu cover yang sedang disiapkan.', tiles: ['Vokal', 'Gitar'],
     },
   },
   design: {
@@ -190,8 +188,8 @@ const facebookWorks = [
         <p class="field-intro">{copy.intro}</p>
         <div class="field-state"><span class="state-dot"></span><span><strong>{copy.status}</strong><small>{copy.statusCopy}</small></span></div>
       </div>
-      <aside class="field-artifact" aria-label={copy.note}>
-        <div class="artifact-label"><span>{copy.note}</span><span>{`01 / ${String(copy.tiles.length).padStart(2, '0')}`}</span></div>
+      <aside class={`field-artifact${slug === 'music' ? ' music-art-card' : ''}`} aria-label={slug === 'music' ? (isId ? 'Ilustrasi abstrak untuk musik liang' : 'Abstract artwork for liang’s music') : copy.note}>
+        {slug !== 'music' && <div class="artifact-label"><span>{copy.note}</span><span>{`01 / ${String(copy.tiles.length).padStart(2, '0')}`}</span></div>}
         {slug === 'art' ? (
           <div class="learning-shelf">
             <div class="learning-shelf-head"><span>LYVEN / STUDY DESK</span><span>01 / 03</span></div>
@@ -203,16 +201,26 @@ const facebookWorks = [
             <a class="learning-group-link" href="https://t.me/lyvenart" target="_blank" rel="noreferrer">{copy.groupCta} <span aria-hidden="true">↗</span></a>
           </div>
         ) : slug === 'music' ? (
-          <div class="recording-plan">
-            <div class="recording-plan-head"><span>{isId ? 'RANCANGAN REKAMAN' : 'PLANNED RECORDING'}</span><span>LIANG / 01</span></div>
-            {copy.tiles.map((tile, index) => (
-              <div class="plan-track">
-                <span class="plan-track-number">0{index + 1}</span>
-                <span class="plan-track-copy"><strong>{tile}</strong><small>{isId ? 'Mic HP · rekam terpisah' : 'Phone mic · separate take'}</small></span>
-                <span class={`plan-wave plan-wave--${index + 1}`} aria-hidden="true"></span>
-              </div>
-            ))}
-            <div class="plan-mix"><span>01 + 02</span><strong>{isId ? 'Mixing sendiri' : 'Mixed by liang'}</strong><span class="plan-mix-mark" aria-hidden="true">↗</span></div>
+          <div class="music-art-inner">
+            <div class="music-art-heading"><span>LIANG / {isId ? 'MUSIK' : 'MUSIC'}</span><span>{isId ? 'SUARA · GITAR' : 'VOICE · GUITAR'}</span></div>
+            <svg class="music-artwork" viewBox="0 0 520 300" aria-hidden="true" preserveAspectRatio="xMidYMid meet">
+              <defs>
+                <radialGradient id="music-art-glow" cx="52%" cy="48%" r="54%">
+                  <stop offset="0" stop-color="#b7e1d3" stop-opacity=".12" />
+                  <stop offset="1" stop-color="#b7e1d3" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+              <circle cx="270" cy="150" r="145" fill="url(#music-art-glow)" />
+              <g fill="none" stroke="#b7e1d3" stroke-linecap="round">
+                <ellipse cx="270" cy="150" rx="188" ry="86" transform="rotate(-13 270 150)" stroke-opacity=".16" />
+                <ellipse cx="270" cy="150" rx="151" ry="112" transform="rotate(24 270 150)" stroke-opacity=".2" />
+                <ellipse cx="270" cy="150" rx="113" ry="74" transform="rotate(-29 270 150)" stroke-opacity=".25" />
+                <path d="M74 157 C111 157 117 151 139 151 C160 151 164 164 186 164 C210 164 214 133 239 133 C263 133 266 174 290 174 C314 174 317 144 340 144 C364 144 371 158 394 158 C416 158 422 151 465 151" stroke-opacity=".78" stroke-width="1.5" />
+                <path d="M95 177 C128 177 133 170 155 170 C177 170 182 181 202 181 C225 181 231 158 252 158 C274 158 277 183 299 183 C322 183 327 166 349 166 C371 166 379 177 402 177 C425 177 433 173 450 173" stroke-opacity=".28" />
+              </g>
+              <circle cx="270" cy="150" r="5" fill="#b7e1d3" fill-opacity=".85" />
+            </svg>
+            <div class="music-art-caption"><span>{isId ? 'Lagu yang kubagikan' : 'Songs I share'}</span><span aria-hidden="true">LIANG</span></div>
           </div>
         ) : slug === 'dev' ? (
           <div class="device-slots">
@@ -351,14 +359,29 @@ const facebookWorks = [
           </summary>
           <div class="release-list">
             <article class="casual-video">
-              <header class="casual-video-heading">
-                <div><p class="release-year">{isId ? 'REKAMAN VIDEO SANTAI · BARU' : 'NEW CASUAL VIDEO TAKE'}</p><h3>Cancer</h3><p>{isId ? 'My Chemical Romance · mulai verse 2 sampai selesai · direkam seadanya pakai HP.' : 'My Chemical Romance · verse 2 to the end · a casual phone recording.'}</p></div>
-                <span>{isId ? 'VIDEO HP' : 'PHONE VIDEO'}</span>
-              </header>
-              <video controls playsinline preload="none" poster="/music/cancer-casual-poster.webp" width="960" height="720" aria-label={isId ? 'Video cover Cancer oleh My Chemical Romance, mulai verse 2 sampai selesai' : 'Casual video cover of Cancer by My Chemical Romance, from verse 2 to the end'}>
-                <source src="/music/cancer-casual.mp4" type="video/mp4" />
-                {isId ? 'Browser ini belum mendukung pemutar video.' : 'This browser does not support the video player.'}
-              </video>
+              <div class="casual-audio">
+                <header class="casual-video-heading">
+                  <div><p class="release-year">{isId ? 'REKAMAN SANTAI' : 'CASUAL RECORDING'}</p><h3>Cancer</h3><p>{isId ? 'My Chemical Romance · mulai verse 2 sampai selesai · direkam seadanya pakai HP.' : 'My Chemical Romance · verse 2 to the end · a casual phone recording.'}</p></div>
+                  <span>{isId ? 'AUDIO' : 'AUDIO ONLY'}</span>
+                </header>
+                <audio controls preload="none" aria-label={isId ? 'Audio cover santai Cancer oleh My Chemical Romance' : 'Casual audio cover of Cancer by My Chemical Romance'}>
+                  <source src="/music/cancer-casual.mp3" type="audio/mpeg" />
+                  {isId ? 'Browser ini belum mendukung pemutar audio.' : 'This browser does not support the audio player.'}
+                </audio>
+              </div>
+              <details class="casual-video-option">
+                <summary>
+                  <img src="/music/cancer-casual-poster.webp" alt="" width="800" height="600" loading="lazy" />
+                  <span class="casual-video-option-copy"><small>{isId ? 'VERSI VIDEO' : 'VIDEO VERSION'}</small><strong>{isId ? 'Lihat video' : 'Watch video'}</strong></span>
+                  <span class="casual-video-option-mark" aria-hidden="true">+</span>
+                </summary>
+                <div class="casual-video-player">
+                  <video controls playsinline preload="none" poster="/music/cancer-casual-poster.webp" width="960" height="720" aria-label={isId ? 'Video cover Cancer oleh My Chemical Romance, mulai verse 2 sampai selesai' : 'Casual video cover of Cancer by My Chemical Romance, from verse 2 to the end'}>
+                    <source src="/music/cancer-casual.mp4" type="video/mp4" />
+                    {isId ? 'Browser ini belum mendukung pemutar video.' : 'This browser does not support the video player.'}
+                  </video>
+                </div>
+              </details>
             </article>
             {musicReleases.map((release) => (
               <article class="release-card">
@@ -447,19 +470,15 @@ const facebookWorks = [
   .work-slots--design .work-slot:first-child { min-height: 290px; grid-row: span 2; }
   .artifact-note { margin: 14px 0 0; color: var(--quiet); font-size: 9px; }
 
-  .recording-plan { display: grid; gap: 11px; padding: 4px 2px 0; }
-  .recording-plan-head { display: flex; justify-content: space-between; color: var(--quiet); font-size: 8px; font-weight: 720; letter-spacing: .12em; }
-  .plan-track { display: grid; grid-template-columns: 24px minmax(0, 1fr) 70px; align-items: center; gap: 10px; min-height: 67px; padding: 11px; border: 1px solid rgba(183,225,211,.14); border-radius: 9px; background: rgba(255,255,255,.018); }
-  .plan-track-number,.plan-mix > span:first-child { color: var(--field-accent); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 9px; }
-  .plan-track-copy { display: grid; gap: 3px; }
-  .plan-track-copy strong,.plan-mix strong { font-size: 12px; font-weight: 630; }
-  .plan-track-copy small { color: var(--quiet); font-size: 8px; }
-  .plan-wave { height: 27px; border-radius: 50%; background: repeating-linear-gradient(90deg, transparent 0 4px, rgba(183,225,211,.25) 4px 5px); mask-image: radial-gradient(ellipse at center, #000 0 32%, transparent 78%); opacity: .8; }
-  .plan-wave--2 { transform: scaleY(.64); }
-  .plan-mix { display: flex; align-items: center; gap: 10px; min-height: 42px; padding-inline: 12px; border-top: 1px solid rgba(183,225,211,.13); color: var(--muted); }
-  .plan-mix-mark { margin-left: auto; color: var(--field-accent); }
+  .music-art-inner { display: grid; min-height: 310px; grid-template-rows: auto minmax(0, 1fr) auto; align-items: center; gap: 10px; overflow: hidden; }
+  .music-art-heading, .music-art-caption { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 12px; color: var(--field-accent); font-size: 8px; font-weight: 720; letter-spacing: .11em; text-transform: uppercase; }
+  .music-art-heading span:last-child { color: var(--quiet); font-size: 7px; }
+  .music-artwork { display: block; width: 100%; height: 100%; min-height: 220px; max-height: 260px; overflow: visible; }
+  .music-art-caption { color: var(--muted); font-size: 9px; letter-spacing: .06em; text-transform: none; }
+  .music-art-caption span:last-child { color: var(--quiet); font-size: 7px; letter-spacing: .12em; }
 
-  .music-content { display: grid; gap: 21px; padding-bottom: 64px; }
+  .music-content { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; gap: 21px; padding-bottom: 64px; }
+  .music-content > * { width: 100%; min-width: 0; }
   .music-next { display: grid; gap: 17px; padding: 20px 22px; border: 1px solid rgba(183,225,211,.2); border-radius: 15px; background: linear-gradient(105deg, rgba(183,225,211,.08), rgba(183,225,211,.015) 62%); }
   .music-next-heading { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
   .music-next .eyebrow { margin: 0; color: var(--field-accent); }
@@ -479,8 +498,8 @@ const facebookWorks = [
   .original-listen:hover { color: #fff; }
   .original-play-icon { display: grid; width: 32px; height: 32px; flex: 0 0 32px; place-items: center; padding-left: 2px; border: 1px solid rgba(183,225,211,.35); border-radius: 50%; color: var(--field-accent); font-size: 10px; }
 
-  .music-archive { overflow: hidden; border: 1px solid var(--line); border-radius: 14px; background: rgba(255,255,255,.012); }
-  .music-archive-toggle { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 16px 18px; cursor: pointer; list-style: none; }
+  .music-archive { display: block; width: 100%; min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 14px; background: rgba(255,255,255,.012); }
+  .music-archive-toggle { display: flex; width: 100%; min-width: 0; align-items: center; justify-content: space-between; gap: 18px; padding: 16px 33px 16px 18px; cursor: pointer; list-style: none; }
   .music-archive-toggle::-webkit-details-marker { display: none; }
   .music-archive-toggle:focus-visible { outline: 2px solid var(--field-accent); outline-offset: -3px; }
   .archive-toggle-copy { display: grid; gap: 4px; }
@@ -488,16 +507,34 @@ const facebookWorks = [
   .archive-toggle-copy strong { font-size: 13px; font-weight: 620; }
   .archive-toggle-copy small { color: var(--quiet); font-size: 10px; }
   .archive-toggle-action { display: flex; align-items: center; gap: 9px; flex: 0 0 auto; color: var(--field-accent); font-size: 9px; font-weight: 670; }
-  .archive-chevron { display: grid; width: 22px; height: 22px; place-items: center; border: 1px solid rgba(183,225,211,.24); border-radius: 50%; font-size: 14px; transition: transform 180ms ease; }
-  .music-archive[open] .archive-chevron { transform: rotate(45deg); }
-  .release-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 0 12px 12px; }
-  .casual-video { grid-column: 1 / -1; min-width: 0; overflow: hidden; padding: 13px; border: 1px solid rgba(183,225,211,.14); border-radius: 11px; background: linear-gradient(120deg, rgba(183,225,211,.035), transparent 55%), #101016; }
+  .archive-chevron, .casual-video-option-mark { position: relative; display: grid; flex: 0 0 auto; place-items: center; border-radius: 50%; font-size: 0; }
+  .archive-chevron { width: 22px; height: 22px; border: 1px solid rgba(183,225,211,.24); }
+  .archive-chevron::before, .archive-chevron::after, .casual-video-option-mark::before, .casual-video-option-mark::after { position: absolute; top: 50%; left: 50%; width: 8px; height: 1px; border-radius: 1px; background: currentColor; content: ''; transform-origin: center; transition: transform 180ms ease; }
+  .archive-chevron::before, .casual-video-option-mark::before { transform: translate(-50%, -50%) rotate(0deg); }
+  .archive-chevron::after, .casual-video-option-mark::after { transform: translate(-50%, -50%) rotate(90deg); }
+  .music-archive[open] .archive-chevron::before, .casual-video-option[open] .casual-video-option-mark::before { transform: translate(-50%, -50%) rotate(45deg); }
+  .music-archive[open] .archive-chevron::after, .casual-video-option[open] .casual-video-option-mark::after { transform: translate(-50%, -50%) rotate(135deg); }
+  .release-list { display: grid; width: 100%; min-width: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 0 12px 12px; }
+  .casual-video { display: grid; grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr) 188px; align-items: center; gap: 18px; min-width: 0; overflow: hidden; padding: 13px; border: 1px solid rgba(183,225,211,.14); border-radius: 11px; background: linear-gradient(120deg, rgba(183,225,211,.035), transparent 55%), #101016; }
+  .casual-audio { min-width: 0; }
   .casual-video-heading { display: flex; align-items: start; justify-content: space-between; gap: 14px; margin-bottom: 10px; }
   .casual-video-heading .release-year { margin: 0 0 4px; }
   .casual-video-heading h3 { margin: 0; font-size: 14px; font-weight: 640; }
   .casual-video-heading p:last-child { margin: 4px 0 0; color: var(--quiet); font-size: 9px; }
   .casual-video-heading > span { flex: 0 0 auto; padding: 5px 7px; border: 1px solid var(--line); border-radius: 999px; color: var(--quiet); font-size: 7px; font-weight: 700; letter-spacing: .08em; }
-  .casual-video video { display: block; width: 100%; max-height: 620px; aspect-ratio: 4 / 3; border-radius: 8px; background: #08090a; object-fit: contain; }
+  .casual-audio audio { display: block; width: 100%; min-width: 0; height: 38px; accent-color: var(--field-accent); }
+  .casual-video-option { width: 100%; min-width: 0; }
+  .casual-video-option > summary { display: grid; grid-template-columns: 68px minmax(0, 1fr) 20px; align-items: center; gap: 9px; padding: 7px; border: 1px solid rgba(183,225,211,.15); border-radius: 9px; background: rgba(255,255,255,.018); cursor: pointer; list-style: none; }
+  .casual-video-option > summary::-webkit-details-marker { display: none; }
+  .casual-video-option > summary:focus-visible { outline: 2px solid var(--field-accent); outline-offset: 2px; }
+  .casual-video-option > summary img { display: block; width: 68px; height: 51px; border-radius: 6px; object-fit: cover; }
+  .casual-video-option-copy { display: grid; gap: 4px; }
+  .casual-video-option-copy small { color: var(--quiet); font-size: 7px; font-weight: 700; letter-spacing: .08em; }
+  .casual-video-option-copy strong { color: var(--field-accent); font-size: 9px; font-weight: 680; }
+  .casual-video-option-mark { width: 19px; height: 19px; border: 1px solid rgba(183,225,211,.25); color: var(--field-accent); }
+  .casual-video-option[open] { grid-column: 1 / -1; }
+  .casual-video-player { padding-top: 12px; }
+  .casual-video-player video { display: block; width: min(100%, 360px); max-height: 420px; aspect-ratio: 4 / 3; margin: 0 auto; border-radius: 8px; background: #08090a; object-fit: contain; }
   .release-card { min-width: 0; padding: 12px; border: 1px solid var(--line); border-radius: 11px; background: #101016; }
   .release-heading { display: grid; grid-template-columns: 54px minmax(0, 1fr); align-items: center; gap: 10px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
   .release-heading img { display: block; width: 54px; height: auto; aspect-ratio: 1; border-radius: 7px; object-fit: cover; }
@@ -683,11 +720,22 @@ const facebookWorks = [
     .facebook-work-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
 
+  @media (min-width: 441px) and (max-width: 760px) {
+    .music-archive-toggle { padding-right: 32px; }
+  }
+
+  @media (min-width: 761px) and (max-width: 960px) {
+    .theme-music .field-hero { min-height: initial; grid-template-columns: 1fr; gap: 32px; padding-block: 48px 64px; }
+    .theme-music .field-copy { max-width: 660px; }
+    .theme-music .music-art-card { width: min(100%, 760px); justify-self: end; }
+  }
+
   @media (max-width: 760px) {
     .field-hero { min-height: initial; grid-template-columns: 1fr; gap: 40px; padding-block: 45px 65px; }
     .back-link { margin-bottom: 34px; }
     .field-copy h1 { font-size: clamp(3.6rem, 17vw, 5.4rem); }
     .field-artifact { width: 100%; }
+    .music-art-inner { min-height: 280px; }
     .art-direction { grid-template-columns: 1fr; gap: 18px; padding-bottom: 45px; }
     .design-archive-heading { align-items: start; flex-direction: column; gap: 10px; }
     .design-post-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -695,6 +743,9 @@ const facebookWorks = [
     .facebook-work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
     .field-extra { align-items: start; flex-direction: column; }
     .release-list { grid-template-columns: 1fr; }
+    .casual-video { grid-template-columns: 1fr; }
+    .casual-video-option { width: 100%; }
+    .casual-video-option[open] { grid-column: auto; }
   }
 
   @media (max-width: 440px) {
@@ -707,7 +758,11 @@ const facebookWorks = [
     .design-post-copy h3 { font-size: 11px; }
     .design-post-copy > div { align-items: start; flex-direction: column; gap: 5px; }
     .design-post-copy a { font-size: 9px; }
-    .music-archive-toggle { align-items: start; flex-direction: column; gap: 10px; padding: 14px; }
+    .music-archive-toggle { align-items: start; flex-direction: column; gap: 10px; padding: 14px 32px 14px 14px; }
+    .archive-toggle-action { width: 100%; justify-content: space-between; }
+    .music-art-inner { min-height: 230px; gap: 8px; }
+    .music-artwork { min-height: 165px; }
+    .music-art-caption { font-size: 8px; }
     .music-next { gap: 16px; padding: 18px; }
     .music-next-heading { align-items: start; flex-direction: column; gap: 14px; }
     .original-reference { grid-template-columns: 76px minmax(0, 1fr); gap: 12px; }
