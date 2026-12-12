@@ -435,7 +435,7 @@ img { display: block; max-width: 100%; }
   html { scroll-padding-top: 16px; }
   .zolt-page { padding: 0 7px 92px; }
   .zolt-frame { border-radius: 0 0 16px 16px; }
-  .subsite-brand-lockup { top: 12px; left: 36px; gap: 7px; font-size: 9px; }
+  .subsite-brand-lockup { top: 12px; left: 19px; gap: 7px; font-size: 9px; }
   .subsite-brand-lockup img { width: 24px; height: 24px; }
   .zolt-hero { min-height: 650px; align-items: flex-start; padding: 88px 25px 185px; }
   .hero-copy { width: 100%; }
@@ -513,7 +513,7 @@ img { display: block; max-width: 100%; }
 }
 
 @media (max-width: 380px) {
-  .subsite-brand-lockup { left: 32px; }
+  .subsite-brand-lockup { left: 19px; }
   .zolt-hero { min-height: 680px; padding-inline: 19px; }
   .zolt-hero h1 { font-size: 46px; }
   .hero-actions { align-items: flex-start; flex-direction: column; }
