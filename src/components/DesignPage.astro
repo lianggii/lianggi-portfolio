@@ -79,7 +79,7 @@ const year = new Date().getFullYear();
         <div class="design-section-heading"><div><p class="eyebrow"><span class="section-dash"></span>{copy.archiveLabel}</p><h2 id="archive-title">{copy.archiveTitle}</h2><p>{copy.archiveCopy}</p></div><span class="design-section-count">{id ? '10 KARYA' : '10 WORKS'}</span></div>
         <div class="design-grid archive-grid">
           {archive.slice(2).map((work) => <a class="design-work design-work--archive" href={work.url} target="_blank" rel="noreferrer">
-            <div class="design-work-image"><img src={work.image} alt={work.alt} loading="lazy" /><span class="archive-stamp">{work.type}</span><span class="design-open" aria-label={copy.source}>↗</span></div>
+            <div class="design-work-image"><img src={work.image} alt={work.alt} loading="eager" decoding="async" fetchpriority="low" /><span class="archive-stamp">{work.type}</span><span class="design-open" aria-label={copy.source}>↗</span></div>
             <div class="design-work-caption"><span class="work-meta">{work.type} · {id ? work.date : work.dateEn}</span><h3>{work.title}</h3><p class="design-work-context">{copy.personalContext}</p><small>{copy.source} ↗</small></div>
           </a>)}
         </div>

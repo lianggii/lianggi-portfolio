@@ -83,9 +83,9 @@
 @media (max-width: 540px) {
   .field-page { padding: 0 7px 92px; }
   .field-frame { padding-inline: 19px; }
-  .field-hero { min-height: calc(100svh - 4px); padding: 72px 0 84px; }
+  .field-hero { min-height: 0; justify-content: flex-start; padding: 72px 0 84px; }
   .field-hero h1 { max-width: 410px; font-size: clamp(47px, 12vw, 64px); }
-  .field-hero-content { margin-top: 24px; }
+  .field-hero-content { margin-top: 18px; }
   .field-hero-content > p { margin-top: 15px; font-size: 12px; }
   .field-mark { right: 0; bottom: 18%; font-size: 145px; }
   .field-section-heading { align-items: flex-start; gap: 14px; margin-bottom: 23px; }
@@ -193,7 +193,7 @@
 }
 
 @media (max-width: 540px) {
-  .field-page--music .field-hero-content { margin-top: 24px; }
+  .field-page--music .field-hero-content { margin-top: 18px; }
   .field-page--music .field-hero h1 { max-width: 370px; font-size: clamp(39px, 10.6vw, 52px); line-height: 1; }
   .field-page--music .field-hero-content > p { max-width: 390px; margin-top: 15px; font-size: 12px; }
   .music-wave-graphic { height: 160px; animation-duration: 36s; }

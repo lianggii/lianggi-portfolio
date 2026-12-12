@@ -161,11 +161,11 @@
   .design-helix .hrh-count { top: 12px!important; left: 12px!important; padding: 6px 8px; font-size: 7px; }
   .design-helix .hrh-card-img { border-radius: 8px; }
   .design-helix .hrh-cap { font-size: 7px; }
-  .design-hero { padding: 44px 0 30px; }
+  .design-hero { padding: 26px 0 30px; }
   .design-hero-top { align-items: flex-start; }
   .design-hero .eyebrow { max-width: 190px; font-size: 8px; }
   .design-hero-index { font-size: 8px; }
-  .design-hero-content { grid-template-columns: 1fr; gap: 28px; margin-top: 18px; }
+  .design-hero-content { grid-template-columns: 1fr; gap: 18px; margin-top: 10px; }
   .design-hero-copy { padding: 0; }
   .design-hero h1 { max-width: 430px; font-size: clamp(48px, 12vw, 66px); line-height: .96; }
   .design-hero-copy > p { max-width: 440px; margin-top: 15px; font-size: 12px; }
@@ -196,6 +196,9 @@
   .design-work--archive .design-work-image { border-radius: 9px; }
   .archive-stamp { top: 6px; left: 6px; padding: 4px 6px; font-size: 6px; }
   .design-work--archive .design-work-caption h3 { min-height: 2.5em; font-size: 10px; }
+  .design-work--archive .design-work-image img { transition: none; }
+  .archive-stamp { backdrop-filter: none; }
+  .design-open { display: none; }
   .design-work-context { font-size: 8px; }
   .design-note { grid-template-columns: 1fr; gap: 8px; padding: 22px 0; }
   .design-note p { font-size: 11px; }

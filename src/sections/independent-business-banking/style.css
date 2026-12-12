@@ -172,6 +172,7 @@
 
   @media (max-width: 768px) {
     .hero { min-height: 100svh; padding: 76px 20px 88px; }
+    .content { margin: 12px auto auto; }
     .hub-brand-lockup { top: 23px; left: 36px; gap: 7px; font-size: 9px; }
     .hub-brand-lockup img { width: 24px; height: 24px; }
     .desktop { display: none; }

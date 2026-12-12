@@ -72,7 +72,7 @@
 @media (max-width: 600px) {
   .lyven-page { padding: 0 7px 92px; }
   .lyven-frame { padding-inline: 19px; }
-  .lyven-hero { min-height: calc(100svh - 4px); padding: 42px 0 68px; }
+  .lyven-hero { min-height: 0; justify-content: flex-start; padding: 42px 0 120px; }
   .lyven-hero-top { top: 48px; align-items: start; }
   .lyven-eyebrow { gap: 6px; font-size: 8px; letter-spacing: .12em; }
   .lyven-eyebrow > span { width: 13px; }
