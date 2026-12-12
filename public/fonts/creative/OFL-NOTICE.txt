@@ -1,0 +1,7 @@
+Fonts bundled from Google Fonts, with the font files provided by the streetwear-brand-website-template-with-skill-md-and-agents-m-v1 template.
+
+Host Grotesk: https://fonts.google.com/specimen/Host+Grotesk
+Playpen Sans: https://fonts.google.com/specimen/Playpen+Sans
+Playwrite US Modern: https://fonts.google.com/specimen/Playwrite+US+Modern
+
+These typefaces are licensed under the SIL Open Font License 1.1. The font software may be used, studied, modified, and redistributed under that license. See https://openfontlicense.org/ for the license terms.

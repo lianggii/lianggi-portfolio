@@ -1,0 +1,102 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HelixRibbonGallery from './ui/helix-ribbon-gallery';
+import '../styles/zolt.css';
+import '../styles/design.css';
+import '../styles/subsite-type.css';
+
+const lang = Astro.props.lang === 'id' ? 'id' : 'en';
+const id = lang === 'id';
+const teodisi = [
+  { title: 'Islam Lebih dari Sekadar Agama', titleEn: 'Islam Is More Than a Religion', date: '17 Feb 2025', dateEn: 'Feb 17, 2025', image: '/design/2025-02-17-teodisi-post-cover.jpg', alt: 'Sampul post informatif Teodisi.space tentang Islam lebih dari sekadar agama', url: 'https://www.instagram.com/p/DGK6INvvYAo/?img_index=9&evlk=c2ZiOWJhMnhqN2Vy', category: id ? 'POST INFORMATIF' : 'INFORMATIVE POST', context: id ? 'Post edukasi Instagram · makna Islam · Teodisi.space' : 'Educational Instagram post · Islam as a way of life · Teodisi.space' },
+  { title: 'Perjalanan dan Tongkat Nabi Musa', titleEn: 'The Journey and Staff of Prophet Musa', date: '18 Jan 2025', dateEn: 'Jan 18, 2025', image: '/design/2025-01-18-teodisi-selected.jpg', alt: 'Post informatif Teodisi.space tentang perjalanan dan tongkat Nabi Musa', url: 'https://www.instagram.com/p/DE-OloHPv4y/?dmpr=MWZ1Y29kZzY5bGw0', category: id ? 'POST INFORMATIF' : 'INFORMATIVE POST', context: id ? 'Post edukasi Instagram · kisah Nabi Musa · Teodisi.space' : 'Educational Instagram post · Prophet Musa’s story · Teodisi.space' },
+  { title: 'Jin, Hewan dan Ratu Balqis · Part 1', titleEn: 'Jinn, Animals, and Queen Balqis · Part 1', date: '24 Des 2024', dateEn: 'Dec 24, 2024', image: '/design/2024-12-24-teodisi-selected.jpg', alt: 'Sampul carousel Teodisi.space tentang jin, hewan, dan Ratu Balqis', url: 'https://www.instagram.com/p/DD9AlOrv2o5/?knvt=ZGV6cjZxOTQ4MzV6', category: id ? 'POST INFORMATIF' : 'INFORMATIVE POST', context: id ? 'Carousel edukasi · jin, hewan, Ratu Balqis · Teodisi.space' : 'Educational carousel · jinn, animals, Queen Balqis · Teodisi.space' },
+  { title: 'The 7 Deadly Sins', titleEn: 'The 7 Deadly Sins', date: '25 Sep 2024', dateEn: 'Sep 25, 2024', image: '/design/2024-09-25-teodisi-selected.jpg', alt: 'Sampul post Teodisi.space bertajuk The 7 Deadly Sins', url: 'https://www.instagram.com/p/DAUpEeYT9mv/?cnvx=MWtlOGd1NXV4YnM4cg==', category: id ? 'POST INFORMATIF' : 'INFORMATIVE POST', context: id ? 'Post edukasi Instagram · tujuh dosa besar · Teodisi.space' : 'Educational Instagram post · the seven deadly sins · Teodisi.space' },
+];
+const archive = [
+  { title: 'Artoria Pendragon (Fate/Stay Night)', date: '26 Sep 2019', dateEn: 'Sep 26, 2019', image: '/design/facebook-2019/wallpaper-artoria-pendragon-2019-09-26.webp', alt: 'Wallpaper fan art Artoria Pendragon dengan latar hutan merah musim gugur', url: 'https://www.deviantart.com/bimcradz/art/Artoria-Pendragon-(Fate-Stay-Night)-814575669', type: 'WALLPAPER' },
+  { title: 'You Can’t See My Pain', date: '21 Jul 2019', dateEn: 'Jul 21, 2019', image: '/design/facebook-2019/wallpaper-you-cant-see-my-pain-2019-07-21.webp', alt: 'Wallpaper anime bernuansa gelap bertuliskan You Can’t See My Pain', url: "https://www.deviantart.com/bimcradz/art/You-can't-see-my-pain-806472682", type: 'WALLPAPER' },
+  { title: 'Project V4 · Kurumi Tokisaki', date: '29 Jun 2019', dateEn: 'Jun 29, 2019', image: '/design/facebook-2019/wallpaper-project-v4-2019-06-29.webp', alt: 'Wallpaper Project V4 bernuansa merah gelap menampilkan Kurumi Tokisaki', url: 'https://www.deviantart.com/bimcradz/art/Project-V4-803661484', type: 'WALLPAPER' },
+  { title: 'Tokyo Ghoul', date: '26 Mei 2019', dateEn: 'May 26, 2019', image: '/design/facebook-2019/wallpaper-tokyo-ghoul-2019-05-26.webp', alt: 'Wallpaper Tokyo Ghoul merah dan hitam', url: 'https://www.facebook.com/photo.php?fbid=2886257734932131&set=pb.100006437977829.-2207520000&type=3', type: 'WALLPAPER' },
+  { title: 'Anime portrait', date: '24 Mei 2019', dateEn: 'May 24, 2019', image: '/design/facebook-2019/wallpaper-anime-portrait-2019-05-24.webp', alt: 'Wallpaper anime portrait dengan pedang merah menyala', url: 'https://www.facebook.com/photo.php?fbid=2884336785124226&set=pb.100006437977829.-2207520000&type=3', type: 'WALLPAPER' },
+  { title: 'Your Name', date: '17 Feb 2019', dateEn: 'Feb 17, 2019', image: '/design/facebook-2019/header-your-name-2019-02-17.webp', alt: 'Header Your Name dengan warna biru dan ungu', url: 'https://www.facebook.com/photo.php?fbid=2806603696230869&set=pb.100006437977829.-2207520000&type=3', type: 'HEADER' },
+  { title: 'Miku', date: '5 Feb 2019', dateEn: 'Feb 5, 2019', image: '/design/facebook-2019/header-miku-2019-02-05.webp', alt: 'Header Miku warna biru dengan tulisan BimCradz', url: 'https://www.facebook.com/photo.php?fbid=2800979056793333&set=pb.100006437977829.-2207520000&type=3', type: 'HEADER' },
+  { title: 'AGM Nightcore', date: '11 Feb 2019', dateEn: 'Feb 11, 2019', image: '/design/facebook-2019/banner-agm-nightcore-2019-02-11.webp', alt: 'Banner gelap AGM Nightcore dengan tiga karakter anime', url: 'https://www.facebook.com/photo.php?fbid=2801820180042554&set=pb.100006437977829.-2207520000&type=3', type: 'BANNER' },
+  { title: 'Fairy Tail', date: '5 Feb 2019', dateEn: 'Feb 5, 2019', image: '/design/facebook-2019/banner-fairy-tail-2019-02-05.webp', alt: 'Banner merah Fairy Tail dengan beberapa karakter', url: 'https://www.facebook.com/photo.php?fbid=2797068423851063&set=pb.100006437977829.-2207520000&type=3', type: 'BANNER' },
+  { title: 'Anime collage', date: '21 Jan 2019', dateEn: 'Jan 21, 2019', image: '/design/facebook-2019/banner-anime-collage-2019-01-21.webp', alt: 'Banner kolase anime pink dengan lettering BimCradz', url: 'https://www.facebook.com/photo.php?fbid=2784888581735714&set=pb.100006437977829.-2207520000&type=3', type: 'BANNER' },
+  { title: 'Memorize Designer · Tokyo Ghoul', date: '18 Jan 2019', dateEn: 'Jan 18, 2019', image: '/design/facebook-2019/banner-memorize-designer-2019-01-18.webp', alt: 'Banner Tokyo Ghoul bertajuk Memorize Designer', url: 'https://www.facebook.com/photo.php?fbid=2782356165322289&set=pb.100006437977829.-2207520000&type=3', type: 'BANNER' },
+  { title: 'Randi181', date: '20 Jan 2019', dateEn: 'Jan 20, 2019', image: '/design/facebook-2019/banner-randi181-2019-01-20.webp', alt: 'Banner channel Randi181 dengan tautan sosial', url: 'https://www.facebook.com/photo.php?fbid=2783885221836050&set=pb.100006437977829.-2207520000&type=3', type: 'BANNER' },
+];
+const helixProjects = [
+  ...teodisi.map((work) => ({ src: work.image, title: id ? work.title : work.titleEn, href: work.url, context: work.context })),
+  ...archive.slice(0, 2).map((work) => ({ src: work.image, title: work.title, href: work.url, context: id ? 'Karya personal · edit anime' : 'Personal work · anime edit' })),
+];
+const copy = id ? {
+  title: 'Desain dari beberapa babak.', intro: 'Pilihan dari arsip visual yang lebih besar: post informatif dan infografik yang kubuat untuk Teodisi.space pada 2024–2025, serta edit anime personal dari 2019.', heroTag: 'ARSIP VISUAL · BIM', featuredLabel: 'POST INFORMATIF · UNTUK TEODISI.SPACE', featuredTitle: 'Perjalanan dan Tongkat Nabi Musa', featuredLink: 'Lihat post asli', explore: 'Jelajahi karya pilihan', selectedLabel: 'PILIHAN TERBARU', selectedTitle: 'Karya untuk Teodisi.space.', selectedCopy: 'Post media sosial informatif dan infografik yang kubuat pada 2024–2025.', archiveLabel: 'ARSIP LAMA', archiveTitle: 'Facebook, 2019.', archiveCopy: 'Karya ini lama banget dan semuanya bertema anime. Ini edit personal berupa wallpaper, header, dan banner dari arsip yang lebih besar.', personalContext: 'Karya personal · edit anime', noteLabel: 'CATATAN', note: 'Pilihan di halaman ini bukan seluruh karya yang pernah kubuat. Aku hanya menampilkan yang ingin kusimpan di sini.', inquiryLabel: 'KOLABORASI', inquiryTitle: 'Punya kebutuhan desain?', inquiryText: 'Ceritakan tujuan, audiens, dan materi yang kamu butuhkan. Kita bisa membahas apakah pendekatan visual seperti ini cocok untuk proyekmu.', inquiryCta: 'Bahas proyek di Telegram', back: 'Kembali ke hub', hub: 'Kembali ke hub', home: 'Beranda', work: 'PILIHAN', archive: 'ARSIP', contact: 'KONTAK', source: 'LIHAT POST ASLI', year: 'TAHUN', count: 'KARYA DALAM PILIHAN INI', backLabel: 'Kembali ke hub', homeLabel: 'Beranda', featuredLabelHome: 'Karya pilihan', theme: 'Ganti tema'
+} : {
+  title: 'Design, across chapters.', intro: 'A selection from a larger visual archive: informative posts and infographics I designed for Teodisi.space in 2024–2025, alongside personal anime edits from 2019.', heroTag: 'VISUAL ARCHIVE · BIM', featuredLabel: 'INFORMATIVE POST · FOR TEODISI.SPACE', featuredTitle: 'The Journey and Staff of Prophet Musa', featuredLink: 'View original post', explore: 'Explore selected work', selectedLabel: 'A LATER CHAPTER', selectedTitle: 'Work for Teodisi.space.', selectedCopy: 'Informative social posts and infographics I designed between 2024 and 2025.', archiveLabel: 'EARLY ARCHIVE', archiveTitle: 'Facebook, 2019.', archiveCopy: 'These pieces are very old and all anime-themed. Personal edits made as wallpapers, headers, and banners, selected from a larger archive.', noteLabel: 'A NOTE', note: 'This selection is not everything I have made. It is a small set of work I wanted to keep here.', inquiryLabel: 'PROJECT INQUIRIES', inquiryTitle: 'Have a design project in mind?', inquiryText: 'Tell me about the goal, audience, and materials you need. We can see whether this visual approach fits your project.', inquiryCta: 'Discuss it on Telegram', back: 'Back to the hub', hub: 'Back to hub', home: 'Home', work: 'SELECTED', archive: 'ARCHIVE', contact: 'CONTACT', source: 'VIEW ORIGINAL POST', year: 'YEAR', count: 'PIECES IN THIS SELECTION', personalContext: 'Personal work · anime edit', backLabel: 'Back to the hub', homeLabel: 'Home', featuredLabelHome: 'Featured work', theme: 'Toggle theme'
+};
+const year = new Date().getFullYear();
+---
+<BaseLayout lang={lang} title={id ? 'Desain · Abimanyu Lianggi' : 'Design · Abimanyu Lianggi'} description={copy.intro}>
+  <main class="zolt-page design-page">
+    <nav class="nav-dock design-nav" aria-label={id ? 'Navigasi utama' : 'Main navigation'}>
+      <div class="nav-dock-inner">
+        <a class="nav-hub-link" href={id ? '/id/' : '/'} aria-label={copy.hub} title={copy.hub}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5 7 12l7.5 7M7.5 12H21" /></svg><span>{copy.hub}</span></a>
+        <span class="nav-divider" aria-hidden="true"></span>
+        <a href="#top" aria-label={copy.homeLabel} title={copy.homeLabel}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>{copy.homeLabel}</span></a>
+        <a href="#selected" aria-label={copy.work} title={copy.work}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v12H8l-4 4z"/></svg><span>{copy.work}</span></a>
+        <a href="#archive" aria-label={copy.archive} title={copy.archive}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM4 9h16"/><path d="M9 9v11"/></svg><span>{copy.archive}</span></a>
+        <a href="#contact" aria-label={copy.contact} title={copy.contact}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v12H8l-4 4z"/></svg><span>{copy.contact}</span></a>
+        <span class="nav-divider" aria-hidden="true"></span>
+        <a class="nav-lang" href={id ? '/design/' : '/id/design/'} aria-label={id ? 'Switch to English' : 'Ganti ke Bahasa Indonesia'}>{id ? 'EN' : 'ID'}</a>
+        <button class="nav-theme" data-theme-toggle type="button" aria-label={copy.theme} title={copy.theme}><i class="theme-glyphs" aria-hidden="true"><svg class="theme-glyph theme-glyph--sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><svg class="theme-glyph theme-glyph--moon" viewBox="0 0 24 24"><path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5a8.5 8.5 0 1 0 12 12Z"/></svg></i><span>{copy.theme}</span></button>
+      </div>
+    </nav>
+    <div class="zolt-frame design-frame">
+      <section class="design-hero" id="top" aria-labelledby="design-title">
+        <div class="design-hero-top"><p class="eyebrow"><span class="section-dash"></span>{copy.heroTag}</p><span class="design-hero-index">01 <i>/</i> 16</span></div>
+        <div class="design-hero-content">
+          <div class="design-hero-copy">
+            <h1 id="design-title">{copy.title}</h1>
+            <p>{copy.intro}</p>
+            <a class="design-hero-cta" href="#selected">{copy.explore}<span aria-hidden="true">↓</span></a>
+          </div>
+          <a class="design-featured" href="https://www.instagram.com/p/DE-OloHPv4y/?dmpr=MWZ1Y29kZzY5bGw0" target="_blank" rel="noreferrer" aria-label={`${copy.featuredTitle}, ${copy.featuredLink}`}>
+            <img src="/design/2025-01-18-teodisi-selected.jpg" alt={id ? 'Post informatif Teodisi.space tentang perjalanan dan tongkat Nabi Musa' : 'Informative Teodisi.space post about the journey and staff of Prophet Musa'} fetchpriority="high" />
+            <span class="design-featured-meta"><span><small>{copy.featuredLabel}</small><strong>{copy.featuredTitle}</strong></span><i aria-hidden="true">↗</i></span>
+          </a>
+        </div>
+      </section>
+
+      <div id="selected" class="design-helix-anchor" aria-label={id ? 'Galeri animasi karya pilihan' : 'Animated selected work gallery'}>
+        <HelixRibbonGallery client:load galleryOnly className="design-helix" height="100svh" screens={2} greeting={id ? 'Arsip visual' : 'Visual archive'} name="Bim" portrait="/images/abimanyu-lianggi.webp" portraitAlt="" projects={helixProjects} count={id ? '( 06 KARYA PILIHAN )' : '( 06 SELECTED WORKS )'} bio={copy.intro} scrollHint={id ? 'GULIR UNTUK MELIHAT' : 'SCROLL TO REVEAL'} background="var(--zolt-paper)" foreground="var(--zolt-ink)" fontHref={null} links={[]} cta={{ label: '', href: '#archive' }} />
+      </div>
+
+      <section class="design-section old-archive" id="archive" aria-labelledby="archive-title">
+        <div class="design-section-heading"><div><p class="eyebrow"><span class="section-dash"></span>{copy.archiveLabel}</p><h2 id="archive-title">{copy.archiveTitle}</h2><p>{copy.archiveCopy}</p></div><span class="design-section-count">{id ? '10 KARYA' : '10 WORKS'}</span></div>
+        <div class="design-grid archive-grid">
+          {archive.slice(2).map((work) => <a class="design-work design-work--archive" href={work.url} target="_blank" rel="noreferrer">
+            <div class="design-work-image"><img src={work.image} alt={work.alt} loading="lazy" /><span class="archive-stamp">{work.type}</span><span class="design-open" aria-label={copy.source}>↗</span></div>
+            <div class="design-work-caption"><span class="work-meta">{work.type} · {id ? work.date : work.dateEn}</span><h3>{work.title}</h3><p class="design-work-context">{copy.personalContext}</p><small>{copy.source} ↗</small></div>
+          </a>)}
+        </div>
+      </section>
+
+      <aside class="design-note"><span>{copy.noteLabel}</span><p>{copy.note}</p></aside>
+      <section class="design-contact" id="contact" aria-labelledby="design-contact-title">
+        <div><p class="eyebrow"><span class="section-dash"></span>{copy.inquiryLabel}</p><h2 id="design-contact-title">{copy.inquiryTitle}</h2><p>{copy.inquiryText}</p></div>
+        <a class="design-contact-cta" href="https://t.me/lianggii" target="_blank" rel="noreferrer"><span>{copy.inquiryCta}</span><i aria-hidden="true">↗</i></a>
+      </section>
+      <footer class="design-footer"><a class="design-back" href={id ? '/id/' : '/'}><span aria-hidden="true">↖</span>{copy.back}</a><div><a href="https://www.instagram.com/teodisi.space/" target="_blank" rel="noreferrer">TEODISI.SPACE ↗</a><a href="https://www.instagram.com/lingkarlontara_/" target="_blank" rel="noreferrer">LINGKAR LONTARA ↗</a></div><small>Abimanyu Lianggi · {year}</small></footer>
+    </div>
+  </main>
+  <script is:inline>
+    const key = 'lianggi-theme';
+    if (localStorage.getItem(key) === 'dark') document.documentElement.classList.add('dark');
+    document.querySelector('[data-theme-toggle]')?.addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+      localStorage.setItem(key, document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+    });
+  </script>
+</BaseLayout>

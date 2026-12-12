@@ -1,777 +1,148 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import SiteHeader from './SiteHeader.astro';
+import MusicArchive from './MusicArchive';
+import '../styles/zolt.css';
+import '../styles/subsite-type.css';
+import '../styles/field-landing.css';
 
 const lang = Astro.props.lang === 'id' ? 'id' : 'en';
-const slug = Astro.props.slug;
-const isId = lang === 'id';
-const pageCopy = {
-  art: {
-    en: {
-      name: 'lyven', category: 'Digital art', eyebrow: 'LEARNING LOG / EARLY DAYS', title: 'A first chapter in digital art.',
-      intro: 'I’ve only been learning for about a month, so I don’t have any original art to show yet. For now, this page points to the resources, courses, and daily notes that keep my learning in one place.',
-      status: 'On a learning pause', statusCopy: 'I haven’t continued for about three months while life has been busy. I plan to pick it up again when my current commitments are done.', section: 'Looking a little further ahead.',
-      note: 'Learning shelf', noteCopy: 'Resources, courses, and daily learning notes are in the lyven art group.', tiles: ['Resources', 'Courses', 'Daily log'],
-      groupCta: 'Visit the lyven art group', directionEyebrow: 'LONG-TERM DREAM', directionTitle: 'Still learning from the basics.',
-      directionCopy: 'Someday, I hope to draw with the kind of impact I admire in WLOP’s work. For now, I’m learning at my own pace and finding a style that feels like mine.',
-    },
-    id: {
-      name: 'lyven', category: 'Seni digital', eyebrow: 'CATATAN BELAJAR / MASIH DI AWAL', title: 'Babak pertama dalam belajar seni digital.',
-      intro: 'Aku baru belajar sekitar sebulan, jadi belum punya karya seni original untuk ditampilkan. Untuk sekarang, halaman ini mengarah ke materi, kursus, dan catatan harian yang menemani proses belajarku.',
-      status: 'Sedang jeda belajar', statusCopy: 'Sekitar tiga bulan ini aku belum lanjut karena kesibukan. Aku berencana belajar lagi setelah kegiatan yang sedang kujalani selesai.', section: 'Sedikit melihat ke depan.',
-      note: 'Rak belajar', noteCopy: 'Materi, kursus, dan catatan harian belajarku ada di grup art lyven.', tiles: ['Materi', 'Kursus', 'Catatan harian'],
-      groupCta: 'Kunjungi grup art lyven', directionEyebrow: 'CITA-CITA JANGKA PANJANG', directionTitle: 'Masih belajar dari dasar.',
-      directionCopy: 'Suatu hari, aku berharap bisa menggambar sekeren karya WLOP. Sekarang aku belajar dengan ritmeku sendiri sambil mencari gaya yang terasa seperti punyaku.',
-    },
-  },
-  music: {
-    en: {
-      name: 'liang', category: 'Music · vocals & guitar', eyebrow: 'SINGING / GUITAR / RECORDINGS', title: 'Singing and recording as I go.',
-      intro: 'A small home for songs I sing and play on guitar, from casual phone takes to covers I take more time to prepare.',
-      status: 'Making music at my own pace', statusCopy: 'Some recordings are just for fun; others get more time for separate takes and a thoughtful mix.', section: 'Earlier recordings, kept around.',
-    },
-    id: {
-      name: 'liang', category: 'Musik · vokal & gitar', eyebrow: 'NYANYI / GITAR / REKAMAN', title: 'Nyanyi dan merekam sambil jalan.',
-      intro: 'Tempat kecil buat lagu-lagu yang kunyanyikan dan mainkan dengan gitar, dari rekaman santai pakai HP sampai cover yang kusiapkan lebih matang.',
-      status: 'Bikin musik dengan santai', statusCopy: 'Ada rekaman yang dibuat iseng, ada juga yang kusiapkan dengan take terpisah dan mixing.', section: 'Arsip rekaman santai.',
-    },
-  },
-  design: {
-    en: {
-      name: 'bim', category: 'Graphic design · visual communication', eyebrow: 'AN EARLY ARCHIVE / ANIME-HEAVY', title: 'Where my design work began.',
-      intro: 'I started with anime-themed wallpapers, headers, and banners on Facebook. Later, I made informative Instagram carousels and infographics for Teodisi.space. These are old pieces from an earlier chapter.',
-      selectionNote: 'These are my strongest picks from a much larger archive, not everything I’ve made. Other pieces aren’t shown here.',
-      status: 'An older archive', statusCopy: 'The Facebook designs are very old and all anime-themed; the selected Teodisi posts are from 2024–2025.', section: 'Selected work from an earlier chapter.',
-      note: 'Selected Teodisi posts', noteCopy: 'Four post previews · 2024–2025. Original post links are attached.', tiles: ['Islam Lebih dari Sekadar Agama', 'Perjalanan dan Tongkat Nabi Musa', 'Jin, Hewan dan Ratu Balqis', 'The 7 Deadly Sins'],
-    },
-    id: {
-      name: 'bim', category: 'Desain grafis · komunikasi visual', eyebrow: 'ARSIP AWAL / BANYAK TEMA ANIME', title: 'Awal mula aku bikin desain.',
-      intro: 'Aku mulai dari wallpaper, header, dan banner bertema anime di Facebook. Setelah itu, aku membuat carousel informatif dan infografik untuk Teodisi.space. Ini karya-karya lama dari babak sebelumnya.',
-      selectionNote: 'Ini pilihan karya yang menurutku paling oke, bukan seluruh arsip. Masih ada karya lain yang nggak kutampilkan di sini.',
-      status: 'Arsip karya lama', statusCopy: 'Karya Facebook ini sudah lama banget dan semuanya bertema anime; pilihan post Teodisi berasal dari 2024–2025.', section: 'Pilihan karya dari masa lalu.',
-      note: 'Pilihan post Teodisi', noteCopy: 'Empat pratinjau post · 2024–2025. Tautan post asli tersedia.', tiles: ['Islam Lebih dari Sekadar Agama', 'Perjalanan dan Tongkat Nabi Musa', 'Jin, Hewan dan Ratu Balqis', 'The 7 Deadly Sins'],
-    },
-  },
-  dev: {
-    en: {
-      name: 'lianggii', category: 'Android & software', eyebrow: 'ANDROID WORK / BUILDS & SOURCE', title: 'ROM builds, device trees, and apps.',
-      intro: 'Under lianggii, I build and explore custom ROMs, device trees, and software. Here’s a snapshot of the public work, with unofficial builds and device testing clearly marked.',
-      status: 'Unofficial builds & device work', statusCopy: 'MistOS 5.2 and LightningOS 1.1 Android 17 builds are listed for ginkgo. The shared source work also covers willow. miatoll is a device I use and test; no ROM build is listed for it here.', section: 'Android projects',
-      note: 'Builds & source work', noteCopy: 'ROM builds, device-tree sources, and the devices I’m testing.', tiles: ['ginkgo / willow', 'miatoll'],
-      deviceLinkLabel: 'Browse device-tree repositories', second: 'APP PROJECT', secondCopy: 'The repository is now Softly Forward (formerly Flow). A Fedora Linux 0.1.0 release is public; the 1.1.0 source on main is not released yet. Android and Windows builds are not public releases.', link: 'Open Softly Forward repository', service: 'For repair services, visit the separate Lianggi Tech website.',
-    },
-    id: {
-      name: 'lianggii', category: 'Android & software', eyebrow: 'ANDROID / BUILD & SOURCE', title: 'Build ROM, device tree, dan aplikasi.',
-      intro: 'Di bawah nama lianggii, aku mengembangkan dan mengeksplorasi custom ROM, device tree, dan software. Ini ringkasan pekerjaan yang bisa dilihat publik, dengan status build tidak resmi dan pengujian perangkat ditulis jelas.',
-      status: 'Build tidak resmi & device work', statusCopy: 'Build Android 17 MistOS 5.2 dan LightningOS 1.1 tercantum untuk ginkgo. Source bersama juga mencakup willow. miatoll adalah perangkat yang kupakai dan uji; aku belum mencantumkan build ROM untuk perangkat itu.', section: 'Proyek Android',
-      note: 'Build & source', noteCopy: 'Build ROM, source device tree, dan perangkat yang sedang diuji.', tiles: ['ginkgo / willow', 'miatoll'],
-      deviceLinkLabel: 'Lihat repository device tree', second: 'PROYEK APLIKASI', secondCopy: 'Repository-nya sekarang bernama Softly Forward (sebelumnya Flow). Rilis Fedora Linux 0.1.0 sudah tersedia; source 1.1.0 di branch main belum dirilis. Belum ada rilis publik untuk Android dan Windows.', link: 'Buka repository Softly Forward', service: 'Untuk jasa servis, kunjungi website Lianggi Tech yang terpisah.',
-    },
-  },
-};
-const copy = pageCopy[slug]?.[lang] ?? pageCopy.art[lang];
-const title = `${copy.name} | ${copy.category}`;
-const description = copy.intro;
-const hubPath = isId ? '/id/' : '/';
-const musicReleases = [
-  {
-    title: 'Unplugged Covers Vol. I',
-    year: '2024',
-    date: '2024-10-30',
-    dateLabel: isId ? 'Rilisan bertanggal 30 Oktober 2024' : 'Release dated October 30, 2024',
-    cover: '/music/unplugged-vol-1.webp',
-    coverAlt: isId ? 'Artwork Unplugged Covers Vol. I, bertanggal 30 Oktober 2024' : 'Artwork for Unplugged Covers Vol. I, dated October 30, 2024',
-    tracks: [
-      { title: '虹 (Niji)', src: '/music/niji-cover.mp3', credit: isId ? 'Cover' : 'Cover' },
-      { title: 'ひまわりの約束 (Himawari no Yakusoku)', src: '/music/himawari-no-yakusoku-cover.mp3', credit: isId ? 'Cover' : 'Cover' },
-    ],
-  },
-  {
-    title: "Lianggi's Karaoke Session Vol. 1",
-    year: '2025',
-    date: '2025',
-    dateLabel: isId ? 'Direkam pada 2025' : 'Recorded in 2025',
-    cover: '/music/karaoke-session-vol-1.webp',
-    coverAlt: isId ? 'Artwork rilisan Lianggi’s Karaoke Session Vol. 1' : "Artwork for Lianggi's Karaoke Session Vol. 1",
-    tracks: [
-      { title: 'Januari', src: '/music/januari-cover.mp3', credit: isId ? 'Lagu Glenn Fredly · cover liang' : 'Glenn Fredly song · covered by liang' },
-    ],
-  },
-];
-const designPosts = [
-  {
-    title: 'Islam Lebih dari Sekadar Agama',
-    date: '2025-02-17',
-    dateLabel: isId ? '17 Feb 2025 · waktu di ID post' : '17 Feb 2025 · post ID timestamp',
-    image: '/design/2025-02-17-teodisi-post-cover.jpg',
-    width: 1000,
-    height: 1000,
-    alt: isId ? 'Pratinjau cover post informatif Islam Lebih dari Sekadar Agama' : 'Cover preview for the informational post Islam Lebih dari Sekadar Agama',
-    note: isId ? 'Pratinjau post · tautan membuka slide 9' : 'Post preview · link opens slide 9',
-    url: 'https://www.instagram.com/p/DGK6INvvYAo/?img_index=9&evlk=c2ZiOWJhMnhqN2Vy',
-  },
-  {
-    title: 'Perjalanan dan Tongkat Nabi Musa',
-    date: '2025-01-18',
-    dateLabel: isId ? '18 Jan 2025 · waktu di ID post' : '18 Jan 2025 · post ID timestamp',
-    image: '/design/2025-01-18-teodisi-selected.jpg',
-    width: 1000,
-    height: 1000,
-    alt: 'Carousel informatif Teodisi.space tentang perjalanan dan tongkat Nabi Musa',
-    note: 'Teodisi.space · Instagram',
-    url: 'https://www.instagram.com/p/DE-OloHPv4y/?dmpr=MWZ1Y29kZzY5bGw0',
-  },
-  {
-    title: 'Jin, Hewan dan Ratu Balqis · Part 1',
-    date: '2024-12-24',
-    dateLabel: isId ? '24 Des 2024 · waktu di ID post' : '24 Dec 2024 · post ID timestamp',
-    image: '/design/2024-12-24-teodisi-selected.jpg',
-    width: 1000,
-    height: 1000,
-    alt: 'Cover carousel Teodisi.space tentang jin, hewan, dan Ratu Balqis',
-    note: 'Teodisi.space · Instagram',
-    url: 'https://www.instagram.com/p/DD9AlOrv2o5/?knvt=ZGV6cjZxOTQ4MzV6',
-  },
-  {
-    title: 'The 7 Deadly Sins',
-    date: '2024-09-25',
-    dateLabel: isId ? '25 Sep 2024 · waktu di ID post' : '25 Sep 2024 · post ID timestamp',
-    image: '/design/2024-09-25-teodisi-selected.jpg',
-    width: 1080,
-    height: 1080,
-    alt: 'Cover post Teodisi.space bertajuk The 7 Deadly Sins',
-    note: 'Teodisi.space · Instagram',
-    url: 'https://www.instagram.com/p/DAUpEeYT9mv/?cnvx=MWtlOGd1NXV4YnM4cg==',
-  },
-];
-const facebookWorks = [
-  {
-    category: isId ? 'Wallpaper' : 'Wallpapers',
-    items: [
-      { title: 'Artoria Pendragon (Fate/Stay Night)', date: '2019-09-26', dateEn: 'Sep 26, 2019', dateId: '26 Sep 2019', image: '/design/facebook-2019/wallpaper-artoria-pendragon-2019-09-26.webp', alt: 'Wallpaper Artoria Pendragon in a red autumn forest', source: 'https://www.deviantart.com/bimcradz/art/Artoria-Pendragon-(Fate-Stay-Night)-814575669', sourceName: 'DeviantArt' },
-      { title: 'You Can’t See My Pain', date: '2019-07-21', dateEn: 'Jul 21, 2019', dateId: '21 Jul 2019', image: '/design/facebook-2019/wallpaper-you-cant-see-my-pain-2019-07-21.webp', alt: 'Dark anime wallpaper with the words You Can’t See My Pain', source: "https://www.deviantart.com/bimcradz/art/You-can't-see-my-pain-806472682", sourceName: 'DeviantArt' },
-      { title: 'Project V4 · Kurumi Tokisaki', date: '2019-06-29', dateEn: 'Jun 29, 2019', dateId: '29 Jun 2019', image: '/design/facebook-2019/wallpaper-project-v4-2019-06-29.webp', alt: 'Dark red Project V4 wallpaper featuring Kurumi Tokisaki', source: 'https://www.deviantart.com/bimcradz/art/Project-V4-803661484', sourceName: 'DeviantArt' },
-      { title: 'Tokyo Ghoul', date: '2019-05-26', dateEn: 'May 26, 2019', dateId: '26 Mei 2019', image: '/design/facebook-2019/wallpaper-tokyo-ghoul-2019-05-26.webp', alt: 'Tokyo Ghoul wallpaper in a dark red and black palette', source: 'https://www.facebook.com/photo.php?fbid=2886257734932131&set=pb.100006437977829.-2207520000&type=3', sourceName: 'Facebook' },
-      { title: isId ? 'Wallpaper anime' : 'Anime wallpaper', date: '2019-05-24', dateEn: 'May 24, 2019', dateId: '24 Mei 2019', image: '/design/facebook-2019/wallpaper-anime-portrait-2019-05-24.webp', alt: 'Portrait anime wallpaper with a red glowing blade', source: 'https://www.facebook.com/photo.php?fbid=2884336785124226&set=pb.100006437977829.-2207520000&type=3', sourceName: 'Facebook' },
-    ],
-  },
-  {
-    category: isId ? 'Header' : 'Headers',
-    items: [
-      { title: 'Your Name', date: '2019-02-17', dateEn: 'Feb 17, 2019', dateId: '17 Feb 2019', image: '/design/facebook-2019/header-your-name-2019-02-17.webp', alt: 'Your Name header in blue and violet tones', source: 'https://www.facebook.com/photo.php?fbid=2806603696230869&set=pb.100006437977829.-2207520000&type=3', sourceName: 'Facebook' },
-      { title: isId ? 'Header Miku' : 'Miku header', date: '2019-02-05', dateEn: 'Feb 5, 2019', dateId: '5 Feb 2019', image: '/design/facebook-2019/header-miku-2019-02-05.webp', alt: 'Miku header in blue with the text BimCradz', source: 'https://www.facebook.com/photo.php?fbid=2800979056793333&set=pb.100006437977829.-2207520000&type=3', sourceName: 'Facebook' },
-    ],
-  },
-  {
-    category: isId ? 'Banner' : 'Banners',
-    items: [
-      { title: 'AGM Nightcore', date: '2019-02-11', dateEn: 'Feb 11, 2019', dateId: '11 Feb 2019', image: '/design/facebook-2019/banner-agm-nightcore-2019-02-11.webp', alt: 'Dark AGM Nightcore banner with three anime characters', source: 'https://www.facebook.com/photo.php?fbid=2801820180042554&set=pb.100006437977829.-2207520000&type=3', sourceName: 'Facebook' },
-      { title: 'Fairy Tail', date: '2019-02-05', dateEn: 'Feb 5, 2019', dateId: '5 Feb 2019', image: '/design/facebook-2019/banner-fairy-tail-2019-02-05.webp', alt: 'Red Fairy Tail banner with several characters', source: 'https://www.facebook.com/photo.php?fbid=2797068423851063&set=pb.100006437977829.-2207520000&type=3', sourceName: 'Facebook' },
-      { title: isId ? 'Kolase anime pink' : 'Pink anime collage', date: '2019-01-21', dateEn: 'Jan 21, 2019', dateId: '21 Jan 2019', image: '/design/facebook-2019/banner-anime-collage-2019-01-21.webp', alt: 'Pink anime collage banner with BimCradz lettering', source: 'https://www.facebook.com/photo.php?fbid=2784888581735714&set=pb.100006437977829.-2207520000&type=3', sourceName: 'Facebook' },
-      { title: 'Memorize Designer · Tokyo Ghoul', date: '2019-01-18', dateEn: 'Jan 18, 2019', dateId: '18 Jan 2019', image: '/design/facebook-2019/banner-memorize-designer-2019-01-18.webp', alt: 'Tokyo Ghoul banner titled Memorize Designer', source: 'https://www.facebook.com/photo.php?fbid=2782356165322289&set=pb.100006437977829.-2207520000&type=3', sourceName: 'Facebook' },
-      { title: 'Randi181', date: '2019-01-20', dateEn: 'Jan 20, 2019', dateId: '20 Jan 2019', image: '/design/facebook-2019/banner-randi181-2019-01-20.webp', alt: 'Colorful Randi181 channel banner with social links', source: 'https://www.facebook.com/photo.php?fbid=2783885221836050&set=pb.100006437977829.-2207520000&type=3', sourceName: 'Facebook' },
-    ],
-  },
-];
+const id = lang === 'id';
+const slug = Astro.props.slug === 'music' ? 'music' : 'dev';
+const music = slug === 'music';
+const copy = music ? (id ? {
+  title: 'Musik · liang', tag: 'MUSIK · LIANG', headline: 'Suara, gitar, dan lagu yang kusimpan.', intro: 'Ruang untuk rekaman dan cover. Sebagian rekaman lama dibuat santai dengan alat seadanya; semuanya kusimpan sebagai bagian dari proses, bukan patokan produksi saat ini.', workLabel: 'ARSIP REKAMAN', workTitle: 'Dari beberapa waktu yang berbeda.', archiveNote: 'Rekaman 2024–2025 adalah sesi kasual. Rekaman ini bukan gambaran produksi terbaruku.', old: 'REKAMAN KASUAL · 2024', karaoke: 'SESI KARAOKE · 2025', recent: 'REKAMAN KASUAL', niji: 'Niji', himawari: 'Himawari no Yakusoku', januari: 'Januari', cancer: 'Cancer · My Chemical Romance', video: 'Lihat versi video', contactLabel: 'PROYEK MUSIK', contactTitle: 'Ada ide musik yang ingin dibahas?', contactText: 'Ceritakan kebutuhan atau rencana kolaborasimu. Kita bisa mulai dari obrolan singkat.', contactCta: 'Hubungi lewat Telegram', hub: 'Kembali ke hub', home: 'Beranda', work: 'Rekaman', contact: 'Kontak', theme: 'Ganti tema', year: new Date().getFullYear()
+} : {
+  title: 'Music · liang', tag: 'MUSIC · LIANG', headline: 'Vocals, guitar, and songs I keep.', intro: 'A home for recordings and covers. Some older takes were made casually with whatever gear I had; they stay here as part of the process, not as a benchmark for current production.', workLabel: 'RECORDING ARCHIVE', workTitle: 'Recorded at different points in time.', archiveNote: 'The 2024–2025 recordings are casual sessions. They are not a measure of my current production setup.', old: 'CASUAL RECORDING · 2024', karaoke: 'KARAOKE SESSION · 2025', recent: 'CASUAL RECORDING', niji: 'Niji', himawari: 'Himawari no Yakusoku', januari: 'Januari', cancer: 'Cancer · My Chemical Romance', video: 'Watch the video version', contactLabel: 'MUSIC PROJECTS', contactTitle: 'Have a music idea to discuss?', contactText: 'Tell me what you have in mind or how you’d like to collaborate. We can start with a short conversation.', contactCta: 'Message me on Telegram', hub: 'Back to the hub', home: 'Home', work: 'Recordings', contact: 'Contact', theme: 'Toggle theme', year: new Date().getFullYear()
+}) : (id ? {
+  title: 'Aplikasi & Custom ROM Android · lianggii', tag: 'APLIKASI & CUSTOM ROM ANDROID · LIANGGII', headline: 'Aplikasi dan custom ROM Android.', intro: 'Ada dua bidang yang kukerjakan: aplikasi dan custom ROM Android. Di sini ada Softly Forward serta kerja ROM per perangkat, dengan status yang dijelaskan sesuai kondisinya.', workLabel: 'BIDANG KERJA', workTitle: 'Pilihan proyek.', mapLabel: 'DUA BIDANG', appsTab: 'APLIKASI', appsHint: 'Softly Forward', romsTab: 'CUSTOM ROM ANDROID', romsHint: 'Android · perangkat', appLabel: 'APLIKASI PERSONAL · RILIS 1.1.0', appTitle: 'Softly Forward', appText: 'Aplikasi produktivitas offline-first untuk rutinitas, tugas, kalender, catatan, dan jurnal. Rilis publik terbaru menyediakan installer Fedora dan APK pratinjau Android untuk pengujian.', appToday: 'Hari ini', appCaption: 'RUTINITAS · TUGAS · CATATAN', stackLabel: 'STACK DI REPOSITORI', appLink: 'Lihat repositori', releaseLink: 'Lihat rilis', romLabel: 'KERJA CUSTOM ROM TIDAK RESMI', romTitle: 'Custom ROM Android', romText: 'Pilihan kerja build dan source untuk ginkgo/willow. Detail berubah menurut perangkat dan rilis. Artwork di bawah bukan bukti bahwa semua fitur sudah diuji.', deviceLabel: 'PILIH PERANGKAT', ginkgoTarget: 'ginkgo / willow', miatollTarget: 'miatoll', ginkgoStatus: 'BUILD & KERJA SOURCE', ginkgoText: 'Build tidak resmi dan kerja source untuk ginkgo/willow. Status dan fitur mengikuti tiap rilis.', miatollStatus: 'KERJA PERANGKAT', miatollText: 'miatoll termasuk dalam kerja perangkatku. Belum ada build ROM atau status fitur untuk perangkat ini yang ditampilkan.', mist: 'Artwork MistOS 5.2', lightning: 'Artwork LightningOS', profileLink: 'Lihat profil GitHub', contactLabel: 'PROYEK APLIKASI & ANDROID', contactTitle: 'Ada proyek aplikasi atau Android?', contactText: 'Ceritakan kebutuhan aplikasimu atau ruang lingkup kerja Android yang sedang dicari. Kita bisa mulai dari obrolan singkat.', contactCta: 'Bahas proyek lewat Telegram', hub: 'Kembali ke hub', home: 'Beranda', work: 'Proyek', contact: 'Kontak', theme: 'Ganti tema', year: new Date().getFullYear()
+} : {
+  title: 'Apps & Android Custom ROMs · lianggii', tag: 'APPS / ANDROID CUSTOM ROMS · LIANGGII', headline: 'Apps and Android custom ROMs.', intro: 'I work across two areas: apps and Android custom ROMs. This page features Softly Forward and device-specific ROM work, with status stated as it stands.', workLabel: 'AREAS OF WORK', workTitle: 'Selected projects.', mapLabel: 'TWO AREAS', appsTab: 'APPS', appsHint: 'Softly Forward', romsTab: 'ANDROID CUSTOM ROMS', romsHint: 'Android · devices', appLabel: 'PERSONAL APP · RELEASE 1.1.0', appTitle: 'Softly Forward', appText: 'An offline-first productivity app for routines, tasks, calendar, notes, and journaling. The latest public release includes a Fedora installer and an Android preview APK for testing.', appToday: 'Today', appCaption: 'ROUTINES · TASKS · NOTES', stackLabel: 'STACK IN THE REPOSITORY', appLink: 'View repository', releaseLink: 'View releases', romLabel: 'UNOFFICIAL CUSTOM ROM WORK', romTitle: 'Android custom ROMs', romText: 'Selected build and source work for ginkgo/willow. Details vary by device and release. The artwork below does not imply that every feature has been tested.', deviceLabel: 'CHOOSE A DEVICE', ginkgoTarget: 'ginkgo / willow', miatollTarget: 'miatoll', ginkgoStatus: 'BUILD & SOURCE WORK', ginkgoText: 'Unofficial builds and source work for ginkgo/willow. Status and features depend on each release.', miatollStatus: 'DEVICE WORK', miatollText: 'miatoll is part of my device work. No ROM build or feature status for this device is listed here.', mist: 'MistOS 5.2 artwork', lightning: 'LightningOS artwork', profileLink: 'View GitHub profile', contactLabel: 'APP & ANDROID PROJECTS', contactTitle: 'Have an app or Android project?', contactText: 'Share what you need from an app or Android project. We can start with a short conversation about scope and fit.', contactCta: 'Discuss a project on Telegram', hub: 'Back to the hub', home: 'Home', work: 'Projects', contact: 'Contact', theme: 'Toggle theme', year: new Date().getFullYear()
+});
 ---
 
-<BaseLayout lang={lang} title={title} description={description}>
-  <SiteHeader lang={lang} section={slug} />
-  <main class={`field-page theme-${slug}`}>
-    <section class="field-hero wrap" aria-labelledby="field-title">
-      <div class="field-copy">
-        <a class="back-link" href={`${hubPath}#work`}><span aria-hidden="true">←</span> {isId ? 'Kembali ke hub' : 'Back to the hub'}</a>
-        <p class="eyebrow">{copy.eyebrow}</p>
-        <p class="field-category">{copy.category}</p>
-        <h1 id="field-title">{copy.name}<span class="field-period">.</span></h1>
-        <h2>{copy.title}</h2>
-        <p class="field-intro">{copy.intro}</p>
-        <div class="field-state"><span class="state-dot"></span><span><strong>{copy.status}</strong><small>{copy.statusCopy}</small></span></div>
+<BaseLayout lang={lang} title={`${copy.title} · Abimanyu Lianggi`} description={copy.intro}>
+  <main class:list={['zolt-page', 'field-page', music ? 'field-page--music' : 'field-page--dev']}>
+    <nav class="nav-dock field-nav" aria-label={id ? 'Navigasi utama' : 'Main navigation'}>
+      <div class="nav-dock-inner">
+        <a class="nav-hub-link" href={id ? '/id/' : '/'} aria-label={copy.hub} title={copy.hub}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5 7 12l7.5 7M7.5 12H21" /></svg><span>{copy.hub}</span></a>
+        <span class="nav-divider" aria-hidden="true"></span>
+        <a href="#top" aria-label={copy.home} title={copy.home}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z" /></svg><span>{copy.home}</span></a>
+        <a href="#work" aria-label={copy.work} title={copy.work}><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3" /><path d="M3 10h18M9 10v10" /></svg><span>{copy.work}</span></a>
+        <a href="#contact" aria-label={copy.contact} title={copy.contact}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v12H8l-4 4z" /></svg><span>{copy.contact}</span></a>
+        <span class="nav-divider" aria-hidden="true"></span>
+        <a class="nav-lang" href={music ? (id ? '/music/' : '/id/music/') : (id ? '/dev/' : '/id/dev/')} aria-label={id ? 'Switch to English' : 'Ganti ke Bahasa Indonesia'}>{id ? 'EN' : 'ID'}</a>
+        <button class="nav-theme" data-theme-toggle type="button" aria-label={copy.theme} title={copy.theme}><i class="theme-glyphs" aria-hidden="true"><svg class="theme-glyph theme-glyph--sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><svg class="theme-glyph theme-glyph--moon" viewBox="0 0 24 24"><path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5a8.5 8.5 0 1 0 12 12Z"/></svg></i><span>{copy.theme}</span></button>
       </div>
-      <aside class={`field-artifact${slug === 'music' ? ' music-art-card' : ''}`} aria-label={slug === 'music' ? (isId ? 'Ilustrasi abstrak untuk musik liang' : 'Abstract artwork for liang’s music') : copy.note}>
-        {slug !== 'music' && <div class="artifact-label"><span>{copy.note}</span><span>{`01 / ${String(copy.tiles.length).padStart(2, '0')}`}</span></div>}
-        {slug === 'art' ? (
-          <div class="learning-shelf">
-            <div class="learning-shelf-head"><span>LYVEN / STUDY DESK</span><span>01 / 03</span></div>
-            <div class="learning-shelf-mark" aria-hidden="true"><span></span><span></span><span></span></div>
-            <p class="learning-shelf-caption">{isId ? 'Yang sedang kukumpulkan' : 'Things I’m gathering as I learn'}</p>
-            <div class="learning-shelf-list">
-              {copy.tiles.map((tile, index) => <div class="learning-shelf-row"><span>0{index + 1}</span><strong>{tile}</strong><span class="shelf-row-arrow" aria-hidden="true">↗</span></div>)}
-            </div>
-            <a class="learning-group-link" href="https://t.me/lyvenart" target="_blank" rel="noreferrer">{copy.groupCta} <span aria-hidden="true">↗</span></a>
-          </div>
-        ) : slug === 'music' ? (
-          <div class="music-art-inner">
-            <div class="music-art-heading"><span>LIANG / {isId ? 'MUSIK' : 'MUSIC'}</span><span>{isId ? 'SUARA · GITAR' : 'VOICE · GUITAR'}</span></div>
-            <svg class="music-artwork" viewBox="0 0 520 300" aria-hidden="true" preserveAspectRatio="xMidYMid meet">
-              <defs>
-                <radialGradient id="music-art-glow" cx="52%" cy="48%" r="54%">
-                  <stop offset="0" stop-color="#b7e1d3" stop-opacity=".12" />
-                  <stop offset="1" stop-color="#b7e1d3" stop-opacity="0" />
-                </radialGradient>
-              </defs>
-              <circle cx="270" cy="150" r="145" fill="url(#music-art-glow)" />
-              <g fill="none" stroke="#b7e1d3" stroke-linecap="round">
-                <ellipse cx="270" cy="150" rx="188" ry="86" transform="rotate(-13 270 150)" stroke-opacity=".16" />
-                <ellipse cx="270" cy="150" rx="151" ry="112" transform="rotate(24 270 150)" stroke-opacity=".2" />
-                <ellipse cx="270" cy="150" rx="113" ry="74" transform="rotate(-29 270 150)" stroke-opacity=".25" />
-                <path d="M74 157 C111 157 117 151 139 151 C160 151 164 164 186 164 C210 164 214 133 239 133 C263 133 266 174 290 174 C314 174 317 144 340 144 C364 144 371 158 394 158 C416 158 422 151 465 151" stroke-opacity=".78" stroke-width="1.5" />
-                <path d="M95 177 C128 177 133 170 155 170 C177 170 182 181 202 181 C225 181 231 158 252 158 C274 158 277 183 299 183 C322 183 327 166 349 166 C371 166 379 177 402 177 C425 177 433 173 450 173" stroke-opacity=".28" />
-              </g>
-              <circle cx="270" cy="150" r="5" fill="#b7e1d3" fill-opacity=".85" />
-            </svg>
-            <div class="music-art-caption"><span>{isId ? 'Lagu yang kubagikan' : 'Songs I share'}</span><span aria-hidden="true">LIANG</span></div>
-          </div>
-        ) : slug === 'dev' ? (
-          <div class="device-slots">
-            <div class="rom-build-list">
-              <article class="rom-build-card rom-build-card--lightning">
-                <div class="rom-build-meta"><span>{isId ? 'BUILD TIDAK RESMI' : 'UNOFFICIAL BUILD'}</span><small>ANDROID 17 · GINKGO</small></div>
-                <h3>LightningOS <span>1.1 · Ignition</span></h3>
-                <p>{isId ? 'Build Redmi Note 8 (ginkgo) di SourceForge; source bersama mencakup willow.' : 'Redmi Note 8 (ginkgo) build on SourceForge; shared source covers willow.'}</p>
-                <a href="https://sourceforge.net/projects/lianggii-android-roms/files/ginkgo/LightningOS/" target="_blank" rel="noreferrer">{isId ? 'Lihat build & checksum' : 'View builds & checksums'} <span aria-hidden="true">↗</span></a>
-              </article>
-              <article class="rom-build-card rom-build-card--mistos">
-                <div class="rom-build-meta"><span>{isId ? 'BUILD TIDAK RESMI' : 'UNOFFICIAL BUILD'}</span><small>ANDROID 17 · GINKGO</small></div>
-                <h3>MistOS <span>5.2 Stable</span></h3>
-                <p>{isId ? 'Build Redmi Note 8 (ginkgo); varian MINI dan VANILLA tersedia.' : 'Redmi Note 8 (ginkgo) build; MINI and VANILLA variants are listed.'}</p>
-                <a href="https://sourceforge.net/projects/lianggii-android-roms/files/ginkgo/MistOS/5.2%20Stable/" target="_blank" rel="noreferrer">{isId ? 'Lihat build & checksum' : 'View builds & checksums'} <span aria-hidden="true">↗</span></a>
-              </article>
-            </div>
-            <div class="device-source-links" aria-label={isId ? 'Repository source Android' : 'Android source repositories'}>
-              <a href="https://github.com/lianggii/android_device_xiaomi_ginkgo/tree/lineage-24.0" target="_blank" rel="noreferrer">ginkgo device tree ↗</a>
-              <a href="https://github.com/lianggii/android_device_xiaomi_sm6125-common/tree/lineage-24.0" target="_blank" rel="noreferrer">SM6125 common tree ↗</a>
-              <a href="https://github.com/FlopKernel-Series/flop_trinket-mi_kernel/tree/floppy-unity" target="_blank" rel="noreferrer">Floppy kernel ↗</a>
-            </div>
-            <p class="device-work-note">{isId ? 'Fokus source saat ini: integrasi kernel Floppy, XiaomiParts, perilaku kamera, dan Lunaris Dolby. Fitur hanya kutulis berfungsi setelah dicek di perangkat.' : 'Current source focus: Floppy kernel integration, XiaomiParts, camera behavior, and Lunaris Dolby. I only describe features as working after checking them on-device.'}</p>
-          </div>
-          <aside class="device-test-note">
-            <span class="device-test-mark" aria-hidden="true">M</span>
-            <div class="device-test-copy"><span>{isId ? 'PERANGKAT TERPISAH · PENGUJIAN' : 'SEPARATE DEVICE · TESTING'}</span><h3>miatoll</h3><p>{isId ? 'Redmi Note 9 Pro (joyeuse) · perangkat yang kupakai dan uji; belum ada status build ROM yang dicantumkan.' : 'Redmi Note 9 Pro (joyeuse) · a device I use and test; no ROM build status listed.'}</p></div>
-          </aside>
-        ) : slug === 'design' ? (
-          <div class="design-timeline">
-            <article><span>01 / FACEBOOK</span><strong>{isId ? 'Wallpaper, header, banner' : 'Wallpapers, headers, banners'}</strong><small>{isId ? '12 pilihan karya · 2019 · tema anime' : '12 selected pieces · 2019 · anime themes'}</small></article>
-            <div class="design-timeline-line" aria-hidden="true"></div>
-            <article><span>02 / TEODISI.SPACE</span><strong>{isId ? 'Post informatif & infografik' : 'Informative posts & infographics'}</strong><small>{isId ? 'Pilihan post · 2024–2025' : 'Selected posts · 2024–2025'}</small></article>
-          </div>
-        ) : (
-          <div class={`work-slots ${slug === 'music' ? 'work-slots--music' : ''} ${slug === 'design' ? 'work-slots--design' : ''}`}>
-            {copy.tiles.map((tile, index) => <div class="work-slot"><span class="slot-index">0{index + 1}</span><span class="slot-cross" aria-hidden="true">＋</span><strong>{tile}</strong><small>{isId ? 'Placeholder · karya asli menyusul' : 'Placeholder · original work to come'}</small></div>)}
-          </div>
-        )}
-        {slug !== 'dev' ? <p class="artifact-note">{copy.noteCopy}</p> : null}
-      </aside>
-    </section>
+    </nav>
 
-    {slug === 'art' ? (
-      <section class="art-direction wrap" aria-labelledby="art-direction-title">
-        <div><p class="eyebrow">{copy.directionEyebrow}</p><h2 id="art-direction-title">{copy.directionTitle}</h2></div>
-        <p>{copy.directionCopy}</p>
+    <div class="zolt-frame field-frame">
+      <section class:list={['field-hero', music ? 'field-hero--music' : '']} id="top" aria-labelledby="field-title">
+        <p class="eyebrow"><span class="section-dash"></span>{copy.tag}</p>
+        <div class="field-hero-content"><h1 id="field-title">{copy.headline}</h1><p>{copy.intro}</p></div>
+        <a class="field-scroll" href="#work"><span>{id ? 'JELAJAHI KARYA' : 'EXPLORE THE WORK'}</span><i aria-hidden="true">↓</i></a>
+        {music ? <div class="music-wave-wrap" aria-hidden="true">
+          <svg class="music-wave-graphic" viewBox="0 0 1600 240" preserveAspectRatio="none" focusable="false">
+            <g class="music-wave-track">
+              <path d="M0 120 C20 120 28 110 44 110 S68 130 84 130 108 120 124 120 S148 72 164 72 188 168 204 168 228 120 244 120 S268 94 284 94 308 146 324 146 348 120 364 120 S388 104 404 104 428 136 444 136 468 120 484 120 S508 66 524 66 548 174 564 174 588 120 604 120 S628 96 644 96 668 144 684 144 708 120 724 120 S748 109 764 109 784 120 800 120" />
+              <path transform="translate(800 0)" d="M0 120 C20 120 28 110 44 110 S68 130 84 130 108 120 124 120 S148 72 164 72 188 168 204 168 228 120 244 120 S268 94 284 94 308 146 324 146 348 120 364 120 S388 104 404 104 428 136 444 136 468 120 484 120 S508 66 524 66 548 174 564 174 588 120 604 120 S628 96 644 96 668 144 684 144 708 120 724 120 S748 109 764 109 784 120 800 120" />
+            </g>
+            <g class="music-wave-glow">
+              <path d="M0 120 C20 120 28 110 44 110 S68 130 84 130 108 120 124 120 S148 72 164 72 188 168 204 168 228 120 244 120 S268 94 284 94 308 146 324 146 348 120 364 120 S388 104 404 104 428 136 444 136 468 120 484 120 S508 66 524 66 548 174 564 174 588 120 604 120 S628 96 644 96 668 144 684 144 708 120 724 120 S748 109 764 109 784 120 800 120" />
+              <path transform="translate(800 0)" d="M0 120 C20 120 28 110 44 110 S68 130 84 130 108 120 124 120 S148 72 164 72 188 168 204 168 228 120 244 120 S268 94 284 94 308 146 324 146 348 120 364 120 S388 104 404 104 428 136 444 136 468 120 484 120 S508 66 524 66 548 174 564 174 588 120 604 120 S628 96 644 96 668 144 684 144 708 120 724 120 S748 109 764 109 784 120 800 120" />
+            </g>
+          </svg>
+        </div> : <span class="field-mark" aria-hidden="true">{'{ }'}</span>}
       </section>
-    ) : null}
 
-    {slug === 'design' ? (
-      <section class="design-archive wrap" aria-labelledby="design-archive-title">
-        <div class="design-archive-heading">
-          <div><p class="eyebrow">{isId ? 'ARSIP PILIHAN' : 'SELECTED ARCHIVE'}</p><h2 id="design-archive-title">{isId ? 'Dari anime ke desain informatif.' : 'From anime graphics to informative design.'}</h2></div>
-          <p>{isId ? 'Karya Facebook ini sudah lama banget dan semuanya bertema anime. Pilihan dari Teodisi.space datang belakangan, berupa post informatif dan carousel.' : 'The Facebook pieces are very old and all anime-themed. These later Teodisi.space selections are informative posts and carousels.'}</p>
-        </div>
-        <p class="design-selection-note">{copy.selectionNote}</p>
-
-        <div class="design-post-grid">
-          {designPosts.map((post) => (
-            <article class="design-post">
-              <a class="design-post-image" href={post.url} target="_blank" rel="noreferrer" aria-label={`${isId ? 'Buka post sumber:' : 'Open source post:'} ${post.title}`}>
-                <img src={post.image} alt={post.alt} width={post.width} height={post.height} loading="eager" decoding="async" />
-              </a>
-              <div class="design-post-copy">
-                <time class="design-post-date" datetime={post.date}>{post.dateLabel}</time>
-                <h3>{post.title}</h3>
-                <div><small>{post.note}</small><a href={post.url} target="_blank" rel="noreferrer">{isId ? 'Lihat post ↗' : 'View post ↗'}</a></div>
+      {music ? <section class="field-work field-work--music" id="work" aria-labelledby="field-work-title">
+        <div class="field-section-heading"><div><p class="eyebrow"><span class="section-dash"></span>{copy.workLabel}</p><h2 id="field-work-title">{copy.workTitle}</h2><p class="field-archive-note">{copy.archiveNote}</p></div><span class="field-count">04</span></div>
+        <MusicArchive client:load lang={lang} />
+      </section> : <section class="field-work field-work--dev" id="work" aria-labelledby="field-work-title">
+        <div class="field-section-heading"><div><p class="eyebrow"><span class="section-dash"></span>{copy.workLabel}</p><h2 id="field-work-title">{copy.workTitle}</h2></div><span class="field-count">02</span></div>
+        <div class="dev-map" data-dev-map>
+          <p class="dev-map-label">{copy.mapLabel}</p>
+          <div class="dev-domain-switch" role="tablist" aria-label={copy.workLabel}>
+            <button class="dev-domain-tab" type="button" role="tab" id="dev-tab-apps" aria-selected="true" aria-controls="dev-panel-apps" tabindex="0" data-dev-tab="apps">
+              <span class="dev-domain-visual dev-domain-visual--apps" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="7" y="8" width="34" height="30" rx="6"/><path d="M7 16h34M16 16v22M12 12h.01M17 12h.01M22 12h.01"/><path class="dev-icon-detail" d="M22 23h13M22 28h9M22 33h12"/><circle class="dev-icon-detail" cx="12" cy="25" r="2.5"/><circle class="dev-icon-detail" cx="12" cy="33" r="2.5"/></svg></span>
+              <span class="dev-domain-copy"><small>01</small><strong>{copy.appsTab}</strong><i>{copy.appsHint}</i></span>
+            </button>
+            <button class="dev-domain-tab" type="button" role="tab" id="dev-tab-roms" aria-selected="false" aria-controls="dev-panel-roms" tabindex="-1" data-dev-tab="roms">
+              <span class="dev-domain-visual dev-domain-visual--rom" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="13" y="5" width="22" height="38" rx="6"/><path d="M20 10h8M21 37h6"/><path class="dev-icon-detail" d="M5 18h5m-5 0 2-2m-2 2 2 2m36 8h-5m5 0-2-2m2 2-2 2"/><circle class="dev-icon-pulse" cx="24" cy="23" r="4"/></svg></span>
+              <span class="dev-domain-copy"><small>02</small><strong>{copy.romsTab}</strong><i>{copy.romsHint}</i></span>
+            </button>
+          </div>
+          <section class="dev-map-panel" id="dev-panel-apps" role="tabpanel" aria-labelledby="dev-tab-apps" data-dev-panel="apps">
+            <div><p class="field-entry-label">{copy.appLabel}</p><h3>{copy.appTitle}</h3><p>{copy.appText}</p><div class="dev-map-links"><a href="https://github.com/lianggii/softly-forward" target="_blank" rel="noreferrer">{copy.appLink}<span aria-hidden="true">↗</span></a><a href="https://github.com/lianggii/softly-forward/releases" target="_blank" rel="noreferrer">{copy.releaseLink}<span aria-hidden="true">↗</span></a></div></div>
+            <aside class="dev-stack"><div class="dev-app-visual" aria-hidden="true"><div class="dev-app-window"><div class="dev-app-top"><i></i><i></i><i></i><span>SOFTLY FORWARD</span></div><strong>{copy.appToday}</strong><div class="dev-app-row"><b>✓</b><i></i><i></i></div><div class="dev-app-row"><b></b><i></i><i></i></div><div class="dev-app-row"><b></b><i></i><i></i></div><div class="dev-app-progress"><i></i></div></div><span class="dev-app-caption">{copy.appCaption}</span></div><p>{copy.stackLabel}</p><ul><li>TypeScript</li><li>React</li><li>Tauri</li><li>Rust</li></ul></aside>
+          </section>
+          <section class="dev-map-panel dev-map-panel--roms" id="dev-panel-roms" role="tabpanel" aria-labelledby="dev-tab-roms" data-dev-panel="roms" hidden>
+            <div class="dev-rom-heading"><p class="field-entry-label">{copy.romLabel}</p><h3>{copy.romTitle}</h3><p>{copy.romText}</p>
+              <div class="dev-targets" role="group" aria-label={copy.deviceLabel}>
+                <span>{copy.deviceLabel}</span>
+                <button type="button" data-rom-target="ginkgo" aria-pressed="true">{copy.ginkgoTarget}</button>
+                <button type="button" data-rom-target="miatoll" aria-pressed="false">{copy.miatollTarget}</button>
               </div>
-            </article>
-          ))}
+            </div>
+            <div class="dev-rom-target-panel" data-rom-panel="ginkgo">
+              <p class="dev-rom-status">{copy.ginkgoStatus}</p><p class="dev-rom-target-copy">{copy.ginkgoText}</p>
+              <div class="rom-visuals"><figure><img src="/images/roms/mistos-5-2-android-17.webp" alt={copy.mist} loading="lazy" /><figcaption>{copy.mist}</figcaption></figure><figure><img src="/images/roms/lightningos-android-17.webp" alt={copy.lightning} loading="lazy" /><figcaption>{copy.lightning}</figcaption></figure></div>
+              <a class="dev-map-link" href="https://github.com/lianggii" target="_blank" rel="noreferrer">{copy.profileLink}<span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="dev-rom-target-panel" data-rom-panel="miatoll" hidden>
+              <p class="dev-rom-status">{copy.miatollStatus}</p><p class="dev-rom-target-copy">{copy.miatollText}</p>
+              <div class="dev-device-mark" aria-hidden="true"><svg viewBox="0 0 120 160"><rect x="22" y="8" width="76" height="144" rx="18"/><path d="M48 20h24m-17 115h10M4 57h15m-15 0 6-6m-6 6 6 6m106 36h-15m15 0-6-6m6 6-6 6"/><circle cx="60" cy="143" r="2"/></svg><span>miatoll</span></div>
+              <a class="dev-map-link" href="https://github.com/lianggii" target="_blank" rel="noreferrer">{copy.profileLink}<span aria-hidden="true">↗</span></a>
+            </div>
+          </section>
         </div>
+      </section>}
 
-        <p class="design-date-note">{isId ? 'Tanggal Teodisi dibaca dari waktu yang tertanam di ID post Instagram; belum dicocokkan langsung dengan tanggal yang tampil di Instagram.' : 'Teodisi dates are read from the timestamp encoded in each Instagram post ID; I haven’t cross-checked them against Instagram’s displayed dates.'}</p>
-
-        <section class="facebook-archive" aria-labelledby="facebook-archive-title">
-          <header class="facebook-archive-heading">
-            <div><p class="eyebrow">FACEBOOK · 2019</p><h3 id="facebook-archive-title">{isId ? 'Pilihan karya dari masa BimCradz.' : 'A selection from the BimCradz days.'}</h3></div>
-            <p>{isId ? 'Ini pilihan karya lama yang paling kusuka, bukan seluruh arsip. Semua karya Facebook di sini bertema anime.' : 'These are a few older favourites, not the full archive. All the Facebook-era pieces here are anime-themed.'}</p>
-          </header>
-          <div class="facebook-source-groups">
-            {facebookWorks.map((group) => (
-              <section class="facebook-source-group">
-                <div class="facebook-source-heading"><h4>{group.category}</h4><span>{String(group.items.length).padStart(2, '0')}</span></div>
-                <div class="facebook-work-grid">
-                  {group.items.map((item) => (
-                    <article class="facebook-work-card">
-                      <a class="facebook-work-image" href={item.image} target="_blank" rel="noreferrer" aria-label={`${isId ? 'Buka gambar ukuran penuh:' : 'Open full-size image:'} ${item.title}`}>
-                        <img src={item.image} alt={item.alt} loading="lazy" decoding="async" />
-                      </a>
-                      <div class="facebook-work-copy">
-                        <time datetime={item.date}>{isId ? item.dateId : item.dateEn}</time>
-                        <h5>{item.title}</h5>
-                        <a href={item.source} target="_blank" rel="noreferrer">{isId ? `Sumber · ${item.sourceName} ↗` : `Source · ${item.sourceName} ↗`}</a>
-                      </div>
-                    </article>
-                  ))}
-                </div>
-              </section>
-            ))}
-          </div>
-        </section>
+      <section class="field-contact" id="contact" aria-labelledby="field-contact-title">
+        <div><p class="eyebrow"><span class="section-dash"></span>{copy.contactLabel}</p><h2 id="field-contact-title">{copy.contactTitle}</h2><p>{copy.contactText}</p></div>
+        <a class="field-contact-cta" href="https://t.me/lianggii" target="_blank" rel="noreferrer"><span>{copy.contactCta}</span><i aria-hidden="true">↗</i></a>
       </section>
-    ) : null}
-
-    {slug === 'music' ? (
-      <div class="music-content wrap">
-        <section class="music-next" aria-labelledby="music-next-title">
-          <div class="music-next-heading">
-            <div><p class="eyebrow">{isId ? 'LAGU YANG AKAN KICOVER' : 'THE SONG I’M COVERING'}</p><h2 id="music-next-title">Christmas Song</h2><p>{isId ? 'Lagu back number yang sedang kusiapkan sebagai cover pertamaku dengan proses rekaman terpisah.' : 'A back number song I’m preparing as my first cover with separately recorded parts.'}</p></div>
-            <span class="planned-label">{isId ? 'TARGET 1–2 MINGGU' : 'AIMING FOR 1–2 WEEKS'}</span>
-          </div>
-          <div class="original-reference">
-            <a class="original-artwork" href="https://backnumber.info/discography/detail/34/" target="_blank" rel="noreferrer" aria-label={isId ? 'Lihat rilisan original di situs resmi back number' : 'View the original release on back number’s official site'}>
-              <img src="/music/christmas-song-back-number-original.webp" alt={isId ? 'Artwork resmi single Christmas Song oleh back number' : 'Official single artwork for Christmas Song by back number'} width="640" height="640" />
-            </a>
-            <div class="original-track">
-              <p class="original-label">{isId ? 'LAGU ORIGINAL · BACK NUMBER' : 'ORIGINAL TRACK · BACK NUMBER'}</p>
-              <h3>クリスマスソング</h3>
-              <p>{isId ? 'Ini rekaman original back number. Versi cover-ku sedang kusiapkan.' : 'This is the original recording by back number. I’m preparing my own cover.'}</p>
-              <a href="https://backnumber.info/discography/detail/34/" target="_blank" rel="noreferrer">{isId ? 'Rilisan resmi · 2015 ↗' : 'Official release · 2015 ↗'}</a>
-            </div>
-            <div class="original-player">
-              <a class="original-listen" href="https://www.youtube.com/watch?v=JfgOjtq440o" target="_blank" rel="noopener noreferrer">
-                <span class="original-play-icon" aria-hidden="true">▶</span>
-                <span>{isId ? 'Dengarkan lagu original di YouTube ↗' : 'Listen to the original on YouTube ↗'}</span>
-              </a>
-            </div>
-          </div>
-        </section>
-
-        <details class="music-archive">
-          <summary class="music-archive-toggle">
-            <span class="archive-toggle-copy"><span class="eyebrow">{isId ? 'ARSIP KECIL' : 'SMALL ARCHIVE'}</span><strong>{isId ? 'Rekaman audio dan video santai.' : 'Casual audio and video takes.'}</strong><small>{isId ? 'Dikumpulkan sebagai potongan kecil dari proses bermusik.' : 'Small snapshots from along the way.'}</small></span>
-            <span class="archive-toggle-action">{isId ? 'Buka rekaman' : 'Open recordings'} <span class="archive-chevron" aria-hidden="true">+</span></span>
-          </summary>
-          <div class="release-list">
-            <article class="casual-video">
-              <div class="casual-audio">
-                <header class="casual-video-heading">
-                  <div><p class="release-year">{isId ? 'REKAMAN SANTAI' : 'CASUAL RECORDING'}</p><h3>Cancer</h3><p>{isId ? 'My Chemical Romance · mulai verse 2 sampai selesai · direkam seadanya pakai HP.' : 'My Chemical Romance · verse 2 to the end · a casual phone recording.'}</p></div>
-                  <span>{isId ? 'AUDIO' : 'AUDIO ONLY'}</span>
-                </header>
-                <audio controls preload="none" aria-label={isId ? 'Audio cover santai Cancer oleh My Chemical Romance' : 'Casual audio cover of Cancer by My Chemical Romance'}>
-                  <source src="/music/cancer-casual.mp3" type="audio/mpeg" />
-                  {isId ? 'Browser ini belum mendukung pemutar audio.' : 'This browser does not support the audio player.'}
-                </audio>
-              </div>
-              <details class="casual-video-option">
-                <summary>
-                  <img src="/music/cancer-casual-poster.webp" alt="" width="800" height="600" loading="lazy" />
-                  <span class="casual-video-option-copy"><small>{isId ? 'VERSI VIDEO' : 'VIDEO VERSION'}</small><strong>{isId ? 'Lihat video' : 'Watch video'}</strong></span>
-                  <span class="casual-video-option-mark" aria-hidden="true">+</span>
-                </summary>
-                <div class="casual-video-player">
-                  <video controls playsinline preload="none" poster="/music/cancer-casual-poster.webp" width="960" height="720" aria-label={isId ? 'Video cover Cancer oleh My Chemical Romance, mulai verse 2 sampai selesai' : 'Casual video cover of Cancer by My Chemical Romance, from verse 2 to the end'}>
-                    <source src="/music/cancer-casual.mp4" type="video/mp4" />
-                    {isId ? 'Browser ini belum mendukung pemutar video.' : 'This browser does not support the video player.'}
-                  </video>
-                </div>
-              </details>
-            </article>
-            {musicReleases.map((release) => (
-              <article class="release-card">
-                <header class="release-heading">
-                  <img src={release.cover} alt={release.coverAlt} width="640" height="640" loading="lazy" />
-                  <div>
-                    <p class="release-year">{release.dateLabel}</p>
-                    <h3>{release.title}</h3>
-                  </div>
-                </header>
-                <ol class="track-list">
-                  {release.tracks.map((track, index) => (
-                    <li class="track-item">
-                      <div class="track-title"><span class="track-number">0{index + 1}</span><span><strong>{track.title}</strong><small>{track.credit}</small></span></div>
-                      <audio controls preload="none" aria-label={`${track.title} · ${release.title}`}><source src={track.src} type="audio/mpeg" />{isId ? 'Browser ini belum mendukung pemutar audio.' : 'This browser does not support the audio player.'}</audio>
-                    </li>
-                  ))}
-                </ol>
-              </article>
-            ))}
-          </div>
-        </details>
-      </div>
-    ) : null}
-
-    {slug === 'dev' ? (
-      <section class="field-extra wrap">
-        <div class="extra-copy"><p class="eyebrow">{copy.second}</p><h2>Softly Forward <span>↗</span></h2><p>{copy.secondCopy}</p></div>
-        <a class="button button--primary" href="https://github.com/lianggii/softly-forward" target="_blank" rel="noreferrer">{copy.link} <span aria-hidden="true">↗</span></a>
-      </section>
-    ) : null}
-
-    <section class="field-bottom wrap">
-      {slug === 'dev' ? (
-        <p>{copy.service} <a href="https://lianggitech.my.id" target="_blank" rel="noreferrer">Lianggi Tech ↗</a></p>
-      ) : (
-        <p>{isId ? 'Dukungan untuk karyaku mencakup semua bidang.' : 'Support for my work covers every field.'} <a href={`${hubPath}#contact`}>{isId ? 'Lihat opsi dukungan' : 'See support options'} ↗</a></p>
-      )}
-      <a href={hubPath}>{isId ? 'Semua bidang' : 'All fields'} <span aria-hidden="true">↗</span></a>
-    </section>
+      <footer class="field-footer"><a class="field-back" href={id ? '/id/' : '/'}><span aria-hidden="true">↖</span>{copy.hub}</a><small>Abimanyu Lianggi · {copy.year}</small></footer>
+    </div>
   </main>
+  <script is:inline>
+    const key = 'lianggi-theme';
+    if (localStorage.getItem(key) === 'dark') document.documentElement.classList.add('dark');
+    document.querySelector('[data-theme-toggle]')?.addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+      localStorage.setItem(key, document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+    });
+    document.querySelectorAll('[data-dev-map]').forEach((map) => {
+      const tabs = [...map.querySelectorAll('[data-dev-tab]')];
+      const panels = [...map.querySelectorAll('[data-dev-panel]')];
+      const activate = (index, focus = false) => {
+        tabs.forEach((tab, i) => {
+          const active = i === index;
+          tab.setAttribute('aria-selected', String(active));
+          tab.tabIndex = active ? 0 : -1;
+          if (focus && active) tab.focus();
+        });
+        panels.forEach((panel, i) => { panel.hidden = i !== index; });
+      };
+      tabs.forEach((tab, index) => {
+        tab.addEventListener('click', () => activate(index));
+        tab.addEventListener('keydown', (event) => {
+          let next = index;
+          if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
+          else if (event.key === 'ArrowLeft') next = (index - 1 + tabs.length) % tabs.length;
+          else if (event.key === 'Home') next = 0;
+          else if (event.key === 'End') next = tabs.length - 1;
+          else return;
+          event.preventDefault();
+          activate(next, true);
+        });
+      });
+      const targetButtons = [...map.querySelectorAll('[data-rom-target]')];
+      const targetPanels = [...map.querySelectorAll('[data-rom-panel]')];
+      targetButtons.forEach((button) => button.addEventListener('click', () => {
+        const target = button.dataset.romTarget;
+        targetButtons.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+        targetPanels.forEach((panel) => { panel.hidden = panel.dataset.romPanel !== target; });
+      }));
+    });
+  </script>
 </BaseLayout>
-
-<style>
-  .field-page { min-height: 100vh; --field-accent: #c4b5fd; --field-glow: rgba(196,181,253,.1); background: radial-gradient(ellipse at 88% 6%, var(--field-glow), transparent 34rem); }
-  .theme-art { --field-accent: #e5a5c6; --field-glow: rgba(229,165,198,.13); }
-  .theme-music { --field-accent: #b7e1d3; --field-glow: rgba(183,225,211,.1); }
-  .theme-design { --field-accent: #edc583; --field-glow: rgba(237,197,131,.1); }
-  .theme-dev { --field-accent: #9fd8ce; --field-glow: rgba(91,190,177,.11); }
-
-  .field-hero {
-    display: grid;
-    min-height: 610px;
-    grid-template-columns: 1.05fr .95fr;
-    align-items: center;
-    gap: 7vw;
-    padding-block: 72px 90px;
-  }
-
-  .field-copy { max-width: 540px; }
-  .back-link { display: flex; width: max-content; align-items: center; gap: 9px; margin-bottom: 43px; color: var(--muted); font-size: 11px; font-weight: 650; }
-  .back-link:hover { color: var(--text); }
-  .back-link span { color: var(--field-accent); font-size: 15px; }
-  .field-copy .eyebrow { display: flex; width: max-content; color: var(--field-accent); }
-  .field-category { margin: 16px 0 0; color: var(--muted); font-size: 12px; }
-  .field-copy h1 { margin: 4px 0 0; font-size: clamp(3.8rem, 8vw, 6.2rem); font-weight: 570; letter-spacing: -.08em; line-height: .98; }
-  .field-period { color: var(--field-accent); }
-  .field-copy h2 { max-width: 490px; margin: 22px 0 14px; font-size: clamp(1.35rem, 2.8vw, 2rem); font-weight: 520; letter-spacing: -.04em; line-height: 1.2; }
-  .field-intro { max-width: 480px; color: var(--muted); font-size: 14px; }
-  .field-state { display: flex; align-items: start; gap: 11px; margin-top: 27px; }
-  .state-dot { width: 8px; height: 8px; flex: 0 0 auto; margin-top: 6px; border-radius: 50%; background: var(--field-accent); box-shadow: 0 0 15px var(--field-glow); }
-  .field-state span:last-child { display: grid; gap: 2px; }
-  .field-state strong { font-size: 11px; font-weight: 680; }
-  .field-state small { color: var(--quiet); font-size: 10px; }
-
-  .field-artifact { position: relative; padding: 20px; border: 1px solid var(--line); border-radius: 18px; background: radial-gradient(ellipse at 50% 0%, var(--field-glow), transparent 62%), #101016; }
-  .artifact-label { display: flex; justify-content: space-between; gap: 14px; margin-bottom: 17px; color: var(--quiet); font-size: 8px; font-weight: 750; letter-spacing: .11em; text-transform: uppercase; }
-  .work-slots { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .work-slot { position: relative; display: flex; min-height: 128px; flex-direction: column; justify-content: end; overflow: hidden; padding: 13px; border: 1px dashed color-mix(in srgb, var(--field-accent), transparent 68%); border-radius: 11px; background: rgba(255,255,255,.018); }
-  .work-slot:first-child { min-height: 205px; grid-row: span 2; }
-  .slot-index { position: absolute; top: 12px; left: 13px; color: var(--field-accent); font-size: 8px; font-weight: 750; letter-spacing: .1em; }
-  .slot-cross { position: absolute; top: 50%; left: 50%; color: var(--field-accent); font-size: 23px; font-weight: 300; transform: translate(-50%, -60%); opacity: .72; }
-  .work-slot strong { font-size: 10px; font-weight: 650; }
-  .work-slot small { margin-top: 2px; color: var(--quiet); font-size: 8px; line-height: 1.4; }
-  .work-slots--design .work-slot { min-height: 140px; }
-  .work-slots--design .work-slot:first-child { min-height: 290px; grid-row: span 2; }
-  .artifact-note { margin: 14px 0 0; color: var(--quiet); font-size: 9px; }
-
-  .music-art-inner { display: grid; min-height: 310px; grid-template-rows: auto minmax(0, 1fr) auto; align-items: center; gap: 10px; overflow: hidden; }
-  .music-art-heading, .music-art-caption { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 12px; color: var(--field-accent); font-size: 8px; font-weight: 720; letter-spacing: .11em; text-transform: uppercase; }
-  .music-art-heading span:last-child { color: var(--quiet); font-size: 7px; }
-  .music-artwork { display: block; width: 100%; height: 100%; min-height: 220px; max-height: 260px; overflow: visible; }
-  .music-art-caption { color: var(--muted); font-size: 9px; letter-spacing: .06em; text-transform: none; }
-  .music-art-caption span:last-child { color: var(--quiet); font-size: 7px; letter-spacing: .12em; }
-
-  .music-content { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; gap: 21px; padding-bottom: 64px; }
-  .music-content > * { width: 100%; min-width: 0; }
-  .music-next { display: grid; gap: 17px; padding: 20px 22px; border: 1px solid rgba(183,225,211,.2); border-radius: 15px; background: linear-gradient(105deg, rgba(183,225,211,.08), rgba(183,225,211,.015) 62%); }
-  .music-next-heading { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-  .music-next .eyebrow { margin: 0; color: var(--field-accent); }
-  .music-next h2 { margin: 5px 0; font-size: 21px; font-weight: 600; letter-spacing: -.04em; }
-  .music-next p:last-child { max-width: 660px; margin: 0; color: var(--muted); font-size: 11px; }
-  .planned-label { flex: 0 0 auto; padding: 7px 10px; border: 1px solid rgba(183,225,211,.24); border-radius: 999px; color: var(--field-accent); font-size: 8px; font-weight: 720; letter-spacing: .08em; }
-  .original-reference { display: grid; grid-template-columns: 96px minmax(0, 1fr) minmax(260px, .9fr); align-items: center; gap: 18px; padding-top: 17px; border-top: 1px solid rgba(183,225,211,.14); }
-  .original-artwork { display: block; width: 96px; overflow: hidden; border: 1px solid rgba(183,225,211,.17); border-radius: 9px; background: rgba(255,255,255,.03); }
-  .original-artwork img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
-  .original-track { min-width: 0; }
-  .original-track .original-label { margin: 0 0 5px; color: var(--field-accent); font-size: 8px; font-weight: 720; letter-spacing: .09em; }
-  .original-track h3 { margin: 0; font-size: 15px; font-weight: 640; line-height: 1.25; }
-  .original-track p:not(.original-label) { margin: 6px 0; color: var(--muted); font-size: 10px; }
-  .original-track a { color: var(--field-accent); font-size: 9px; font-weight: 650; }
-  .original-player { display: grid; width: 100%; min-height: 118px; place-items: center; overflow: hidden; border: 1px solid rgba(183,225,211,.14); border-radius: 9px; background: radial-gradient(ellipse at 78% 25%, rgba(139,100,159,.2), transparent 48%), #090b0b; }
-  .original-listen { display: flex; align-items: center; gap: 11px; padding: 12px 16px; color: var(--field-accent); font-size: 10px; font-weight: 680; text-decoration: none; }
-  .original-listen:hover { color: #fff; }
-  .original-play-icon { display: grid; width: 32px; height: 32px; flex: 0 0 32px; place-items: center; padding-left: 2px; border: 1px solid rgba(183,225,211,.35); border-radius: 50%; color: var(--field-accent); font-size: 10px; }
-
-  .music-archive { display: block; width: 100%; min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 14px; background: rgba(255,255,255,.012); }
-  .music-archive-toggle { display: flex; width: 100%; min-width: 0; align-items: center; justify-content: space-between; gap: 18px; padding: 16px 33px 16px 18px; cursor: pointer; list-style: none; }
-  .music-archive-toggle::-webkit-details-marker { display: none; }
-  .music-archive-toggle:focus-visible { outline: 2px solid var(--field-accent); outline-offset: -3px; }
-  .archive-toggle-copy { display: grid; gap: 4px; }
-  .archive-toggle-copy .eyebrow { margin: 0; color: var(--quiet); }
-  .archive-toggle-copy strong { font-size: 13px; font-weight: 620; }
-  .archive-toggle-copy small { color: var(--quiet); font-size: 10px; }
-  .archive-toggle-action { display: flex; align-items: center; gap: 9px; flex: 0 0 auto; color: var(--field-accent); font-size: 9px; font-weight: 670; }
-  .archive-chevron, .casual-video-option-mark { position: relative; display: grid; flex: 0 0 auto; place-items: center; border-radius: 50%; font-size: 0; }
-  .archive-chevron { width: 22px; height: 22px; border: 1px solid rgba(183,225,211,.24); }
-  .archive-chevron::before, .archive-chevron::after, .casual-video-option-mark::before, .casual-video-option-mark::after { position: absolute; top: 50%; left: 50%; width: 8px; height: 1px; border-radius: 1px; background: currentColor; content: ''; transform-origin: center; transition: transform 180ms ease; }
-  .archive-chevron::before, .casual-video-option-mark::before { transform: translate(-50%, -50%) rotate(0deg); }
-  .archive-chevron::after, .casual-video-option-mark::after { transform: translate(-50%, -50%) rotate(90deg); }
-  .music-archive[open] .archive-chevron::before, .casual-video-option[open] .casual-video-option-mark::before { transform: translate(-50%, -50%) rotate(45deg); }
-  .music-archive[open] .archive-chevron::after, .casual-video-option[open] .casual-video-option-mark::after { transform: translate(-50%, -50%) rotate(135deg); }
-  .release-list { display: grid; width: 100%; min-width: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 0 12px 12px; }
-  .casual-video { display: grid; grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr) 188px; align-items: center; gap: 18px; min-width: 0; overflow: hidden; padding: 13px; border: 1px solid rgba(183,225,211,.14); border-radius: 11px; background: linear-gradient(120deg, rgba(183,225,211,.035), transparent 55%), #101016; }
-  .casual-audio { min-width: 0; }
-  .casual-video-heading { display: flex; align-items: start; justify-content: space-between; gap: 14px; margin-bottom: 10px; }
-  .casual-video-heading .release-year { margin: 0 0 4px; }
-  .casual-video-heading h3 { margin: 0; font-size: 14px; font-weight: 640; }
-  .casual-video-heading p:last-child { margin: 4px 0 0; color: var(--quiet); font-size: 9px; }
-  .casual-video-heading > span { flex: 0 0 auto; padding: 5px 7px; border: 1px solid var(--line); border-radius: 999px; color: var(--quiet); font-size: 7px; font-weight: 700; letter-spacing: .08em; }
-  .casual-audio audio { display: block; width: 100%; min-width: 0; height: 38px; accent-color: var(--field-accent); }
-  .casual-video-option { width: 100%; min-width: 0; }
-  .casual-video-option > summary { display: grid; grid-template-columns: 68px minmax(0, 1fr) 20px; align-items: center; gap: 9px; padding: 7px; border: 1px solid rgba(183,225,211,.15); border-radius: 9px; background: rgba(255,255,255,.018); cursor: pointer; list-style: none; }
-  .casual-video-option > summary::-webkit-details-marker { display: none; }
-  .casual-video-option > summary:focus-visible { outline: 2px solid var(--field-accent); outline-offset: 2px; }
-  .casual-video-option > summary img { display: block; width: 68px; height: 51px; border-radius: 6px; object-fit: cover; }
-  .casual-video-option-copy { display: grid; gap: 4px; }
-  .casual-video-option-copy small { color: var(--quiet); font-size: 7px; font-weight: 700; letter-spacing: .08em; }
-  .casual-video-option-copy strong { color: var(--field-accent); font-size: 9px; font-weight: 680; }
-  .casual-video-option-mark { width: 19px; height: 19px; border: 1px solid rgba(183,225,211,.25); color: var(--field-accent); }
-  .casual-video-option[open] { grid-column: 1 / -1; }
-  .casual-video-player { padding-top: 12px; }
-  .casual-video-player video { display: block; width: min(100%, 360px); max-height: 420px; aspect-ratio: 4 / 3; margin: 0 auto; border-radius: 8px; background: #08090a; object-fit: contain; }
-  .release-card { min-width: 0; padding: 12px; border: 1px solid var(--line); border-radius: 11px; background: #101016; }
-  .release-heading { display: grid; grid-template-columns: 54px minmax(0, 1fr); align-items: center; gap: 10px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
-  .release-heading img { display: block; width: 54px; height: auto; aspect-ratio: 1; border-radius: 7px; object-fit: cover; }
-  .release-year { margin: 0 0 4px; color: var(--field-accent); font-size: 7px; font-weight: 680; letter-spacing: .06em; text-transform: uppercase; }
-  .release-heading h3 { margin: 0; font-size: 11px; font-weight: 620; letter-spacing: -.02em; line-height: 1.25; }
-  .track-list { display: grid; gap: 11px; margin: 0; padding: 11px 0 0; list-style: none; }
-  .track-item { display: grid; gap: 5px; }
-  .track-title { display: flex; align-items: start; gap: 8px; }
-  .track-number { padding-top: 1px; color: var(--field-accent); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 8px; }
-  .track-title > span:last-child { display: grid; min-width: 0; gap: 1px; }
-  .track-title strong { overflow-wrap: anywhere; font-size: 10px; font-weight: 640; }
-  .track-title small { color: var(--quiet); font-size: 8px; }
-  .track-item audio { display: block; width: 100%; min-width: 0; height: 34px; accent-color: var(--field-accent); }
-
-  /* Tiap bidang punya suasana sendiri; semua bidang tetap satu bagian dari hub. */
-  .theme-art .field-artifact {
-    border-radius: 5px;
-    background:
-      repeating-linear-gradient(0deg, transparent 0 27px, rgba(229,165,198,.035) 27px 28px),
-      linear-gradient(145deg, rgba(229,165,198,.08), transparent 45%), #101016;
-    box-shadow: 5px 5px 0 rgba(229,165,198,.055);
-  }
-  .theme-art .work-slot {
-    border-style: solid;
-    border-radius: 3px;
-    background:
-      linear-gradient(rgba(229,165,198,.035) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(229,165,198,.035) 1px, transparent 1px),
-      rgba(255,255,255,.012);
-    background-size: 18px 18px;
-  }
-  .theme-art .slot-cross { font-size: 18px; }
-
-  .learning-shelf {
-    position: relative;
-    overflow: hidden;
-    padding: 16px;
-    border: 1px solid color-mix(in srgb, var(--field-accent), transparent 72%);
-    border-radius: 5px;
-    background:
-      repeating-linear-gradient(0deg, transparent 0 27px, rgba(229,165,198,.035) 27px 28px),
-      linear-gradient(145deg, rgba(229,165,198,.09), transparent 52%),
-      #101016;
-    box-shadow: 5px 5px 0 rgba(229,165,198,.055);
-  }
-  .learning-shelf-head { display: flex; justify-content: space-between; gap: 10px; color: var(--quiet); font-size: 8px; font-weight: 750; letter-spacing: .1em; }
-  .learning-shelf-mark { position: relative; display: flex; height: 112px; align-items: center; justify-content: center; margin: 10px 0 4px; }
-  .learning-shelf-mark span { position: absolute; width: 64px; aspect-ratio: 1; border: 1px solid rgba(229,165,198,.2); border-radius: 50%; }
-  .learning-shelf-mark span:nth-child(2) { width: 92px; border-color: rgba(229,165,198,.14); }
-  .learning-shelf-mark span:nth-child(3) { width: 120px; border-style: dashed; border-color: rgba(229,165,198,.11); }
-  .learning-shelf-caption { margin: 0 0 8px; color: var(--muted); font-size: 10px; }
-  .learning-shelf-list { display: grid; }
-  .learning-shelf-row { display: grid; grid-template-columns: 28px minmax(0,1fr) 14px; align-items: center; gap: 8px; min-height: 37px; border-top: 1px solid rgba(229,165,198,.12); }
-  .learning-shelf-row > span:first-child { color: var(--field-accent); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 8px; }
-  .learning-shelf-row strong { font-size: 10px; font-weight: 600; }
-  .shelf-row-arrow { color: var(--field-accent); font-size: 11px; }
-  .learning-group-link { display: flex; min-height: 40px; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; padding: 0 12px; border: 1px solid color-mix(in srgb, var(--field-accent), transparent 58%); border-radius: 4px; color: var(--field-accent); font-size: 10px; font-weight: 680; transition: background 160ms ease; }
-  .learning-group-link:hover { background: rgba(229,165,198,.07); }
-
-  .art-direction { display: grid; grid-template-columns: minmax(0,1fr) minmax(260px,.82fr); align-items: center; gap: clamp(28px,6vw,78px); padding-block: 27px 60px; border-top: 1px solid var(--line); }
-  .art-direction .eyebrow { color: var(--field-accent); }
-  .art-direction h2 { max-width: 520px; margin: 9px 0 0; font-size: clamp(1.45rem,3vw,2rem); font-weight: 540; letter-spacing: -.045em; line-height: 1.18; }
-  .art-direction > p { margin: 0; padding: 17px 19px; border-left: 2px solid var(--field-accent); background: linear-gradient(110deg, rgba(229,165,198,.055), transparent 75%); color: var(--muted); font-size: 12px; }
-
-  .theme-music .field-artifact {
-    border-radius: 24px;
-    background: radial-gradient(ellipse at 80% 22%, rgba(183,225,211,.13), transparent 48%), #101016;
-  }
-  .theme-design .field-artifact {
-    border-radius: 4px;
-    background:
-      linear-gradient(135deg, rgba(237,197,131,.085), transparent 46%),
-      #101016;
-  }
-  .theme-design .work-slot {
-    border-style: solid;
-    border-radius: 2px;
-    background:
-      linear-gradient(rgba(237,197,131,.045) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(237,197,131,.045) 1px, transparent 1px),
-      rgba(255,255,255,.012);
-    background-size: 14px 14px;
-  }
-  .theme-design .work-slot:first-child { border-color: rgba(237,197,131,.38); }
-  .theme-design .slot-cross { font-size: 17px; }
-  .design-timeline { display: grid; gap: 0; padding: 8px 0; }
-  .design-timeline article { display: grid; gap: 5px; padding: 17px 14px; border: 1px solid rgba(237,197,131,.18); background: rgba(255,255,255,.018); }
-  .design-timeline article:first-child { border-radius: 3px 3px 0 0; }
-  .design-timeline article:last-child { border-radius: 0 0 3px 3px; }
-  .design-timeline article > span { color: var(--field-accent); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 8px; font-weight: 750; letter-spacing: .12em; }
-  .design-timeline article strong { font-size: 13px; font-weight: 620; letter-spacing: -.02em; }
-  .design-timeline article small { color: var(--quiet); font-size: 9px; }
-  .design-timeline-line { height: 17px; margin-left: 25px; border-left: 1px solid rgba(237,197,131,.3); }
-
-  .design-archive { padding-block: 0 66px; }
-  .design-archive-heading { display: flex; align-items: end; justify-content: space-between; gap: 28px; margin-bottom: 21px; }
-  .design-archive-heading .eyebrow { margin: 0; color: var(--field-accent); }
-  .design-archive-heading h2 { max-width: 610px; margin: 8px 0 0; font-size: clamp(1.55rem, 3.6vw, 2.35rem); font-weight: 540; letter-spacing: -.055em; line-height: 1.12; }
-  .design-archive-heading > p { max-width: 330px; margin: 0 0 2px; color: var(--muted); font-size: 11px; }
-  .design-selection-note { margin: -8px 0 16px; color: var(--quiet); font-size: 10px; }
-  .design-post-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
-  .design-post { min-width: 0; overflow: hidden; border: 1px solid rgba(237,197,131,.15); border-radius: 5px; background: linear-gradient(150deg, rgba(237,197,131,.035), transparent 48%), #101016; }
-  .design-post-image { position: relative; display: block; overflow: hidden; background: #141418; }
-  .design-post-image img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; transition: transform 220ms ease; }
-  .design-post-image:hover img { transform: scale(1.025); }
-  .design-post-copy { display: grid; gap: 5px; padding: 12px; }
-  .design-post-date { margin: 0; color: var(--field-accent); font-size: 8px; font-weight: 680; letter-spacing: .055em; }
-  .design-post-copy h3 { min-height: 2.4em; margin: 0; font-size: 12px; font-weight: 630; letter-spacing: -.015em; line-height: 1.25; }
-  .design-post-copy > div { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 7px; border-top: 1px solid var(--line); }
-  .design-post-copy small { color: var(--quiet); font-size: 8px; line-height: 1.35; }
-  .design-post-copy a { flex: 0 0 auto; color: var(--field-accent); font-size: 8px; font-weight: 680; }
-  .design-date-note { margin: 12px 0 0; color: var(--quiet); font-size: 9px; }
-  .facebook-archive { margin-top: 36px; padding-top: 27px; border-top: 1px solid var(--line); }
-  .facebook-archive-heading { display: flex; align-items: end; justify-content: space-between; gap: 28px; margin-bottom: 24px; }
-  .facebook-archive-heading .eyebrow { margin: 0; color: var(--field-accent); }
-  .facebook-archive-heading h3 { margin: 8px 0 0; font-size: clamp(1.3rem, 2.7vw, 1.8rem); font-weight: 560; letter-spacing: -.045em; line-height: 1.15; }
-  .facebook-archive-heading > p { max-width: 330px; margin: 0 0 2px; color: var(--muted); font-size: 10px; }
-  .facebook-source-groups { display: grid; gap: 29px; }
-  .facebook-source-group { min-width: 0; }
-  .facebook-source-heading { display: flex; align-items: center; gap: 10px; margin-bottom: 11px; }
-  .facebook-source-heading h4 { margin: 0; color: var(--field-accent); font-size: 9px; font-weight: 720; letter-spacing: .1em; text-transform: uppercase; }
-  .facebook-source-heading span { color: var(--quiet); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 8px; }
-  .facebook-work-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 11px; }
-  .facebook-work-card { min-width: 0; overflow: hidden; border: 1px solid rgba(237,197,131,.14); border-radius: 4px; background: linear-gradient(145deg, rgba(237,197,131,.035), transparent 46%), #101016; }
-  .facebook-work-image { display: block; overflow: hidden; aspect-ratio: 16 / 9; background: #17171b; }
-  .facebook-work-image img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 220ms ease; }
-  .facebook-work-image:hover img { transform: scale(1.035); }
-  .facebook-work-copy { display: grid; gap: 5px; padding: 10px; }
-  .facebook-work-copy time { color: var(--field-accent); font-size: 9px; font-weight: 680; letter-spacing: .045em; }
-  .facebook-work-copy h5 { min-height: 2.5em; margin: 0; font-size: 11px; font-weight: 620; letter-spacing: -.015em; line-height: 1.25; }
-  .facebook-work-copy > a { width: fit-content; padding-top: 6px; border-top: 1px solid var(--line); color: var(--quiet); font-size: 9px; font-weight: 600; }
-  .facebook-work-copy > a:hover { color: var(--field-accent); }
-
-  .theme-dev .field-artifact {
-    border-radius: 5px;
-    background:
-      linear-gradient(rgba(159,216,206,.04) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(159,216,206,.04) 1px, transparent 1px),
-      radial-gradient(ellipse at 50% 0%, rgba(91,190,177,.1), transparent 58%), #101016;
-    background-size: 22px 22px, 22px 22px, auto;
-  }
-
-  .device-slots { display: grid; gap: 9px; }
-  .rom-build-list { display: grid; gap: 9px; }
-  .rom-build-card { position: relative; isolation: isolate; overflow: hidden; display: grid; gap: 7px; padding: 13px 14px; border: 1px solid rgba(159,216,206,.22); border-radius: 4px; background: linear-gradient(90deg, rgba(11,15,18,.99) 0%, rgba(11,15,18,.97) 49%, rgba(11,15,18,.92) 100%), var(--rom-image) center / cover; }
-  .rom-build-card--lightning { --rom-image: url('/images/roms/lightningos-android-17.webp'); }
-  .rom-build-card--mistos { --rom-image: url('/images/roms/mistos-5-2-android-17.webp'); }
-  .rom-build-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-  .rom-build-meta span { color: var(--field-accent); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 8px; font-weight: 760; letter-spacing: .1em; }
-  .rom-build-meta small { color: var(--quiet); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 8px; text-align: right; }
-  .rom-build-card h3 { margin: 0; font-size: 16px; font-weight: 620; letter-spacing: -.04em; }
-  .rom-build-card h3 span { color: var(--muted); font-size: 11px; font-weight: 500; }
-  .rom-build-card p { margin: 0; color: var(--muted); font-size: 10px; line-height: 1.5; }
-  .rom-build-card > a { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 31px; margin-top: 2px; padding-top: 6px; border-top: 1px solid var(--line); color: var(--field-accent); font-size: 10px; font-weight: 650; }
-  .device-source-links { display: flex; flex-wrap: wrap; gap: 6px; }
-  .device-source-links a { padding: 6px 8px; border: 1px solid rgba(159,216,206,.15); border-radius: 3px; color: var(--muted); font-size: 9px; font-weight: 580; }
-  .device-source-links a:hover { border-color: rgba(159,216,206,.4); color: var(--field-accent); }
-  .device-work-note { margin: 0; color: var(--quiet); font-size: 9px; line-height: 1.55; }
-  .device-test-note { display: grid; grid-template-columns: 32px minmax(0,1fr); align-items: center; gap: 11px; margin-top: 16px; padding-top: 15px; border-top: 1px solid var(--line); }
-  .device-test-mark { display: grid; width: 30px; height: 30px; place-items: center; border: 1px solid rgba(159,216,206,.28); border-radius: 50%; color: var(--field-accent); font-size: 13px; }
-  .device-test-copy > span { color: var(--quiet); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 7px; font-weight: 720; letter-spacing: .09em; }
-  .device-test-copy h3 { margin: 3px 0 2px; font-size: 15px; font-weight: 620; letter-spacing: -.035em; }
-  .device-test-copy p { margin: 0; color: var(--quiet); font-size: 9px; line-height: 1.5; }
-  .device-work-link { display: flex; min-height: 40px; align-items: center; justify-content: space-between; gap: 12px; margin-top: 2px; padding: 0 12px; border: 1px solid color-mix(in srgb, var(--field-accent), transparent 72%); border-radius: 5px; color: var(--field-accent); font-size: 10px; font-weight: 650; }
-  .device-work-link:hover { background: color-mix(in srgb, var(--field-accent), transparent 94%); }
-
-  .field-extra { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-block: 30px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-  .extra-copy .eyebrow { color: var(--field-accent); }
-  .extra-copy h2 { margin: 7px 0; font-size: 20px; font-weight: 600; letter-spacing: -.04em; }
-  .extra-copy h2 span { color: var(--field-accent); font-size: 15px; }
-  .extra-copy > p:last-child { max-width: 640px; margin: 0; color: var(--muted); font-size: 11px; }
-  .field-extra .button { flex: 0 0 auto; }
-  .field-extra .button span { color: var(--field-accent); }
-  .theme-dev .field-extra .button--primary { background: var(--field-accent); color: #091311; }
-  .theme-dev .field-extra .button--primary span { color: #091311; }
-  .field-bottom { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-block: 24px 38px; color: var(--quiet); font-size: 10px; }
-  .field-bottom p { margin: 0; }
-  .field-bottom a { color: var(--field-accent); font-weight: 650; }
-  .field-bottom > a { flex: 0 0 auto; }
-
-  @media (max-width: 820px) {
-    .design-post-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .facebook-work-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  }
-
-  @media (min-width: 441px) and (max-width: 760px) {
-    .music-archive-toggle { padding-right: 32px; }
-  }
-
-  @media (min-width: 761px) and (max-width: 960px) {
-    .theme-music .field-hero { min-height: initial; grid-template-columns: 1fr; gap: 32px; padding-block: 48px 64px; }
-    .theme-music .field-copy { max-width: 660px; }
-    .theme-music .music-art-card { width: min(100%, 760px); justify-self: end; }
-  }
-
-  @media (max-width: 760px) {
-    .field-hero { min-height: initial; grid-template-columns: 1fr; gap: 40px; padding-block: 45px 65px; }
-    .back-link { margin-bottom: 34px; }
-    .field-copy h1 { font-size: clamp(3.6rem, 17vw, 5.4rem); }
-    .field-artifact { width: 100%; }
-    .music-art-inner { min-height: 280px; }
-    .art-direction { grid-template-columns: 1fr; gap: 18px; padding-bottom: 45px; }
-    .design-archive-heading { align-items: start; flex-direction: column; gap: 10px; }
-    .design-post-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .facebook-archive-heading { align-items: start; flex-direction: column; gap: 9px; }
-    .facebook-work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
-    .field-extra { align-items: start; flex-direction: column; }
-    .release-list { grid-template-columns: 1fr; }
-    .casual-video { grid-template-columns: 1fr; }
-    .casual-video-option { width: 100%; }
-    .casual-video-option[open] { grid-column: auto; }
-  }
-
-  @media (max-width: 440px) {
-    .field-artifact { padding: 13px; }
-    .work-slot { padding: 10px; }
-    .field-bottom { align-items: start; flex-direction: column; }
-    .facebook-archive { margin-top: 27px; padding-top: 22px; }
-    .facebook-work-copy { padding: 8px; }
-    .design-post-copy { padding: 9px; }
-    .design-post-copy h3 { font-size: 11px; }
-    .design-post-copy > div { align-items: start; flex-direction: column; gap: 5px; }
-    .design-post-copy a { font-size: 9px; }
-    .music-archive-toggle { align-items: start; flex-direction: column; gap: 10px; padding: 14px 32px 14px 14px; }
-    .archive-toggle-action { width: 100%; justify-content: space-between; }
-    .music-art-inner { min-height: 230px; gap: 8px; }
-    .music-artwork { min-height: 165px; }
-    .music-art-caption { font-size: 8px; }
-    .music-next { gap: 16px; padding: 18px; }
-    .music-next-heading { align-items: start; flex-direction: column; gap: 14px; }
-    .original-reference { grid-template-columns: 76px minmax(0, 1fr); gap: 12px; }
-    .original-artwork { width: 76px; }
-    .original-player { grid-column: 1 / -1; }
-  }
-
-  @media (max-width: 350px) {
-    .facebook-work-grid { grid-template-columns: 1fr; }
-    .facebook-work-image { aspect-ratio: 16 / 8.5; }
-  }
-</style>

@@ -1,0 +1,88 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import '../styles/zolt.css';
+import '../styles/art.css';
+import '../styles/subsite-type.css';
+
+const lang = Astro.props.lang === 'id' ? 'id' : 'en';
+const id = lang === 'id';
+const copy = id ? {
+  title: 'Seni digital · Lyven', description: 'Proses belajar seni digital Abimanyu Lianggi, beserta sumber belajar dan catatan yang menyertainya.',
+  label: 'SENI DIGITAL · LYVEN', status: 'SEDANG BELAJAR', headline: 'Belajar menggambar,', headlineSecond: 'satu studi demi satu.',
+  intro: 'Seni digital masih baru buatku. Aku sedang mempelajari dasarnya dan tertarik pada ilustrasi detail dengan suasana yang kuat.',
+  primary: 'Lihat catatan belajar', secondary: 'Kunjungi grup Lyven', scroll: 'GULIR UNTUK MENJELAJAH',
+  notesLabel: 'CATATAN BELAJAR · 01', notesTitle: 'Hal-hal yang kujaga dekat.', notesIntro: 'Kursus, referensi, dan catatan pribadi membentuk hal-hal yang kupelajari berikutnya.',
+  courses: 'Kursus', coursesText: 'Materi belajar yang dikumpulkan di grup Lyven.', references: 'Referensi', referencesText: 'Kumpulan bahan untuk diamati dan dipelajari kembali.', log: 'Catatan harian', logText: 'Log belajarku sedang jeda karena kegiatan lain. Akan kulanjutkan saat waktunya lebih longgar.',
+  groupLabel: 'ARSIP BELAJAR', groupTitle: 'Sumber dan catatanku ada di Lyven.', groupText: 'Grup Lyven menjadi tempatku menyimpan kumpulan kursus, referensi, dan catatan belajar.',
+  groupCta: 'Buka grup Telegram', note: 'Karya akan kutambahkan saat sudah siap untuk dibagikan.', back: 'Kembali ke hub', hub: 'Kembali ke hub', home: 'Beranda', stage: 'Proses', resources: 'Sumber belajar', contact: 'Grup Lyven', theme: 'Ganti tema', year: new Date().getFullYear()
+} : {
+  title: 'Digital art · Lyven', description: 'Abimanyu Lianggi’s digital art learning process, with the resources and notes behind it.',
+  label: 'DIGITAL ART · LYVEN', status: 'LEARNING IN PROGRESS', headline: 'Learning to draw,', headlineSecond: 'one study at a time.',
+  intro: 'Digital art is still new to me. I’m learning the basics and drawn to detailed, atmospheric illustration.',
+  primary: 'Explore learning notes', secondary: 'Visit the Lyven group', scroll: 'SCROLL TO EXPLORE',
+  notesLabel: 'LEARNING NOTES · 01', notesTitle: 'Things I keep close.', notesIntro: 'Courses, references, and a personal log shape what I explore next.',
+  courses: 'Courses', coursesText: 'Learning material collected in the Lyven group.', references: 'References', referencesText: 'Things to observe, save, and return to while learning.', log: 'Daily log', logText: 'My learning log is paused while life is busy. I’ll return to it when I have more room.',
+  groupLabel: 'LEARNING ARCHIVE', groupTitle: 'Resources and notes live on Lyven.', groupText: 'The Lyven group is where I keep the wider collection of courses, references, and learning notes.',
+  groupCta: 'Open the Telegram group', note: 'I’ll add work here when I’m ready to share it.', back: 'Back to the hub', hub: 'Back to hub', home: 'Home', stage: 'Process', resources: 'Resources', contact: 'Lyven group', theme: 'Toggle theme', year: new Date().getFullYear()
+};
+---
+
+<BaseLayout lang={lang} title={`${copy.title} · Abimanyu Lianggi`} description={copy.description}>
+  <main class="zolt-page lyven-page">
+    <nav class="nav-dock lyven-nav" aria-label={id ? 'Navigasi utama' : 'Main navigation'}>
+      <div class="nav-dock-inner">
+        <a class="nav-hub-link" href={id ? '/id/' : '/'} aria-label={copy.hub} title={copy.hub}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5 7 12l7.5 7M7.5 12H21" /></svg><span>{copy.hub}</span></a>
+        <span class="nav-divider" aria-hidden="true"></span>
+        <a href="#top" aria-label={copy.home} title={copy.home}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z" /></svg><span>{copy.home}</span></a>
+        <a href="#stage" aria-label={copy.stage} title={copy.stage}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v12H8l-4 4z" /></svg><span>{copy.stage}</span></a>
+        <a href="#resources" aria-label={copy.resources} title={copy.resources}><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3" /><path d="M3 10h18M9 10v10" /></svg><span>{copy.resources}</span></a>
+        <a href="#contact" aria-label={copy.contact} title={copy.contact}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v12H8l-4 4z" /></svg><span>{copy.contact}</span></a>
+        <span class="nav-divider" aria-hidden="true"></span>
+        <a class="nav-lang" href={id ? '/art/' : '/id/art/'} aria-label={id ? 'Switch to English' : 'Ganti ke Bahasa Indonesia'}>{id ? 'EN' : 'ID'}</a>
+        <button class="nav-theme" data-theme-toggle type="button" aria-label={copy.theme} title={copy.theme}><i class="theme-glyphs" aria-hidden="true"><svg class="theme-glyph theme-glyph--sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><svg class="theme-glyph theme-glyph--moon" viewBox="0 0 24 24"><path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5a8.5 8.5 0 1 0 12 12Z"/></svg></i><span>{copy.theme}</span></button>
+      </div>
+    </nav>
+
+    <div class="zolt-frame lyven-frame">
+      <section class="lyven-hero" id="top" aria-labelledby="lyven-title">
+        <div class="lyven-hero-top"><p class="lyven-eyebrow"><span></span>{copy.label}</p><span class="lyven-status">{copy.status}</span></div>
+        <div class="lyven-hero-copy">
+          <h1 id="lyven-title">{copy.headline}<br /><em>{copy.headlineSecond}</em><svg class="lyven-underline" viewBox="0 0 430 19" preserveAspectRatio="none" aria-hidden="true"><path d="M3 12c84-7 158-5 240 0s131 6 184-2" /></svg></h1>
+          <p>{copy.intro}</p>
+          <div class="lyven-actions"><a class="lyven-button" href="#resources">{copy.primary}<span aria-hidden="true">↓</span></a><a class="lyven-text-link" href="https://t.me/lyvenart" target="_blank" rel="noreferrer">{copy.secondary}<span aria-hidden="true">↗</span></a></div>
+        </div>
+        <a class="lyven-scroll" href="#stage"><span>{copy.scroll}</span><i aria-hidden="true">↓</i></a>
+        <svg class="lyven-stamp" viewBox="0 0 112 112" aria-hidden="true"><circle cx="56" cy="56" r="48" /><path d="M56 30v52M30 56h52M38 38l36 36m0-36L38 74" /><circle cx="56" cy="56" r="9" /></svg>
+      </section>
+
+      <section class="lyven-section lyven-stage" id="stage" aria-labelledby="stage-title">
+        <div class="lyven-section-head"><div><p class="lyven-eyebrow"><span></span>{id ? 'BABAK SAAT INI' : 'CURRENT CHAPTER'}</p><h2 id="stage-title">{id ? 'Membangun dasar.' : 'Building the foundations.'}</h2></div><span class="lyven-section-index">01</span></div>
+        <div class="lyven-stage-note">
+          <span class="lyven-note-tape">{id ? 'SEDANG BERTUMBUH' : 'A WORK IN PROGRESS'}</span>
+          <p>{id ? 'Belum ada karya yang kupajang di sini. Aku sedang membangun dasar dan membiasakan diri dengan prosesnya.' : 'There is no artwork on display yet. I’m building the foundations and getting comfortable with the process.'}</p>
+          <svg viewBox="0 0 210 80" aria-hidden="true"><path d="M9 46c24-30 30 20 53-7s27 25 51-3 30 23 54-4 30 8 36-15" /><path d="M183 15l20-1-7 19" /></svg>
+        </div>
+      </section>
+
+      <section class="lyven-section lyven-resources" id="resources" aria-labelledby="resources-title">
+        <div class="lyven-section-head"><div><p class="lyven-eyebrow"><span></span>{copy.notesLabel}</p><h2 id="resources-title">{copy.notesTitle}</h2><p class="lyven-section-intro">{copy.notesIntro}</p></div><span class="lyven-section-index">02</span></div>
+        <div class="lyven-resource-list">
+          <div class="lyven-resource"><span class="lyven-resource-number">01</span><div><h3>{copy.courses}</h3><p>{copy.coursesText}</p></div><span class="lyven-resource-mark" aria-hidden="true">✳</span></div>
+          <div class="lyven-resource"><span class="lyven-resource-number">02</span><div><h3>{copy.references}</h3><p>{copy.referencesText}</p></div><span class="lyven-resource-mark" aria-hidden="true">⌁</span></div>
+          <div class="lyven-resource"><span class="lyven-resource-number">03</span><div><h3>{copy.log}</h3><p>{copy.logText}</p></div><span class="lyven-resource-mark" aria-hidden="true">↗</span></div>
+        </div>
+        <div class="lyven-group-note" id="contact"><div><p class="lyven-eyebrow"><span></span>{copy.groupLabel}</p><h3>{copy.groupTitle}</h3><p>{copy.groupText}</p></div><a class="lyven-button lyven-button--light" href="https://t.me/lyvenart" target="_blank" rel="noreferrer">{copy.groupCta}<span aria-hidden="true">↗</span></a><span class="lyven-note-spark" aria-hidden="true">✳</span></div>
+      </section>
+
+      <footer class="lyven-footer"><a class="lyven-back" href={id ? '/id/' : '/'}><span aria-hidden="true">↖</span>{copy.back}</a><span>{copy.note}</span><small>LYVEN · {copy.year}</small></footer>
+    </div>
+  </main>
+  <script is:inline>
+    const key = 'lianggi-theme';
+    if (localStorage.getItem(key) === 'dark') document.documentElement.classList.add('dark');
+    document.querySelector('[data-theme-toggle]')?.addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+      localStorage.setItem(key, document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+    });
+  </script>
+</BaseLayout>

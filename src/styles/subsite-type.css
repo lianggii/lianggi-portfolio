@@ -1,0 +1,218 @@
+@font-face {
+  font-family: 'Fraunces';
+  font-style: normal;
+  font-weight: 700 900;
+  font-display: swap;
+  src: url('/fonts/creative/fraunces-latin-700-900.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  font-style: normal;
+  font-weight: 400 800;
+  font-stretch: 75% 100%;
+  font-display: swap;
+  src: url('/fonts/creative/bricolage-grotesque-latin.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Host Grotesk';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url('/fonts/creative/host-grotesk-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Host Grotesk';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url('/fonts/creative/host-grotesk-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Playpen Sans';
+  font-style: normal;
+  font-weight: 700 800;
+  font-display: swap;
+  src: url('/fonts/creative/playpen-sans-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Playwrite US Modern';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/creative/playwrite-us-modern.woff2') format('woff2');
+}
+
+.design-page {
+  --sub-font-display: 'Fraunces', Georgia, serif;
+  --sub-font-body: 'Satoshi', ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--sub-font-body);
+}
+
+.lyven-page {
+  --sub-font-display: 'Playpen Sans', 'Arial Black', sans-serif;
+  --sub-font-body: 'Host Grotesk', 'Arial', sans-serif;
+  --sub-font-script: 'Playwrite US Modern', 'Segoe Script', cursive;
+  font-family: var(--sub-font-body);
+}
+
+/* Each field gets one display face, paired with the shared Satoshi reading face. */
+.design-page .design-hero h1,
+.design-page .design-section-heading h2,
+.design-page .design-contact h2,
+.design-page .design-helix .hrh-line { font-family: var(--sub-font-display); font-optical-sizing: auto; text-transform: none; }
+.design-page .design-hero h1 { font-size: clamp(49px, 5.8vw, 69px); font-weight: 800; letter-spacing: -.035em; line-height: .98; }
+.design-page .design-section-heading h2,
+.design-page .design-contact h2 { font-size: clamp(35px, 5vw, 58px); font-weight: 700; letter-spacing: -.04em; line-height: 1.02; }
+.design-page .design-contact h2 { font-weight: 800; letter-spacing: -.035em; line-height: .98; }
+.design-page .design-helix .hrh-line { font-weight: 800; letter-spacing: -.025em; }
+.design-page .design-featured-meta strong,
+.design-page .design-work-caption h3 { font-family: 'Satoshi', ui-sans-serif, system-ui, sans-serif; font-weight: 600; }
+.design-page .design-hero-copy > p,
+.design-page .design-section-heading p:not(.eyebrow),
+.design-page .design-work-context,
+.design-page .design-note p { font-family: 'Satoshi', ui-sans-serif, system-ui, sans-serif; font-weight: 500; }
+.design-page .design-hero-cta,
+.design-page .design-back,
+.design-page .design-footer > div a,
+.design-page .nav-dock-inner { font-family: 'Satoshi', ui-sans-serif, system-ui, sans-serif; }
+
+.lyven-page .lyven-hero h1 {
+  font-family: var(--sub-font-display);
+  font-size: clamp(42px, 5.2vw, 68px);
+  font-weight: 800;
+  letter-spacing: -.025em;
+  line-height: .94;
+  text-transform: uppercase;
+}
+
+.lyven-page .lyven-section-head h2,
+.lyven-page .lyven-group-note h3 {
+  font-family: var(--sub-font-display);
+  font-weight: 700;
+  letter-spacing: -.025em;
+  line-height: .98;
+  text-transform: uppercase;
+}
+
+.design-page .design-featured-meta strong,
+.design-page .design-work-caption h3,
+.lyven-page .lyven-resource h3 {
+  font-family: var(--sub-font-body);
+  font-weight: 600;
+  letter-spacing: -.015em;
+}
+
+.design-page .design-hero-copy > p,
+.design-page .design-section-heading p:not(.eyebrow),
+.design-page .design-work-context,
+.design-page .design-note p,
+.lyven-page .lyven-hero-copy > p,
+.lyven-page .lyven-section-intro,
+.lyven-page .lyven-stage-note p,
+.lyven-page .lyven-resource p,
+.lyven-page .lyven-group-note > div > p:last-child {
+  font-family: var(--sub-font-body);
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+.design-page .eyebrow,
+.design-page .design-hero-index,
+.design-page .design-section-count,
+.design-page .design-featured-meta small,
+.design-page .work-meta,
+.design-page .archive-stamp,
+.design-page .design-work-caption small,
+.design-page .design-note > span,
+.design-page .design-footer,
+.lyven-page .lyven-eyebrow,
+.lyven-page .lyven-status,
+.lyven-page .lyven-scroll,
+.lyven-page .lyven-note-tape,
+.lyven-page .lyven-section-index,
+.lyven-page .lyven-footer {
+  font-family: var(--sub-font-body);
+}
+
+.design-page .design-hero-index,
+.design-page .design-section-count,
+.design-page .design-featured-meta small,
+.design-page .work-meta,
+.design-page .archive-stamp,
+.design-page .design-work-caption small,
+.design-page .design-note > span,
+.lyven-page .lyven-status,
+.lyven-page .lyven-scroll,
+.lyven-page .lyven-note-tape,
+.lyven-page .lyven-section-index { font-size: 9px; }
+
+.design-page .design-hero-cta,
+.design-page .design-back,
+.design-page .design-footer > div a,
+.lyven-page .lyven-button,
+.lyven-page .lyven-text-link,
+.lyven-page .lyven-back,
+.lyven-page .nav-dock-inner,
+.design-page .nav-dock-inner {
+  font-family: var(--sub-font-body);
+  font-weight: 600;
+}
+
+.design-page .design-helix .hrh-stage { font-family: var(--sub-font-body); }
+.design-page .design-helix .hrh-line { font-family: var(--sub-font-display); font-weight: 800; letter-spacing: -.01em; }
+.design-page .design-helix .hrh-count,
+.design-page .design-helix .hrh-cap { font-family: 'Satoshi', ui-sans-serif, system-ui, sans-serif; }
+
+/* The handwritten face belongs to Lyven and appears as one deliberate accent. */
+.lyven-page .lyven-hero h1 em {
+  color: var(--zolt-accent);
+  font-family: var(--sub-font-script);
+  font-size: clamp(22px, 2.5vw, 28px);
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.5;
+  text-transform: none;
+}
+
+.lyven-page .lyven-resource h3,
+.design-page .design-work-caption h3 { font-size: clamp(15px, 1.5vw, 18px); }
+
+.lyven-page .lyven-hero-copy > p,
+.design-page .design-hero-copy > p { font-size: 15px; }
+
+.design-page .design-section-heading p:not(.eyebrow),
+.lyven-page .lyven-section-intro,
+.lyven-page .lyven-group-note > div > p:last-child { font-size: 14px; }
+
+.design-page .design-hero-cta,
+.lyven-page .lyven-button,
+.lyven-page .lyven-text-link { font-size: 13px; }
+
+.design-page .design-footer .design-back,
+.lyven-page .lyven-back { font-size: 11px; }
+
+@media (max-width: 760px) {
+  .design-page .design-hero h1 { font-size: clamp(43px, 11.5vw, 60px); line-height: .96; }
+  .lyven-page .lyven-hero h1 { font-size: clamp(38px, 10.8vw, 52px); line-height: .98; }
+  .lyven-page .lyven-section-head h2,
+  .lyven-page .lyven-group-note h3 { font-size: clamp(30px, 8vw, 42px); }
+  .design-page .design-hero-copy > p,
+  .lyven-page .lyven-hero-copy > p { font-size: 14px; }
+  .design-page .design-section-heading p:not(.eyebrow),
+  .lyven-page .lyven-section-intro,
+  .lyven-page .lyven-group-note > div > p:last-child { font-size: 13px; }
+  .lyven-page .lyven-hero h1 em { font-size: clamp(19px, 5.7vw, 24px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-hub-link { transition: none; }
+}
