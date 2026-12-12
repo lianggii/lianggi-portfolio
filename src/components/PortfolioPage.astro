@@ -19,5 +19,24 @@ const description = isId
       document.documentElement.classList.toggle('dark');
       localStorage.setItem(key, document.documentElement.classList.contains('dark') ? 'dark' : 'light');
     });
+    const hubScrollKey = 'lianggi-hub-scroll';
+    const cameFromSubsite = (() => {
+      try {
+        const path = new URL(document.referrer).pathname;
+        return /^\/(?:id\/)?(?:design|art|dev|music)\/?$/.test(path);
+      } catch { return false; }
+    })();
+    window.addEventListener('pagehide', () => {
+      try { sessionStorage.setItem(hubScrollKey, String(window.scrollY)); } catch {}
+    });
+    window.addEventListener('pageshow', () => {
+      try {
+        const saved = sessionStorage.getItem(hubScrollKey);
+        if (cameFromSubsite && saved !== null) {
+          requestAnimationFrame(() => requestAnimationFrame(() => window.scrollTo(0, Number(saved))));
+        }
+        sessionStorage.removeItem(hubScrollKey);
+      } catch {}
+    });
   </script>
 </BaseLayout>

@@ -1,13 +1,14 @@
 .design-page { padding-bottom: 36px; }
 .dark .design-page { --zolt-accent: #e58a6d; }
 .design-frame { padding-inline: clamp(22px, 6vw, 78px); }
-.design-hero { position: relative; padding: clamp(42px, 6vw, 70px) 0 clamp(40px, 6vw, 68px); border-bottom: 1px solid var(--zolt-line); }
-.design-hero-top { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+.design-hero { position: relative; padding: clamp(40px, 4vw, 52px) 0 clamp(40px, 5vw, 58px); border-bottom: 1px solid var(--zolt-line); }
+.design-hero-top { display: flex; justify-content: flex-end; align-items: center; gap: 20px; }
 .design-hero .eyebrow { color: var(--zolt-accent); }
 .design-hero-index, .design-section-count { color: var(--zolt-soft-ink); font-size: 10px; font-weight: 700; letter-spacing: .12em; }
 .design-hero-index i { padding-inline: 4px; color: var(--zolt-accent); font-style: normal; }
-.design-hero-content { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: center; gap: clamp(30px, 6vw, 74px); margin-top: clamp(35px, 5vw, 58px); }
+.design-hero-content { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: center; gap: clamp(30px, 6vw, 74px); margin-top: clamp(18px, 3vw, 36px); }
 .design-hero-copy { padding-block: 12px; animation: design-title-in .7s cubic-bezier(.2,.75,.25,1) both; }
+.design-hero-copy > .eyebrow { margin: 0 0 18px; font-size: 9px; line-height: 1.5; }
 .design-hero h1 { max-width: 520px; margin: 0; font-size: clamp(49px, 6vw, 68px); font-weight: 500; letter-spacing: -.08em; line-height: .94; }
 .design-hero-copy > p { max-width: 420px; margin: 22px 0 0; color: var(--zolt-soft-ink); font-size: 13px; line-height: 1.8; }
 .design-hero-cta { display: inline-flex; align-items: center; gap: 12px; margin-top: 25px; padding: 10px 0; border-bottom: 1px solid var(--zolt-line); color: var(--zolt-ink); font-size: 10px; font-weight: 700; letter-spacing: .06em; text-decoration: none; transition: color .2s ease, border-color .2s ease; }
@@ -113,6 +114,46 @@
   .design-footer > small { grid-column: 2; grid-row: 1 / 3; }
 }
 
+/* Keep the floating dock stable above the long, scroll-driven gallery on phones. */
+@media (max-width: 760px) {
+  .design-page .design-nav {
+    position: fixed;
+    z-index: 1000;
+    top: auto;
+    right: 50%;
+    bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+    left: auto;
+    transform: translateX(50%);
+    view-transition-name: none;
+    max-width: calc(100vw - 20px);
+    backface-visibility: hidden;
+  }
+  .design-page .design-nav .nav-dock-inner {
+    position: relative;
+    z-index: 1;
+    flex-wrap: nowrap;
+    overflow: visible;
+    isolation: isolate;
+    background: var(--zolt-paper);
+    box-shadow: 0 8px 24px color-mix(in srgb, var(--zolt-ink) 10%, transparent);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .design-page .design-nav .nav-dock-inner > a,
+  .design-page .design-nav .nav-dock-inner > button,
+  .design-page .design-nav .nav-divider {
+    display: flex;
+    visibility: visible;
+    opacity: 1 !important;
+    transform: none !important;
+    translate: none !important;
+    animation: none !important;
+  }
+  .design-page .design-nav .nav-dock-inner > a,
+  .design-page .design-nav .nav-dock-inner > button { flex: 0 0 auto; }
+  .design-page .design-nav .nav-dock-inner .nav-divider { flex: 0 0 1px; }
+}
+
 @media (max-width: 540px) {
   .design-page { padding: 0 7px 92px; }
   .design-frame { padding-inline: 19px; }
@@ -120,11 +161,11 @@
   .design-helix .hrh-count { top: 12px!important; left: 12px!important; padding: 6px 8px; font-size: 7px; }
   .design-helix .hrh-card-img { border-radius: 8px; }
   .design-helix .hrh-cap { font-size: 7px; }
-  .design-hero { padding: 42px 0 30px; }
+  .design-hero { padding: 44px 0 30px; }
   .design-hero-top { align-items: flex-start; }
   .design-hero .eyebrow { max-width: 190px; font-size: 8px; }
   .design-hero-index { font-size: 8px; }
-  .design-hero-content { grid-template-columns: 1fr; gap: 28px; margin-top: 29px; }
+  .design-hero-content { grid-template-columns: 1fr; gap: 28px; margin-top: 18px; }
   .design-hero-copy { padding: 0; }
   .design-hero h1 { max-width: 430px; font-size: clamp(48px, 12vw, 66px); line-height: .96; }
   .design-hero-copy > p { max-width: 440px; margin-top: 15px; font-size: 12px; }

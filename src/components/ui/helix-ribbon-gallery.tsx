@@ -511,9 +511,15 @@ export default function HelixRibbonHero({
       goal = target()
     }
     let raf = 0
+    let visible = true
     let last = performance.now()
     const start = last
+    const schedule = () => {
+      if (visible && !raf) raf = requestAnimationFrame(tick)
+    }
     const tick = (now: number) => {
+      raf = 0
+      if (!visible) return
       const dt = Math.min(64, now - last)
       last = now
       if (auto) {
@@ -529,33 +535,42 @@ export default function HelixRibbonHero({
         if (Math.abs(goal - cur) < 0.00005) cur = goal
       }
       draw()
-      raf = visible ? requestAnimationFrame(tick) : 0
+      // Keep the frame loop asleep between scrolls. The gallery has many 3D
+      // slices, so redrawing unchanged transforms on every mobile frame is costly.
+      if (auto || Math.abs(goal - cur) > 0.00005) schedule()
     }
-    // the loop sleeps while the scene is off screen
-    let visible = true
     const io = new IntersectionObserver((es) => {
       visible = es[es.length - 1].isIntersecting
-      if (visible && !raf) {
+      if (visible) {
         last = performance.now()
-        raf = requestAnimationFrame(tick)
+        schedule()
+      } else if (raf) {
+        cancelAnimationFrame(raf)
+        raf = 0
       }
     })
     io.observe(root)
     const onUser = () => stop()
     const onScroll = () => {
       if (auto && Math.abs(target() - 0) > 0.002) stop()
+      goal = target()
+      schedule()
     }
     window.addEventListener("wheel", onUser, { passive: true })
     window.addEventListener("touchstart", onUser, { passive: true })
     window.addEventListener("keydown", onUser)
     window.addEventListener("scroll", onScroll, { passive: true })
-    const ro = new ResizeObserver(() => layout())
+    const ro = new ResizeObserver(() => {
+      layout()
+      goal = target()
+      schedule()
+    })
     ro.observe(stage)
     layout()
     cur = auto ? 0 : target()
     draw(true)
     root.setAttribute("data-ready", "true")
-    raf = requestAnimationFrame(tick)
+    schedule()
     return () => {
       cancelAnimationFrame(raf)
       ro.disconnect()

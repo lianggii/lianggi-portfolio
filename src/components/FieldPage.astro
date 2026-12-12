@@ -36,6 +36,7 @@ const copy = music ? (id ? {
     </nav>
 
     <div class="zolt-frame field-frame">
+      <a class="subsite-brand-lockup" href={id ? '/id/' : '/'} aria-label={id ? 'Abimanyu Lianggi, beranda' : 'Abimanyu Lianggi, home'}><img src="/hub-symbol.png" alt="" width="28" height="28" /><span>Abimanyu Lianggi</span></a>
       <section class:list={['field-hero', music ? 'field-hero--music' : '']} id="top" aria-labelledby="field-title">
         <p class="eyebrow"><span class="section-dash"></span>{copy.tag}</p>
         <div class="field-hero-content"><h1 id="field-title">{copy.headline}</h1><p>{copy.intro}</p></div>

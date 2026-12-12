@@ -54,10 +54,12 @@ const year = new Date().getFullYear();
       </div>
     </nav>
     <div class="zolt-frame design-frame">
+      <a class="subsite-brand-lockup" href={id ? '/id/' : '/'} aria-label={id ? 'Abimanyu Lianggi, beranda' : 'Abimanyu Lianggi, home'}><img src="/hub-symbol.png" alt="" width="28" height="28" /><span>Abimanyu Lianggi</span></a>
       <section class="design-hero" id="top" aria-labelledby="design-title">
-        <div class="design-hero-top"><p class="eyebrow"><span class="section-dash"></span>{copy.heroTag}</p><span class="design-hero-index">01 <i>/</i> 16</span></div>
+        <div class="design-hero-top"><span class="design-hero-index">01 <i>/</i> 16</span></div>
         <div class="design-hero-content">
           <div class="design-hero-copy">
+            <p class="eyebrow"><span class="section-dash"></span>{copy.heroTag}</p>
             <h1 id="design-title">{copy.title}</h1>
             <p>{copy.intro}</p>
             <a class="design-hero-cta" href="#selected">{copy.explore}<span aria-hidden="true">↓</span></a>

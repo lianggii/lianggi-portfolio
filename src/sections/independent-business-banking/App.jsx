@@ -1,12 +1,5 @@
 import { useEffect, useState } from 'react';
 
-const corners = [
-  'M0 11.111c0 .491.398.889.889.889H10a2 2 0 0 0 2-2V.889A.89.89 0 0 0 11.111 0C4.975 0 0 4.975 0 11.111',
-  'M0 10a2 2 0 0 0 2 2h9.111c.491 0 .889-.398.889-.889C12 4.975 7.025 0 .889 0A.89.89 0 0 0 0 .889z',
-  'M0 .889C0 7.025 4.975 12 11.111 12c.491 0 .889-.398.889-.889V2a2 2 0 0 0-2-2H.889A.89.89 0 0 0 0 .889',
-  'M0 11.111c0 .491.398.889.889.889C7.025 12 12 7.025 12 .889A.89.89 0 0 0 11.111 0H2a2 2 0 0 0-2 2z',
-];
-
 const copy = {
   en: {
     tickerLabel: 'Graphic design, software development, music, digital art, and Lianggi Tech',
@@ -120,7 +113,10 @@ export default function IndependentBusinessBanking({ lang = 'en', subtitle }) {
 
   return (
     <section id="top" className={`hero${ready ? ' ready' : ''}`} aria-labelledby="hub-hero-title">
-      <div className="corners" aria-hidden="true">{corners.map((path, index) => <svg key={index} className={`corner c${index}`} viewBox="0 0 12 12"><path d={path} /></svg>)}</div>
+      <a className="hub-brand-lockup" href="#top" aria-label={language === 'id' ? 'Abimanyu Lianggi, beranda' : 'Abimanyu Lianggi, home'}>
+        <img src="/hub-symbol.png" alt="" width="36" height="36" />
+        <span>Abimanyu Lianggi</span>
+      </a>
       <div className="content">
         <Ticker items={text.fields} label={text.tickerLabel} />
         <h1 id="hub-hero-title" className="title">

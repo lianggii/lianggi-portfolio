@@ -234,6 +234,9 @@ img { display: block; max-width: 100%; }
 
 .zolt-page { min-height: 100vh; padding: 0 24px 120px; }
 .zolt-frame { position: relative; width: min(100%, 1160px); margin: 0 auto; overflow: clip; background: color-mix(in srgb, var(--zolt-paper) 89%, transparent); border-inline: 1px solid var(--zolt-line); }
+.subsite-brand-lockup { position: absolute; z-index: 5; top: 20px; left: clamp(56px, 5.5vw, 80px); display: inline-flex; align-items: center; gap: 8px; color: var(--zolt-ink); font-size: 10px; font-weight: 700; letter-spacing: -.015em; text-decoration: none; }
+.subsite-brand-lockup img { display: block; width: 28px; height: 28px; flex: none; }
+.dark .subsite-brand-lockup img { filter: invert(1); }
 .zolt-hero { position: relative; display: flex; align-items: center; min-height: 680px; padding: 118px clamp(40px, 8vw, 105px) 110px; border-color: var(--zolt-line); isolation: isolate; }
 .zolt-hero::before { position: absolute; z-index: -1; inset: 0; content: ''; background: radial-gradient(ellipse at 75% 48%, color-mix(in srgb, var(--zolt-accent) 7%, transparent), transparent 49%); pointer-events: none; }
 .hero-copy { position: relative; z-index: 2; width: min(690px, 72%); animation: rise-in .85s cubic-bezier(.2,.75,.25,1) both; }
@@ -432,6 +435,8 @@ img { display: block; max-width: 100%; }
   html { scroll-padding-top: 16px; }
   .zolt-page { padding: 0 7px 92px; }
   .zolt-frame { border-radius: 0 0 16px 16px; }
+  .subsite-brand-lockup { top: 12px; left: 36px; gap: 7px; font-size: 9px; }
+  .subsite-brand-lockup img { width: 24px; height: 24px; }
   .zolt-hero { min-height: 650px; align-items: flex-start; padding: 88px 25px 185px; }
   .hero-copy { width: 100%; }
   .hero-badge { font-size: 9px; }
@@ -508,6 +513,7 @@ img { display: block; max-width: 100%; }
 }
 
 @media (max-width: 380px) {
+  .subsite-brand-lockup { left: 32px; }
   .zolt-hero { min-height: 680px; padding-inline: 19px; }
   .zolt-hero h1 { font-size: 46px; }
   .hero-actions { align-items: flex-start; flex-direction: column; }
