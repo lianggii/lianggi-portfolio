@@ -103,12 +103,12 @@ const words = {
     hint: "Geser untuk menjelajah · ← →",
     aria: "Arsip musik Liang",
     now: "REKAMAN TERPILIH",
-    casual: "ARSIP KASUAL",
-    current: "REKAMAN KASUAL TERBARU",
+    casual: "ARSIP REKAMAN SANTAI",
+    current: "REKAMAN SANTAI TERBARU",
     audio: "Rekaman audio",
     video: "Lihat versi video",
     videoLabel: "VERSI VIDEO",
-    next: "Rekaman yang lebih serius sedang disiapkan.",
+    next: "Saya sedang menyiapkan rekaman baru dengan proses yang lebih matang.",
   },
 }
 
@@ -118,15 +118,15 @@ export default function MusicArchive({ lang = "en" }: { lang?: "en" | "id" }) {
   const selected = recordings[active]
   const isCasualArchive = active < 3
   const description = lang === "id"
-    ? (isCasualArchive ? "Rekaman kasual dari sesi beberapa waktu lalu." : "Rekaman kasual dengan setup sederhana. Audio menjadi versi utama, video hanya opsi tambahan.")
+    ? (isCasualArchive ? "Rekaman santai dari beberapa sesi sebelumnya." : "Rekaman ini dibuat dengan peralatan sederhana. Audio menjadi versi utama, sementara video hanya tersedia sebagai tambahan.")
     : selected.note
   const items = lang === "id" ? recordings.map((recording) => ({
     ...recording,
-    fine: recording.fine?.replace("CASUAL RECORDING", "REKAMAN KASUAL").replace("COLLECTION", "KOLEKSI"),
+    fine: recording.fine?.replace("CASUAL RECORDING", "REKAMAN SANTAI").replace("COLLECTION", "KOLEKSI"),
     credits: recording.credits?.map((credit) => ({
       ...credit,
       label: ({ Collection: "Koleksi", Recorded: "Direkam", Session: "Sesi", Artist: "Artis", Take: "Bagian", Format: "Format" } as Record<string, string>)[credit.label] ?? credit.label,
-      value: Array.isArray(credit.value) ? credit.value : credit.value.replace("Casual archive", "Arsip kasual").replace("Audio, with optional video", "Audio, video sebagai opsi"),
+      value: Array.isArray(credit.value) ? credit.value : credit.value.replace("Casual archive", "Arsip rekaman santai").replace("Audio, with optional video", "Audio, video sebagai tambahan"),
     })),
   })) : recordings
 
@@ -172,7 +172,7 @@ export default function MusicArchive({ lang = "en" }: { lang?: "en" | "id" }) {
             <div className="music-selected-player">
               <span>{copy.audio}</span>
               <audio key={selected.audio} controls preload="none" src={selected.audio} aria-label={`${copy.audio}: ${selected.title}`}>
-                Your browser does not support audio playback.
+                {lang === "id" ? "Peramban Anda tidak mendukung pemutaran audio." : "Your browser does not support audio playback."}
               </audio>
               {selected.video ? (
                 <details className="field-video music-video">

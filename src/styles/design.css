@@ -71,6 +71,17 @@
 .archive-stamp { position: absolute; top: 10px; left: 10px; padding: 5px 8px; border: 1px solid color-mix(in srgb, white 35%, transparent); border-radius: 999px; background: color-mix(in srgb, var(--zolt-paper) 78%, transparent); color: var(--zolt-ink); font-size: 7px; font-weight: 700; letter-spacing: .12em; backdrop-filter: blur(8px); }
 .design-work--archive .design-work-caption { gap: 4px; padding-top: 9px; }
 .design-work--archive .design-work-caption h3 { min-height: 2.3em; font-size: 12px; }
+.design-preview { width: min(920px, calc(100vw - 36px)); max-width: none; max-height: min(92svh, 980px); padding: 0; overflow: visible; border: 1px solid var(--zolt-line); border-radius: 16px; background: var(--zolt-paper); color: var(--zolt-ink); box-shadow: 0 24px 80px color-mix(in srgb, #000 28%, transparent); }
+.design-preview::backdrop { background: color-mix(in srgb, #111 72%, transparent); backdrop-filter: blur(5px); }
+.design-preview-panel { position: relative; display: grid; max-height: min(92svh, 980px); overflow: auto; overscroll-behavior: contain; }
+.design-preview-image { display: block; width: 100%; max-height: 74svh; object-fit: contain; background: var(--zolt-paper-deep); }
+.design-preview-close { position: absolute; z-index: 1; top: 12px; right: 12px; display: grid; width: 40px; height: 40px; place-items: center; border: 1px solid color-mix(in srgb, var(--zolt-ink) 22%, transparent); border-radius: 50%; background: color-mix(in srgb, var(--zolt-paper) 90%, transparent); color: var(--zolt-ink); font: 300 29px/1 var(--sub-font-body); cursor: pointer; }
+.design-preview-caption { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 20px 24px 23px; }
+.design-preview-caption .eyebrow { margin: 0; color: var(--zolt-accent); font-size: 8px; }
+.design-preview-caption h2 { margin: 6px 0 0; font: 700 clamp(18px, 3vw, 25px)/1.15 var(--sub-font-display); letter-spacing: -.035em; }
+.design-preview-source { flex: 0 0 auto; color: var(--zolt-soft-ink); font-size: 9px; font-weight: 700; letter-spacing: .08em; text-decoration: none; }
+.design-preview-source:hover { color: var(--zolt-accent); }
+body:has(.design-preview[open]) { overflow: hidden; }
 .design-work-context { margin: 0; color: var(--zolt-soft-ink); font-size: 9px; line-height: 1.5; }
 .design-note { display: grid; grid-template-columns: 120px 1fr; gap: 20px; padding: 28px 0; border-bottom: 1px solid var(--zolt-line); }
 .design-note > span { color: var(--zolt-accent); font-size: 9px; font-weight: 700; letter-spacing: .13em; }
@@ -199,6 +210,12 @@
   .design-work--archive .design-work-image img { transition: none; }
   .archive-stamp { backdrop-filter: none; }
   .design-open { display: none; }
+  .design-preview { width: calc(100vw - 20px); max-height: 88svh; border-radius: 12px; }
+  .design-preview-panel { max-height: 88svh; }
+  .design-preview-image { max-height: 70svh; }
+  .design-preview-close { top: 8px; right: 8px; width: 35px; height: 35px; }
+  .design-preview-caption { align-items: flex-start; flex-direction: column; gap: 11px; padding: 15px 16px 18px; }
+  .design-preview-source { min-height: 36px; display: inline-flex; align-items: center; }
   .design-work-context { font-size: 8px; }
   .design-note { grid-template-columns: 1fr; gap: 8px; padding: 22px 0; }
   .design-note p { font-size: 11px; }

@@ -7,14 +7,14 @@ import '../styles/subsite-type.css';
 const lang = Astro.props.lang === 'id' ? 'id' : 'en';
 const id = lang === 'id';
 const copy = id ? {
-  title: 'Seni digital · Lyven', description: 'Proses belajar seni digital Abimanyu Lianggi, beserta sumber belajar dan catatan yang menyertainya.',
-  label: 'SENI DIGITAL · LYVEN', status: 'SEDANG BELAJAR', headline: 'Belajar menggambar,', headlineSecond: 'satu studi demi satu.',
-  intro: 'Seni digital masih baru buatku. Aku sedang mempelajari dasarnya dan tertarik pada ilustrasi detail dengan suasana yang kuat.',
-  primary: 'Lihat catatan belajar', secondary: 'Kunjungi grup Lyven', scroll: 'GULIR UNTUK MENJELAJAH',
-  notesLabel: 'CATATAN BELAJAR · 01', notesTitle: 'Hal-hal yang kujaga dekat.', notesIntro: 'Kursus, referensi, dan catatan pribadi membentuk hal-hal yang kupelajari berikutnya.',
-  courses: 'Kursus', coursesText: 'Materi belajar yang dikumpulkan di grup Lyven.', references: 'Referensi', referencesText: 'Kumpulan bahan untuk diamati dan dipelajari kembali.', log: 'Catatan harian', logText: 'Log belajarku sedang jeda karena kegiatan lain. Akan kulanjutkan saat waktunya lebih longgar.',
-  groupLabel: 'ARSIP BELAJAR', groupTitle: 'Sumber dan catatanku ada di Lyven.', groupText: 'Grup Lyven menjadi tempatku menyimpan kumpulan kursus, referensi, dan catatan belajar.',
-  groupCta: 'Buka grup Telegram', note: 'Karya akan kutambahkan saat sudah siap untuk dibagikan.', back: 'Kembali ke hub', hub: 'Kembali ke hub', home: 'Beranda', stage: 'Proses', resources: 'Sumber belajar', contact: 'Grup Lyven', theme: 'Ganti tema', year: new Date().getFullYear()
+  title: 'Seni digital · Lyven', description: 'Catatan proses belajar seni digital Abimanyu Lianggi, termasuk sumber belajar yang digunakan.',
+  label: 'SENI DIGITAL · LYVEN', status: 'SEDANG BELAJAR', headline: 'Belajar menggambar,', headlineSecond: 'sedikit demi sedikit.',
+  intro: 'Seni digital masih baru bagi saya. Saat ini saya mempelajari dasar-dasarnya dan tertarik pada ilustrasi detail dengan suasana yang kuat.',
+  primary: 'Lihat catatan belajar', secondary: 'Kunjungi grup Lyven', scroll: 'GULIR UNTUK MELIHAT LEBIH LANJUT',
+  notesLabel: 'CATATAN BELAJAR · 01', notesTitle: 'Sumber dan catatan belajar.', notesIntro: 'Kursus, referensi, dan catatan pribadi membantu saya menentukan hal yang ingin dipelajari berikutnya.',
+  courses: 'Kursus', coursesText: 'Materi belajar yang saya kumpulkan di grup Lyven.', references: 'Referensi', referencesText: 'Bahan yang saya simpan untuk dipelajari dan ditinjau kembali.', log: 'Catatan belajar', logText: 'Catatan belajar ini belum saya perbarui karena ada kesibukan lain. Saya akan melanjutkannya saat ada waktu.',
+  groupLabel: 'ARSIP BELAJAR', groupTitle: 'Sumber belajar saya di Lyven.', groupText: 'Saya menggunakan grup Lyven untuk menyimpan kursus, referensi, dan catatan belajar.',
+  groupCta: 'Buka grup Telegram', note: 'Karya akan saya tambahkan setelah siap dibagikan.', back: 'Kembali ke hub', hub: 'Kembali ke hub', home: 'Beranda', stage: 'Proses', resources: 'Sumber belajar', contact: 'Grup Lyven', theme: 'Ganti tema', year: new Date().getFullYear()
 } : {
   title: 'Digital art · Lyven', description: 'Abimanyu Lianggi’s digital art learning process, with the resources and notes behind it.',
   label: 'DIGITAL ART · LYVEN', status: 'LEARNING IN PROGRESS', headline: 'Learning to draw,', headlineSecond: 'one study at a time.',
@@ -60,7 +60,7 @@ const copy = id ? {
         <div class="lyven-section-head"><div><p class="lyven-eyebrow"><span></span>{id ? 'BABAK SAAT INI' : 'CURRENT CHAPTER'}</p><h2 id="stage-title">{id ? 'Membangun dasar.' : 'Building the foundations.'}</h2></div><span class="lyven-section-index">01</span></div>
         <div class="lyven-stage-note">
           <span class="lyven-note-tape">{id ? 'SEDANG BERTUMBUH' : 'A WORK IN PROGRESS'}</span>
-          <p>{id ? 'Belum ada karya yang kupajang di sini. Aku sedang membangun dasar dan membiasakan diri dengan prosesnya.' : 'There is no artwork on display yet. I’m building the foundations and getting comfortable with the process.'}</p>
+          <p>{id ? 'Belum ada karya yang saya tampilkan. Saat ini, saya sedang membangun dasar dan membiasakan diri dengan prosesnya.' : 'There is no artwork on display yet. I’m building the foundations and getting comfortable with the process.'}</p>
           <svg viewBox="0 0 210 80" aria-hidden="true"><path d="M9 46c24-30 30 20 53-7s27 25 51-3 30 23 54-4 30 8 36-15" /><path d="M183 15l20-1-7 19" /></svg>
         </div>
       </section>

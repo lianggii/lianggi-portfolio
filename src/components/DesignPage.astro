@@ -8,10 +8,10 @@ import '../styles/subsite-type.css';
 const lang = Astro.props.lang === 'id' ? 'id' : 'en';
 const id = lang === 'id';
 const teodisi = [
-  { title: 'Islam Lebih dari Sekadar Agama', titleEn: 'Islam Is More Than a Religion', date: '17 Feb 2025', dateEn: 'Feb 17, 2025', image: '/design/2025-02-17-teodisi-post-cover.jpg', alt: 'Sampul post informatif Teodisi.space tentang Islam lebih dari sekadar agama', url: 'https://www.instagram.com/p/DGK6INvvYAo/?img_index=9&evlk=c2ZiOWJhMnhqN2Vy', category: id ? 'POST INFORMATIF' : 'INFORMATIVE POST', context: id ? 'Post edukasi Instagram · makna Islam · Teodisi.space' : 'Educational Instagram post · Islam as a way of life · Teodisi.space' },
-  { title: 'Perjalanan dan Tongkat Nabi Musa', titleEn: 'The Journey and Staff of Prophet Musa', date: '18 Jan 2025', dateEn: 'Jan 18, 2025', image: '/design/2025-01-18-teodisi-selected.jpg', alt: 'Post informatif Teodisi.space tentang perjalanan dan tongkat Nabi Musa', url: 'https://www.instagram.com/p/DE-OloHPv4y/?dmpr=MWZ1Y29kZzY5bGw0', category: id ? 'POST INFORMATIF' : 'INFORMATIVE POST', context: id ? 'Post edukasi Instagram · kisah Nabi Musa · Teodisi.space' : 'Educational Instagram post · Prophet Musa’s story · Teodisi.space' },
-  { title: 'Jin, Hewan dan Ratu Balqis · Part 1', titleEn: 'Jinn, Animals, and Queen Balqis · Part 1', date: '24 Des 2024', dateEn: 'Dec 24, 2024', image: '/design/2024-12-24-teodisi-selected.jpg', alt: 'Sampul carousel Teodisi.space tentang jin, hewan, dan Ratu Balqis', url: 'https://www.instagram.com/p/DD9AlOrv2o5/?knvt=ZGV6cjZxOTQ4MzV6', category: id ? 'POST INFORMATIF' : 'INFORMATIVE POST', context: id ? 'Carousel edukasi · jin, hewan, Ratu Balqis · Teodisi.space' : 'Educational carousel · jinn, animals, Queen Balqis · Teodisi.space' },
-  { title: 'The 7 Deadly Sins', titleEn: 'The 7 Deadly Sins', date: '25 Sep 2024', dateEn: 'Sep 25, 2024', image: '/design/2024-09-25-teodisi-selected.jpg', alt: 'Sampul post Teodisi.space bertajuk The 7 Deadly Sins', url: 'https://www.instagram.com/p/DAUpEeYT9mv/?cnvx=MWtlOGd1NXV4YnM4cg==', category: id ? 'POST INFORMATIF' : 'INFORMATIVE POST', context: id ? 'Post edukasi Instagram · tujuh dosa besar · Teodisi.space' : 'Educational Instagram post · the seven deadly sins · Teodisi.space' },
+  { title: 'Islam Lebih dari Sekadar Agama', titleEn: 'Islam Is More Than a Religion', date: '17 Feb 2025', dateEn: 'Feb 17, 2025', image: '/design/2025-02-17-teodisi-post-cover.jpg', alt: 'Sampul unggahan informatif Teodisi.space tentang Islam lebih dari sekadar agama', url: 'https://www.instagram.com/p/DGK6INvvYAo/?img_index=9&evlk=c2ZiOWJhMnhqN2Vy', category: id ? 'UNGGAHAN INFORMATIF' : 'INFORMATIVE POST', context: id ? 'Unggahan edukatif Instagram · makna Islam · Teodisi.space' : 'Educational Instagram post · Islam as a way of life · Teodisi.space' },
+  { title: 'Perjalanan dan Tongkat Nabi Musa', titleEn: 'The Journey and Staff of Prophet Musa', date: '18 Jan 2025', dateEn: 'Jan 18, 2025', image: '/design/2025-01-18-teodisi-selected.jpg', alt: 'Unggahan informatif Teodisi.space tentang perjalanan dan tongkat Nabi Musa', url: 'https://www.instagram.com/p/DE-OloHPv4y/?dmpr=MWZ1Y29kZzY5bGw0', category: id ? 'UNGGAHAN INFORMATIF' : 'INFORMATIVE POST', context: id ? 'Unggahan edukatif Instagram · kisah Nabi Musa · Teodisi.space' : 'Educational Instagram post · Prophet Musa’s story · Teodisi.space' },
+  { title: 'Jin, Hewan dan Ratu Balqis · Part 1', titleEn: 'Jinn, Animals, and Queen Balqis · Part 1', date: '24 Des 2024', dateEn: 'Dec 24, 2024', image: '/design/2024-12-24-teodisi-selected.jpg', alt: 'Sampul carousel Teodisi.space tentang jin, hewan, dan Ratu Balqis', url: 'https://www.instagram.com/p/DD9AlOrv2o5/?knvt=ZGV6cjZxOTQ4MzV6', category: id ? 'UNGGAHAN INFORMATIF' : 'INFORMATIVE POST', context: id ? 'Carousel edukatif · jin, hewan, dan Ratu Balqis · Teodisi.space' : 'Educational carousel · jinn, animals, Queen Balqis · Teodisi.space' },
+  { title: 'The 7 Deadly Sins', titleEn: 'The 7 Deadly Sins', date: '25 Sep 2024', dateEn: 'Sep 25, 2024', image: '/design/2024-09-25-teodisi-selected.jpg', alt: 'Sampul unggahan Teodisi.space bertajuk The 7 Deadly Sins', url: 'https://www.instagram.com/p/DAUpEeYT9mv/?cnvx=MWtlOGd1NXV4YnM4cg==', category: id ? 'UNGGAHAN INFORMATIF' : 'INFORMATIVE POST', context: id ? 'Unggahan edukatif Instagram · tujuh dosa besar · Teodisi.space' : 'Educational Instagram post · the seven deadly sins · Teodisi.space' },
 ];
 const archive = [
   { title: 'Artoria Pendragon (Fate/Stay Night)', date: '26 Sep 2019', dateEn: 'Sep 26, 2019', image: '/design/facebook-2019/wallpaper-artoria-pendragon-2019-09-26.webp', alt: 'Wallpaper fan art Artoria Pendragon dengan latar hutan merah musim gugur', url: 'https://www.deviantart.com/bimcradz/art/Artoria-Pendragon-(Fate-Stay-Night)-814575669', type: 'WALLPAPER' },
@@ -29,10 +29,10 @@ const archive = [
 ];
 const helixProjects = [
   ...teodisi.map((work) => ({ src: work.image, title: id ? work.title : work.titleEn, href: work.url, context: work.context })),
-  ...archive.slice(0, 2).map((work) => ({ src: work.image, title: work.title, href: work.url, context: id ? 'Karya personal · edit anime' : 'Personal work · anime edit' })),
+  ...archive.slice(0, 2).map((work) => ({ src: work.image, title: work.title, href: work.url, context: id ? 'Karya pribadi · edit anime' : 'Personal work · anime edit' })),
 ];
 const copy = id ? {
-  title: 'Desain dari beberapa babak.', intro: 'Pilihan dari arsip visual yang lebih besar: post informatif dan infografik yang kubuat untuk Teodisi.space pada 2024–2025, serta edit anime personal dari 2019.', heroTag: 'ARSIP VISUAL · BIM', featuredLabel: 'POST INFORMATIF · UNTUK TEODISI.SPACE', featuredTitle: 'Perjalanan dan Tongkat Nabi Musa', featuredLink: 'Lihat post asli', explore: 'Jelajahi karya pilihan', selectedLabel: 'PILIHAN TERBARU', selectedTitle: 'Karya untuk Teodisi.space.', selectedCopy: 'Post media sosial informatif dan infografik yang kubuat pada 2024–2025.', archiveLabel: 'ARSIP LAMA', archiveTitle: 'Facebook, 2019.', archiveCopy: 'Karya ini lama banget dan semuanya bertema anime. Ini edit personal berupa wallpaper, header, dan banner dari arsip yang lebih besar.', personalContext: 'Karya personal · edit anime', noteLabel: 'CATATAN', note: 'Pilihan di halaman ini bukan seluruh karya yang pernah kubuat. Aku hanya menampilkan yang ingin kusimpan di sini.', inquiryLabel: 'KOLABORASI', inquiryTitle: 'Punya kebutuhan desain?', inquiryText: 'Ceritakan tujuan, audiens, dan materi yang kamu butuhkan. Kita bisa membahas apakah pendekatan visual seperti ini cocok untuk proyekmu.', inquiryCta: 'Bahas proyek di Telegram', back: 'Kembali ke hub', hub: 'Kembali ke hub', home: 'Beranda', work: 'PILIHAN', archive: 'ARSIP', contact: 'KONTAK', source: 'LIHAT POST ASLI', year: 'TAHUN', count: 'KARYA DALAM PILIHAN INI', backLabel: 'Kembali ke hub', homeLabel: 'Beranda', featuredLabelHome: 'Karya pilihan', theme: 'Ganti tema'
+  title: 'Desain, dari masa ke masa.', intro: 'Saya memilih beberapa karya dari arsip visual saya: unggahan informatif dan infografik untuk Teodisi.space yang dibuat pada 2024 sampai 2025, serta edit anime pribadi dari 2019.', heroTag: 'ARSIP VISUAL · BIM', featuredLabel: 'UNGGAHAN INFORMATIF · UNTUK TEODISI.SPACE', featuredTitle: 'Perjalanan dan Tongkat Nabi Musa', featuredLink: 'Lihat unggahan asli', explore: 'Lihat karya pilihan', selectedLabel: 'KARYA TERPILIH', selectedTitle: 'Karya untuk Teodisi.space.', selectedCopy: 'Pilihan unggahan informatif dan infografik yang saya buat untuk Teodisi.space pada 2024 sampai 2025.', archiveLabel: 'ARSIP LAMA', archiveTitle: 'Facebook, 2019.', archiveCopy: 'Semua karya ini bertema anime dan dibuat pada 2019. Saya memilih beberapa wallpaper, header, dan banner dari arsip pribadi untuk ditampilkan di sini.', personalContext: 'Karya pribadi · edit anime', noteLabel: 'CATATAN', note: 'Halaman ini tidak memuat semua karya yang pernah saya buat. Saya memilih beberapa karya untuk disimpan dan dibagikan di sini.', inquiryLabel: 'KOLABORASI', inquiryTitle: 'Ada kebutuhan desain?', inquiryText: 'Ceritakan tujuan, audiens, dan materi yang Anda butuhkan. Kita bisa membahas pendekatan visual yang paling sesuai untuk proyek Anda.', inquiryCta: 'Diskusikan proyek melalui Telegram', back: 'Kembali ke hub', hub: 'Kembali ke hub', home: 'Beranda', work: 'PILIHAN', archive: 'ARSIP', contact: 'KONTAK', source: 'BUKA UNGGAHAN ASLI', year: 'TAHUN', count: 'KARYA DALAM PILIHAN INI', backLabel: 'Kembali ke hub', homeLabel: 'Beranda', featuredLabelHome: 'Karya pilihan', theme: 'Ganti tema'
 } : {
   title: 'Design, across chapters.', intro: 'A selection from a larger visual archive: informative posts and infographics I designed for Teodisi.space in 2024–2025, alongside personal anime edits from 2019.', heroTag: 'VISUAL ARCHIVE · BIM', featuredLabel: 'INFORMATIVE POST · FOR TEODISI.SPACE', featuredTitle: 'The Journey and Staff of Prophet Musa', featuredLink: 'View original post', explore: 'Explore selected work', selectedLabel: 'A LATER CHAPTER', selectedTitle: 'Work for Teodisi.space.', selectedCopy: 'Informative social posts and infographics I designed between 2024 and 2025.', archiveLabel: 'EARLY ARCHIVE', archiveTitle: 'Facebook, 2019.', archiveCopy: 'These pieces are very old and all anime-themed. Personal edits made as wallpapers, headers, and banners, selected from a larger archive.', noteLabel: 'A NOTE', note: 'This selection is not everything I have made. It is a small set of work I wanted to keep here.', inquiryLabel: 'PROJECT INQUIRIES', inquiryTitle: 'Have a design project in mind?', inquiryText: 'Tell me about the goal, audience, and materials you need. We can see whether this visual approach fits your project.', inquiryCta: 'Discuss it on Telegram', back: 'Back to the hub', hub: 'Back to hub', home: 'Home', work: 'SELECTED', archive: 'ARCHIVE', contact: 'CONTACT', source: 'VIEW ORIGINAL POST', year: 'YEAR', count: 'PIECES IN THIS SELECTION', personalContext: 'Personal work · anime edit', backLabel: 'Back to the hub', homeLabel: 'Home', featuredLabelHome: 'Featured work', theme: 'Toggle theme'
 };
@@ -64,7 +64,7 @@ const year = new Date().getFullYear();
             <p>{copy.intro}</p>
             <a class="design-hero-cta" href="#selected">{copy.explore}<span aria-hidden="true">↓</span></a>
           </div>
-          <a class="design-featured" href="https://www.instagram.com/p/DE-OloHPv4y/?dmpr=MWZ1Y29kZzY5bGw0" target="_blank" rel="noreferrer" aria-label={`${copy.featuredTitle}, ${copy.featuredLink}`}>
+          <a class="design-featured" href="https://www.instagram.com/p/DE-OloHPv4y/?dmpr=MWZ1Y29kZzY5bGw0" target="_blank" rel="noreferrer" data-preview data-preview-label={copy.featuredLabel} data-preview-image="/design/2025-01-18-teodisi-selected.jpg" data-preview-title={copy.featuredTitle} data-preview-alt={id ? 'Post informatif Teodisi.space tentang perjalanan dan tongkat Nabi Musa' : 'Informative Teodisi.space post about the journey and staff of Prophet Musa'} aria-haspopup="dialog" aria-label={`${copy.featuredTitle}, ${copy.featuredLink}`}>
             <img src="/design/2025-01-18-teodisi-selected.jpg" alt={id ? 'Post informatif Teodisi.space tentang perjalanan dan tongkat Nabi Musa' : 'Informative Teodisi.space post about the journey and staff of Prophet Musa'} fetchpriority="high" />
             <span class="design-featured-meta"><span><small>{copy.featuredLabel}</small><strong>{copy.featuredTitle}</strong></span><i aria-hidden="true">↗</i></span>
           </a>
@@ -78,12 +78,23 @@ const year = new Date().getFullYear();
       <section class="design-section old-archive" id="archive" aria-labelledby="archive-title">
         <div class="design-section-heading"><div><p class="eyebrow"><span class="section-dash"></span>{copy.archiveLabel}</p><h2 id="archive-title">{copy.archiveTitle}</h2><p>{copy.archiveCopy}</p></div><span class="design-section-count">{id ? '10 KARYA' : '10 WORKS'}</span></div>
         <div class="design-grid archive-grid">
-          {archive.slice(2).map((work) => <a class="design-work design-work--archive" href={work.url} target="_blank" rel="noreferrer">
+          {archive.slice(2).map((work) => <a class="design-work design-work--archive" href={work.url} target="_blank" rel="noreferrer" data-preview data-preview-label={work.type} data-preview-image={work.image} data-preview-title={work.title} data-preview-alt={work.alt} aria-haspopup="dialog">
             <div class="design-work-image"><img src={work.image} alt={work.alt} loading="eager" decoding="async" fetchpriority="low" /><span class="archive-stamp">{work.type}</span><span class="design-open" aria-label={copy.source}>↗</span></div>
             <div class="design-work-caption"><span class="work-meta">{work.type} · {id ? work.date : work.dateEn}</span><h3>{work.title}</h3><p class="design-work-context">{copy.personalContext}</p><small>{copy.source} ↗</small></div>
           </a>)}
         </div>
       </section>
+
+      <dialog class="design-preview" id="design-preview" aria-labelledby="design-preview-title">
+        <div class="design-preview-panel">
+          <button class="design-preview-close" type="button" aria-label={id ? 'Tutup pratinjau' : 'Close preview'}>×</button>
+          <img class="design-preview-image" alt="" />
+          <div class="design-preview-caption">
+            <div><p class="eyebrow"><span class="section-dash"></span><span class="design-preview-kicker">{copy.featuredLabelHome}</span></p><h2 id="design-preview-title"></h2></div>
+            <a class="design-preview-source" href="#" target="_blank" rel="noreferrer">{copy.source} ↗</a>
+          </div>
+        </div>
+      </dialog>
 
       <aside class="design-note"><span>{copy.noteLabel}</span><p>{copy.note}</p></aside>
       <section class="design-contact" id="contact" aria-labelledby="design-contact-title">
@@ -99,6 +110,39 @@ const year = new Date().getFullYear();
     document.querySelector('[data-theme-toggle]')?.addEventListener('click', () => {
       document.documentElement.classList.toggle('dark');
       localStorage.setItem(key, document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+    });
+
+    const preview = document.querySelector('#design-preview');
+    const previewImage = preview?.querySelector('.design-preview-image');
+    const previewTitle = preview?.querySelector('#design-preview-title');
+    const previewKicker = preview?.querySelector('.design-preview-kicker');
+    const previewSource = preview?.querySelector('.design-preview-source');
+    const closePreview = preview?.querySelector('.design-preview-close');
+    const showPreview = (image, title, alt, source, label) => {
+      if (!preview || !previewImage || !previewTitle || !previewSource || !previewKicker) return;
+      previewImage.src = image;
+      previewImage.alt = alt || title;
+      previewTitle.textContent = title;
+      previewKicker.textContent = label;
+      previewSource.href = source;
+      preview.showModal();
+    };
+    document.querySelectorAll('[data-preview]').forEach((item) => {
+      item.addEventListener('click', (event) => {
+        event.preventDefault();
+        showPreview(item.dataset.previewImage, item.dataset.previewTitle, item.dataset.previewAlt, item.href, item.dataset.previewLabel);
+      });
+    });
+    document.querySelector('.design-helix')?.addEventListener('click', (event) => {
+      const card = event.target.closest('.hrh-card');
+      if (!card) return;
+      event.preventDefault();
+      const image = card.querySelector('.hrh-card-img img');
+      showPreview(image?.src, card.getAttribute('aria-label') || image?.alt || '', image?.alt || '', card.href, 'Selected work');
+    });
+    closePreview?.addEventListener('click', () => preview?.close());
+    preview?.addEventListener('click', (event) => {
+      if (event.target === preview) preview.close();
     });
   </script>
 </BaseLayout>

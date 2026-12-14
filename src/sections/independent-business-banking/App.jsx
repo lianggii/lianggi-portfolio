@@ -2,38 +2,38 @@ import { useEffect, useState } from 'react';
 
 const copy = {
   en: {
-    tickerLabel: 'Graphic design, software development, music, digital art, and Lianggi Tech',
+    tickerLabel: 'Graphic design, software, music, digital art, and device repair',
     fields: [
-      { label: 'GRAPHIC DESIGN', accent: '#c45f3e' },
-      { label: 'SOFTWARE DEVELOPMENT', accent: '#667bd1' },
-      { label: 'MUSIC', accent: '#4d9185' },
-      { label: 'DIGITAL ART', accent: '#9b75b1' },
-      { label: 'LIANGGI TECH', accent: '#63727f' },
+      { label: 'GRAPHIC DESIGN', accent: 'var(--hub-design-accent)' },
+      { label: 'SOFTWARE DEVELOPMENT', accent: 'var(--hub-dev-accent)' },
+      { label: 'MUSIC', accent: 'var(--hub-music-accent)' },
+      { label: 'DIGITAL ART', accent: 'var(--hub-art-accent)' },
+      { label: 'DEVICE REPAIR', accent: 'var(--hub-device-accent)' },
     ],
     lineOne: 'ONE PERSON',
     lineTwo: 'FIVE',
     highlight: 'DISTINCT',
     lineThree: 'PATHS',
-    subtitle: 'Four creative fields with their own spaces, alongside Lianggi Tech, a separate phone and laptop service business.',
+    subtitle: 'Four creative fields with their own spaces, plus a separate phone and laptop repair service.',
     explore: 'Explore the paths',
     scroll: 'Scroll to explore',
   },
   id: {
-    tickerLabel: 'Desain grafis, pengembangan perangkat lunak, musik, seni digital, dan Lianggi Tech',
+    tickerLabel: 'Desain grafis, aplikasi dan Android, musik, seni digital, serta servis perangkat',
     fields: [
-      { label: 'DESAIN GRAFIS', accent: '#c45f3e' },
-      { label: 'PENGEMBANGAN PERANGKAT LUNAK', accent: '#667bd1' },
-      { label: 'MUSIK', accent: '#4d9185' },
-      { label: 'SENI DIGITAL', accent: '#9b75b1' },
-      { label: 'LIANGGI TECH', accent: '#63727f' },
+      { label: 'DESAIN GRAFIS', accent: 'var(--hub-design-accent)' },
+      { label: 'APLIKASI & ANDROID', accent: 'var(--hub-dev-accent)' },
+      { label: 'MUSIK', accent: 'var(--hub-music-accent)' },
+      { label: 'SENI DIGITAL', accent: 'var(--hub-art-accent)' },
+      { label: 'SERVIS PERANGKAT', accent: 'var(--hub-device-accent)' },
     ],
     lineOne: 'SATU ORANG',
     lineTwo: 'LIMA',
     highlight: 'JALUR',
     lineThree: 'BERBEDA',
-    subtitle: 'Empat bidang kreatif dengan ruang masing-masing, ditambah Lianggi Tech sebagai usaha jasa servis HP dan laptop yang terpisah.',
+    subtitle: 'Empat bidang kreatif dengan ruang masing-masing, ditambah jasa servis HP dan laptop.',
     explore: 'Jelajahi bidang',
-    scroll: 'Gulir untuk menjelajah',
+    scroll: 'Gulir untuk melihat lebih lanjut',
   },
 };
 
@@ -112,7 +112,7 @@ export default function IndependentBusinessBanking({ lang = 'en', subtitle }) {
   }, []);
 
   return (
-    <section id="top" className={`hero${ready ? ' ready' : ''}`} aria-labelledby="hub-hero-title">
+    <section id="top" className={`hero hub-hero${ready ? ' ready' : ''}`} aria-labelledby="hub-hero-title">
       <a className="hub-brand-lockup" href="#top" aria-label={language === 'id' ? 'Abimanyu Lianggi, beranda' : 'Abimanyu Lianggi, home'}>
         <img src="/hub-symbol.png" alt="" width="36" height="36" />
         <span>Abimanyu Lianggi</span>

@@ -3,7 +3,7 @@
 import * as React from "react"
 
 /**
- * Disc Cascade Carousel — a film catalogue told in discs. Each title is a
+ * Disc Cascade Carousel: a film catalogue told in discs. Each title is a
  * printed disc on a slanted line that climbs out of the page toward you: the
  * one in the middle is the chosen film, the ones before it shrink away down
  * to the left, the next one looms large and half off the top right. Moving
@@ -12,14 +12,14 @@ import * as React from "react"
  * directors, year, cast) and two press quotes change over with it.
  *
  * Built on the Tilt Cascade engine: one number, the position, chased by two
- * springs — a stiff one for the slide and a looser one for depth, turn and
+ * springs: a stiff one for the slide and a looser one for depth, turn and
  * roll. Drag, flick, sideways trackpad swipes, arrow keys, the Index menu and
  * the buttons all just move the target. Frames are written straight to the DOM
  * and stop when the springs settle.
  *
- * Disc labels are either your image (`src`) or generated here as SVG — six
+ * Disc labels are either your image (`src`) or generated here as SVG. Six
  * patterns, a palette, the title set on an arc or in a block, fine print round
- * the rim — so the component needs no assets at all. React is the only import.
+ * the rim, so the component needs no assets at all. React is the only import.
  */
 
 export type DiscCredit = {
@@ -103,6 +103,7 @@ export type DiscCascadeCarouselProps = {
   previousLabel?: string
   nextLabel?: string
   itemWord?: string
+  itemConnector?: string
   /** The credits block. */
   details?: boolean
   /** The press quotes. */
@@ -620,6 +621,7 @@ export default function DiscCascadeCarousel({
   previousLabel = "Previous recording",
   nextLabel = "Next recording",
   itemWord = "Recording",
+  itemConnector = "of",
   details = true,
   reviews = true,
   controls = true,
@@ -1082,7 +1084,7 @@ export default function DiscCascadeCarousel({
               data-active={isActive ? "" : undefined}
               tabIndex={isActive ? 0 : -1}
               aria-roledescription="slide"
-              aria-label={i + 1 + " of " + n + ": " + item.title}
+              aria-label={i + 1 + " " + itemConnector + " " + n + ": " + item.title}
               aria-current={isActive ? "true" : undefined}
               onClick={() => onSlideClick(i)}
               style={
@@ -1167,7 +1169,7 @@ export default function DiscCascadeCarousel({
 
       <div className="dcc-sr" aria-live="polite" aria-atomic="true">
         {current
-          ? itemWord + " " + (active + 1) + " of " + n + ": " + current.title + (year ? ", " + lines(year.value)[0] : "")
+          ? itemWord + " " + (active + 1) + " " + itemConnector + " " + n + ": " + current.title + (year ? ", " + lines(year.value)[0] : "")
           : ""}
       </div>
     </div>
