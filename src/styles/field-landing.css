@@ -268,6 +268,9 @@
 .dev-rom-target-panel figure:hover img { transform: translateY(-3px); border-color: color-mix(in srgb, var(--zolt-accent) 50%, var(--zolt-line)); }
 .dev-rom-target-panel .rom-visuals figcaption { font-size: 8px; }
 .dev-rom-target-panel > .dev-map-link { margin-top: 14px; }
+.dev-server-support { margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--zolt-line); }
+.dev-server-support > p:not(.field-entry-label) { max-width: 470px; margin: 8px 0 0; color: var(--zolt-soft-ink); font-size: 10px; font-weight: 500; line-height: 1.65; }
+.dev-server-support .dev-map-link { margin-top: 10px; }
 .dev-device-mark { position: relative; display: flex; min-height: 150px; align-items: center; justify-content: center; gap: 17px; overflow: hidden; border: 1px solid var(--zolt-line); border-radius: 18px; color: var(--zolt-accent); }
 .dev-device-mark::before, .dev-device-mark::after { position: absolute; right: -30%; left: -30%; height: 1px; background: color-mix(in srgb, var(--zolt-accent) 27%, transparent); content: ''; transform: rotate(-18deg); }
 .dev-device-mark::before { top: 30%; }
