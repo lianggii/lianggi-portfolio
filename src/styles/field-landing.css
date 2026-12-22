@@ -57,6 +57,10 @@
 .dev-entry a { display: inline-flex; align-items: center; gap: 11px; margin-top: 13px; color: var(--zolt-ink); font-size: 11px; font-weight: 700; text-decoration: underline; text-decoration-color: var(--zolt-accent); text-underline-offset: 4px; }
 .dev-entry a span { color: var(--zolt-accent); }
 .rom-visuals { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 19px; }
+.rom-visual { display: block; min-width: 0; color: inherit; text-decoration: none; }
+.rom-visual--feature { grid-column: 1 / -1; }
+.rom-visual:focus-visible { outline: 2px solid var(--zolt-accent); outline-offset: 3px; border-radius: 12px; }
+.rom-visual figcaption span { opacity: .7; }
 .rom-visuals figure { min-width: 0; margin: 0; }
 .rom-visuals img { width: 100%; aspect-ratio: 16 / 9; border: 1px solid var(--zolt-line); border-radius: 11px; object-fit: cover; }
 .rom-visuals figcaption { margin-top: 7px; color: var(--zolt-soft-ink); font-size: 9px; font-weight: 600; }
