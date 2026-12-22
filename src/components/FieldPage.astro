@@ -64,40 +64,49 @@ const copy = music ? (id ? {
         <div class="field-section-heading"><div><p class="eyebrow"><span class="section-dash"></span>{copy.workLabel}</p><h2 id="field-work-title">{copy.workTitle}</h2></div><span class="field-count">02</span></div>
         <div class="dev-map" data-dev-map>
           <p class="dev-map-label">{copy.mapLabel}</p>
-          <div class="dev-domain-switch" role="tablist" aria-label={copy.workLabel}>
-            <button class="dev-domain-tab" type="button" role="tab" id="dev-tab-apps" aria-selected="true" aria-controls="dev-panel-apps" tabindex="0" data-dev-tab="apps">
-              <span class="dev-domain-visual dev-domain-visual--apps" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="7" y="8" width="34" height="30" rx="6"/><path d="M7 16h34M16 16v22M12 12h.01M17 12h.01M22 12h.01"/><path class="dev-icon-detail" d="M22 23h13M22 28h9M22 33h12"/><circle class="dev-icon-detail" cx="12" cy="25" r="2.5"/><circle class="dev-icon-detail" cx="12" cy="33" r="2.5"/></svg></span>
-              <span class="dev-domain-copy"><small>01</small><strong>{copy.appsTab}</strong><i>{copy.appsHint}</i></span>
-            </button>
-            <button class="dev-domain-tab" type="button" role="tab" id="dev-tab-roms" aria-selected="false" aria-controls="dev-panel-roms" tabindex="-1" data-dev-tab="roms">
-              <span class="dev-domain-visual dev-domain-visual--rom" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="13" y="5" width="22" height="38" rx="6"/><path d="M20 10h8M21 37h6"/><path class="dev-icon-detail" d="M5 18h5m-5 0 2-2m-2 2 2 2m36 8h-5m5 0-2-2m2 2-2 2"/><circle class="dev-icon-pulse" cx="24" cy="23" r="4"/></svg></span>
-              <span class="dev-domain-copy"><small>02</small><strong>{copy.romsTab}</strong><i>{copy.romsHint}</i></span>
-            </button>
-          </div>
-          <section class="dev-map-panel" id="dev-panel-apps" role="tabpanel" aria-labelledby="dev-tab-apps" data-dev-panel="apps">
-            <div><p class="field-entry-label">{copy.appLabel}</p><h3>{copy.appTitle}</h3><p>{copy.appText}</p><div class="dev-map-links"><a href="https://github.com/lianggii/softly-forward" target="_blank" rel="noreferrer">{copy.appLink}<span aria-hidden="true">↗</span></a><a href="https://github.com/lianggii/softly-forward/releases" target="_blank" rel="noreferrer">{copy.releaseLink}<span aria-hidden="true">↗</span></a></div></div>
-            <aside class="dev-stack"><SoftlyForwardDemo client:idle lang={lang} /><p>{copy.stackLabel}</p><ul><li>TypeScript</li><li>React</li><li>Tauri</li><li>Rust</li></ul></aside>
-          </section>
-          <section class="dev-map-panel dev-map-panel--roms" id="dev-panel-roms" role="tabpanel" aria-labelledby="dev-tab-roms" data-dev-panel="roms" hidden>
-            <div class="dev-rom-heading"><p class="field-entry-label">{copy.romLabel}</p><h3>{copy.romTitle}</h3><p>{copy.romText}</p>
-              <div class="dev-targets" role="group" aria-label={copy.deviceLabel}>
-                <span>{copy.deviceLabel}</span>
-                <button type="button" data-rom-target="ginkgo" aria-pressed="true">{copy.ginkgoTarget}</button>
-                <button type="button" data-rom-target="miatoll" aria-pressed="false">{copy.miatollTarget}</button>
+          <div class="dev-tracks">
+            <section class="dev-track" id="dev-area-apps" aria-labelledby="dev-area-apps-title">
+              <header class="dev-track-head">
+                <span class="dev-domain-visual dev-domain-visual--apps" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="7" y="8" width="34" height="30" rx="6"/><path d="M7 16h34M16 16v22M12 12h.01M17 12h.01M22 12h.01"/><path class="dev-icon-detail" d="M22 23h13M22 28h9M22 33h12"/><circle class="dev-icon-detail" cx="12" cy="25" r="2.5"/><circle class="dev-icon-detail" cx="12" cy="33" r="2.5"/></svg></span>
+                <span class="dev-domain-copy"><small>01</small><strong id="dev-area-apps-title">{copy.appsTab}</strong><i>{copy.appsHint}</i></span>
+              </header>
+              <div class="dev-track-copy">
+                <p class="field-entry-label">{copy.appLabel}</p>
+                <h3>{copy.appTitle}</h3>
+                <p>{copy.appText}</p>
+                <div class="dev-map-links"><a href="https://github.com/lianggii/softly-forward" target="_blank" rel="noreferrer">{copy.appLink}<span aria-hidden="true">↗</span></a><a href="https://github.com/lianggii/softly-forward/releases" target="_blank" rel="noreferrer">{copy.releaseLink}<span aria-hidden="true">↗</span></a></div>
               </div>
-            </div>
-            <div class="dev-rom-target-panel" data-rom-panel="ginkgo">
-              <p class="dev-rom-status">{copy.ginkgoStatus}</p><p class="dev-rom-target-copy">{copy.ginkgoText}</p>
-              <BuildDeck client:idle lang={lang} />
-              <a class="dev-map-link" href="https://github.com/lianggii" target="_blank" rel="noreferrer">{copy.profileLink}<span aria-hidden="true">↗</span></a>
-              <div class="dev-server-support"><p class="field-entry-label">{copy.serverLabel}</p><p>{copy.serverText}</p><a class="dev-map-link" href="https://t.me/ServerHive_bot?start=dev_EUXWAH" target="_blank" rel="noreferrer">{copy.serverLink}<span aria-hidden="true">↗</span></a></div>
-            </div>
-            <div class="dev-rom-target-panel" data-rom-panel="miatoll" hidden>
-              <p class="dev-rom-status">{copy.miatollStatus}</p><p class="dev-rom-target-copy">{copy.miatollText}</p>
-              <div class="dev-device-mark" aria-hidden="true"><svg viewBox="0 0 120 160"><rect x="22" y="8" width="76" height="144" rx="18"/><path d="M48 20h24m-17 115h10M4 57h15m-15 0 6-6m-6 6 6 6m106 36h-15m15 0-6-6m6 6-6 6"/><circle cx="60" cy="143" r="2"/></svg><span>miatoll</span></div>
-              <a class="dev-map-link" href="https://github.com/lianggii" target="_blank" rel="noreferrer">{copy.profileLink}<span aria-hidden="true">↗</span></a>
-            </div>
-          </section>
+              <div class="dev-track-visual"><SoftlyForwardDemo client:idle lang={lang} /></div>
+              <div class="dev-stack"><p>{copy.stackLabel}</p><ul><li>TypeScript</li><li>React</li><li>Tauri</li><li>Rust</li></ul></div>
+            </section>
+            <section class="dev-track" id="dev-area-roms" aria-labelledby="dev-area-roms-title">
+              <header class="dev-track-head">
+                <span class="dev-domain-visual dev-domain-visual--rom" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="13" y="5" width="22" height="38" rx="6"/><path d="M20 10h8M21 37h6"/><path class="dev-icon-detail" d="M5 18h5m-5 0 2-2m-2 2 2 2m36 8h-5m5 0-2-2m2 2-2 2"/><circle class="dev-icon-pulse" cx="24" cy="23" r="4"/></svg></span>
+                <span class="dev-domain-copy"><small>02</small><strong id="dev-area-roms-title">{copy.romsTab}</strong><i>{copy.romsHint}</i></span>
+              </header>
+              <div class="dev-track-copy dev-rom-heading">
+                <p class="field-entry-label">{copy.romLabel}</p>
+                <h3>{copy.romTitle}</h3>
+                <p>{copy.romText}</p>
+                <div class="dev-targets" role="group" aria-label={copy.deviceLabel}>
+                  <span>{copy.deviceLabel}</span>
+                  <button type="button" data-rom-target="ginkgo" aria-pressed="true">{copy.ginkgoTarget}</button>
+                  <button type="button" data-rom-target="miatoll" aria-pressed="false">{copy.miatollTarget}</button>
+                </div>
+              </div>
+              <div class="dev-rom-target-panel" data-rom-panel="ginkgo">
+                <p class="dev-rom-status">{copy.ginkgoStatus}</p><p class="dev-rom-target-copy">{copy.ginkgoText}</p>
+                <BuildDeck client:idle lang={lang} />
+                <a class="dev-map-link" href="https://github.com/lianggii" target="_blank" rel="noreferrer">{copy.profileLink}<span aria-hidden="true">↗</span></a>
+              </div>
+              <div class="dev-rom-target-panel" data-rom-panel="miatoll" hidden>
+                <p class="dev-rom-status">{copy.miatollStatus}</p><p class="dev-rom-target-copy">{copy.miatollText}</p>
+                <div class="dev-device-mark" aria-hidden="true"><svg viewBox="0 0 120 160"><rect x="22" y="8" width="76" height="144" rx="18"/><path d="M48 20h24m-17 115h10M4 57h15m-15 0 6-6m-6 6 6 6m106 36h-15m15 0-6-6m6 6-6 6"/><circle cx="60" cy="143" r="2"/></svg><span>miatoll</span></div>
+                <a class="dev-map-link" href="https://github.com/lianggii" target="_blank" rel="noreferrer">{copy.profileLink}<span aria-hidden="true">↗</span></a>
+              </div>
+            </section>
+          </div>
+          <div class="dev-server-support"><p class="field-entry-label">{copy.serverLabel}</p><p>{copy.serverText}</p><a class="dev-map-link" href="https://t.me/ServerHive_bot?start=dev_EUXWAH" target="_blank" rel="noreferrer">{copy.serverLink}<span aria-hidden="true">↗</span></a></div>
         </div>
       </section>}
 
@@ -116,30 +125,6 @@ const copy = music ? (id ? {
       localStorage.setItem(key, document.documentElement.classList.contains('dark') ? 'dark' : 'light');
     });
     document.querySelectorAll('[data-dev-map]').forEach((map) => {
-      const tabs = [...map.querySelectorAll('[data-dev-tab]')];
-      const panels = [...map.querySelectorAll('[data-dev-panel]')];
-      const activate = (index, focus = false) => {
-        tabs.forEach((tab, i) => {
-          const active = i === index;
-          tab.setAttribute('aria-selected', String(active));
-          tab.tabIndex = active ? 0 : -1;
-          if (focus && active) tab.focus();
-        });
-        panels.forEach((panel, i) => { panel.hidden = i !== index; });
-      };
-      tabs.forEach((tab, index) => {
-        tab.addEventListener('click', () => activate(index));
-        tab.addEventListener('keydown', (event) => {
-          let next = index;
-          if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
-          else if (event.key === 'ArrowLeft') next = (index - 1 + tabs.length) % tabs.length;
-          else if (event.key === 'Home') next = 0;
-          else if (event.key === 'End') next = tabs.length - 1;
-          else return;
-          event.preventDefault();
-          activate(next, true);
-        });
-      });
       const targetButtons = [...map.querySelectorAll('[data-rom-target]')];
       const targetPanels = [...map.querySelectorAll('[data-rom-panel]')];
       targetButtons.forEach((button) => button.addEventListener('click', () => {
