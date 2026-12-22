@@ -256,15 +256,23 @@
 .dev-map-label { margin: 17px 0 17px; color: var(--zolt-soft-ink); font-size: 9px; font-weight: 700; letter-spacing: .13em; }
 .dev-tracks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: clamp(24px, 4vw, 46px); }
 .dev-track { min-width: 0; }
-.dev-track-head { display: grid; min-width: 0; grid-template-columns: 60px minmax(0, 1fr); align-items: center; gap: 15px; padding: 0 0 17px; border-bottom: 1px solid color-mix(in srgb, var(--zolt-accent) 48%, var(--zolt-line)); }
-.dev-domain-visual { position: relative; display: grid; width: 60px; height: 60px; place-items: center; border: 1px solid var(--zolt-line); border-radius: 17px; color: var(--zolt-soft-ink); transition: color .25s ease, border-color .25s ease, transform .35s cubic-bezier(.2,.8,.2,1); }
+.dev-track-head { position: relative; isolation: isolate; display: grid; min-width: 0; grid-template-columns: 60px minmax(0, 1fr); align-items: center; gap: 15px; padding: 0 0 17px; border-bottom: 1px solid color-mix(in srgb, var(--zolt-accent) 48%, var(--zolt-line)); transition: transform .28s cubic-bezier(.2, .8, .2, 1), border-color .22s ease, opacity .22s ease; }
+.dev-track-head::before { position: absolute; z-index: -1; inset: -8px -12px -2px; border: 1px solid transparent; border-radius: 14px; background: transparent; content: ''; transition: background-color .22s ease, border-color .22s ease; }
+.dev-track-head:hover, .dev-track:focus-within .dev-track-head { transform: translateY(-2px); border-bottom-color: var(--zolt-accent); }
+.dev-track-head:hover::before, .dev-track:focus-within .dev-track-head::before { border-color: color-mix(in srgb, var(--zolt-accent) 36%, var(--zolt-line)); background: color-mix(in srgb, var(--zolt-accent) 8%, var(--zolt-paper)); }
+.dev-track-head:hover .dev-domain-visual, .dev-track:focus-within .dev-domain-visual { transform: translateY(-2px) scale(1.06); border-color: var(--zolt-accent); box-shadow: 0 10px 24px color-mix(in srgb, var(--zolt-accent) 22%, transparent); }
+.dev-track-head:hover .dev-domain-copy strong, .dev-track:focus-within .dev-domain-copy strong { color: var(--zolt-accent); }
+@media (hover: hover) {
+  .dev-tracks:has(.dev-track-head:hover) .dev-track-head:not(:hover) { opacity: .48; }
+}
+.dev-domain-visual { position: relative; display: grid; width: 60px; height: 60px; place-items: center; border: 1px solid var(--zolt-line); border-radius: 17px; color: var(--zolt-soft-ink); transition: color .25s ease, border-color .25s ease, transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .25s ease; }
 .dev-domain-visual::before { position: absolute; inset: -5px; border: 1px solid var(--zolt-accent); border-radius: 21px; content: ''; opacity: 0; transform: scale(.88); }
 .dev-domain-visual svg { width: 40px; height: 40px; fill: none; stroke: currentColor; stroke-width: 1.45; stroke-linecap: round; stroke-linejoin: round; }
 .dev-domain-visual svg .dev-icon-detail { stroke-dasharray: 22; stroke-dashoffset: 22; transition: stroke-dashoffset .55s cubic-bezier(.2,.8,.2,1); }
 .dev-domain-visual svg .dev-icon-pulse { fill: var(--zolt-paper); stroke: currentColor; stroke-dasharray: 26; stroke-dashoffset: 26; transition: stroke-dashoffset .55s cubic-bezier(.2,.8,.2,1); }
 .dev-domain-copy { display: grid; min-width: 0; gap: 4px; }
 .dev-domain-copy small { color: var(--zolt-accent); font-size: 8px; font-weight: 700; letter-spacing: .12em; }
-.dev-domain-copy strong { color: var(--zolt-ink); font-size: clamp(13px, 1.6vw, 17px); font-weight: 750; letter-spacing: -.025em; line-height: 1.2; }
+.dev-domain-copy strong { color: var(--zolt-ink); font-size: clamp(13px, 1.6vw, 17px); font-weight: 750; letter-spacing: -.025em; line-height: 1.2; transition: color .22s ease; }
 .dev-domain-copy i { overflow-wrap: anywhere; color: var(--zolt-soft-ink); font-size: 9px; font-style: normal; font-weight: 500; line-height: 1.35; }
 .dev-track-head .dev-domain-visual { border-color: color-mix(in srgb, var(--zolt-accent) 58%, var(--zolt-line)); color: var(--zolt-accent); }
 .dev-track-head .dev-domain-visual::before { opacity: .14; transform: scale(1); }
@@ -373,6 +381,7 @@
 @media (prefers-reduced-motion: reduce) {
   .dev-domain-visual::before, .dev-track:hover .dev-domain-visual svg, .dev-track:focus-within .dev-domain-visual svg, .dev-track:hover .dev-domain-visual svg .dev-icon-pulse, .dev-track:focus-within .dev-domain-visual svg .dev-icon-pulse, .dev-device-mark svg, .dev-app-window, .dev-app-progress i, .build-flash.is-on, .build-flash.is-on .build-flash-steps li, .build-flash.is-on .build-flash-bar i { animation: none; }
   .dev-domain-visual svg .dev-icon-detail, .dev-domain-visual svg .dev-icon-pulse { transition: none; stroke-dashoffset: 0; }
-  .dev-domain-visual, .dev-targets button, .build-card, .build-deck-dots button, .dev-app-progress i, .sf-tabs button { transition: none; }
+  .dev-domain-visual, .dev-targets button, .build-card, .build-deck-dots button, .dev-app-progress i, .sf-tabs button, .dev-track-head, .dev-track-head::before, .dev-domain-copy strong { transition: none; }
+  .dev-track-head:hover, .dev-track:focus-within .dev-track-head, .dev-track-head:hover .dev-domain-visual, .dev-track:focus-within .dev-domain-visual { transform: none; }
   .dev-rom-target-panel { animation: none; }
 }
